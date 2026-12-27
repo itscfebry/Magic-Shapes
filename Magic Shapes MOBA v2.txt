@@ -1,0 +1,379 @@
+GAME WEB SEDERHANA MAGIC SHAPES:
+1. Game ini merupakan game mirip MOBA sederhana
+2. Di awal awal akan dilakukan matchmaking, 4 vs 4 
+3. Map nya mirip map brawl mobile legend (anda cari), 1 base, dan 2 turret penjaga didepannya
+4. Ada minnion mini yang lingkaran lingkaran kecil untuk membantu push turret agar tidak terkena damage saat masuk ke area turret
+5. Diri sendiri hp hijau, Hero tim memiliki hp biru hero lawan hp merah agar bisa membedakan mana lawan dan kawan
+
+HERO HERO DI "MAGIC SHAPES"
+1. Lebar map: 16-22m (saat diarea turret lebar map harus wajib menyempit ke 16m-an)
+2. Diameter Turret (penuh 1 jalur): 15.5m
+Klasifikasi Jarak Serangan:
+Sangat Dekat: >=2m (Biasanya basic skill dan hero hero fighter, assasin, tank)
+Dekat: >=4m 
+Jauh: >=8m
+Sangat Jauh: >=12m
+
+Istilah:
+sine: efek yg berkurang perlahan dengan durasi yg ditentukan
+Slow sine: efek slow yang berkurang bertahap dengan durasi yg ditentukan
+Basic Attack: no coldown, menyerang biasa, kemampuan basic nya
+Stun terpental keatas: stun yg tidak bisa dilawan rekan tim saat berlangsung
+seluruh = semua yg ada di game saat ini tanpa terkecuali
+
+Damage: jenis damage biasa atau true damage
+Physical Damage: Damage diperkuat 10% ke target hero Fighter, Tank, dan Assasin
+Magic Damage: Damage diperkuat 10% ke semua target hero kecuali Mage dan Support
+
+Battle Spell/Power Ups: (anggap sudah proper dulu, sebagai skill tambahan aja)
+Semua Cooldown: 80 detik
+1. Teleport 
+2. Healing
+3. Inspire
+4. Petrify
+
+[1] RAGNAR (Fighter) (Square) (300hp) [PENYESUAIAN]
+
+Basic Skill: 
+Ragnar menyerang 1 musuh terdekat dengan jangkauan sangat dekat (2m) setiap 1 detik.
+Setiap strike memberikan 20 physical damage dan memulihkan 6hp.
+
+Skill 1 (Penusukan) [Damage]: 
+[Cooldown: 10 detik]
+Ragnar menusuk 1 target musuh ke depan dengan jangkauan 5m, 1 strike memberikan 100 physical damage 
+dan memberikan 30% slow selama 1.5 detik ke target musuh. Saat strike, Ragnar mendapatkan 100 shield selama 1.5 detik,
+dan setelahnya mendapatkan 60 shield selama 3 detik kedepan
+
+Skill 2 (Penebasan Area) [Slow]:
+[Cooldown: 12 detik]
+Ragnar menebas ke area depan dengan radius 4m, memberikan 60 physical damage dan 
+memberikan 50% slow sine selama 3 detik. 
+
+Skill 3/Ultimate (Memperkuat) [Immunity]:
+[Cooldown: 45 detik]
+Ragnar menghapus semua efek slow dan memperoleh 100 shield, 30% movement speed, 
+40% attack speed, dan kekebalan terhadap soft crowd control dan soft stun selama 6 detik
+
+
+[2] KAEL (Ranged) (Triangle) (200hp)
+
+Basic Skill:
+Kael menembakkan proyektil ke 1 target musuh dengan jangkauan 8m setiap 0.8 detik dan memberikan 15 damage
+
+Skill 1 (Triplets) [Slow]:
+[Cooldown: 8 detik]
+Kael menembakan 3 proyektil besar ke jangkauan depan bersamaan sejauh 8m, setiap proyektil 
+memberikan 40 damage dan 20% slow selama 2 detik ke musuh. Kael memperoleh 30% movement 
+speed secara sine selama 3 detik
+
+Skill 2 (Stunner) [Soft CC/Stun]:
+[Cooldown: 8 detik]
+Kael menembakan proyektil stun ke 1 musuh terdekat sejauh 10m, memberikan 100 damage dan 
+stun selama 1 detik
+
+Skill 3/Ultimate (Rage) [Lifesteal/Damage]:
+[Cooldown: 45 detik]
+Kael meningkatkan basic skill nya, jangkauan meningkat menjadi 10m, damage meningkat menjadi 50 damage,
+dan setiap serangan melambat menjadi 1.5 detik. Setiap proyektil yg mengenai lawan akan terkena 20% slow 
+selama 1 detik. Kael juga memperoleh 20hp tambahan setiap proyektil yg mengenai target. 
+Skill ini berlangsung selama 8 detik.
+
+
+[3]. Nova (Mage) (Circle) (250hp)
+
+Basic Skill:
+Nova menembakan orb kecil ke 1 target musuh dengan jangkauan 8m setiap 1 detik dan memberikan 12 magic damage
+
+Skill 1 (Pusaran) [Area/Slow]:
+[Cooldown: 10 detik]
+Nova membuat pusaran dengan diameter 4m selama 3 detik yg bisa diarahkan degan radius 8m, musuh yang berada di pusaran
+akan terkena 8 magic damage per 0.2 detik (40 magic damage/detik) dan 30% slow. Rekan Tim yang melewati 
+pusaran mendapatkan 10% movement speed selama 2 detik.
+
+Skill 2 (Penguatan Orb) [Damage]:
+[Cooldown: 8 detik]
+Nova menembakan 5 orb beruntun ke target musuh dengan jangkauan 6m selama 2 detik, setiap orb memberikan 15 magic damage, 
+dan slow 10% selama 2 detik yg bisa terakumulasi
+
+Skill 3/Ultimate (Super Orb) [Hard CC/Stun]:
+[Cooldown: 30 detik]
+Nova terkena 75% slow dan 75 shield untuk membentuk super orb selama 1.5 detik lalu menembakan super orb ke 1 target musuh 
+(jarak tidak terbatas dan hancur ketika menabrak tembok) dengan kecepatan lambat/sedang (6m/s). Memberikan 
+100 magic damage dan stun ke target musuh selama 2 detik
+
+
+[4]. Balthor (Tank) (Hexagon) (550hp)
+
+Basic Skill:
+Balthor menyerang 1 musuh terdekat dengan jangkauan sangat dekat (3m) setiap 1.2 detik. 
+Setiap strike memberikan 16 damage dan slow ke musuh 10% selama 1.2 detik
+
+Skill 1 (Getaran) [Shield/Slow]:
+[Cooldown: 10 detik]
+Balthor memperoleh 100 shield dan 50% kekebalan soft CC, membuat 3 gelombang getaran ke segala arah dengan 
+radius 4m selama 2 detik, setiap gelombang getaran memberikan 20 damage dan 10% slow selama 2 detik yang bisa terakumulasi.
+
+Skill 2 (Dash) [Dash/CC]:
+[Cooldown: 12 detik]
+Balthor melakukan dash ke arah yang ditentukan dengan jangkauan 5m, musuh yang terkena dash akan 
+terpental keatas/stun selama 0.8 detik
+
+Skill 3/Ultimate (Gempa Bumi) [Area/CC]:
+[Cooldown: 40 detik]
+Balthor membuat getaran retakan dengan radius sangat luas (8m), musuh yang berada dalam area akan terkena 60 damage dan 50% slow
+secara sine selama 4 detik, dengan tambahan musuh di radius 4m awal akan terpental keatas/stun selama 0.8 detik. Balthor juga 
+memperoleh 100 shield dan imun ke hard CC selama 4 detik.
+
+
+[5]. Zed (Assasin) (Rombus) (265hp)
+
+Basic Skill:
+Zed menebas 1 musuh terdekat dengan jangkauan sangat dekat (3m) setiap 0.9 detik, memberikan 22 physical damage.
+dan 3 tebasan beruntun yang mengenai 1 target yg sama, tebasan ke 4 memberikan 42 physical damage dan jangkauan meningkat menjadi 4m.
+
+Skill 1 (Bayangan) [Dash/Damage]:
+[Cooldown: 7 detik]
+Zed melakukan dash cepat menembus musuh ke arah yang ditentukan sejauh 5m, memberikan 55 physical damage pada musuh 
+yang dilewati. Jika mengenai minimal 1 hero musuh, Zed dapat mengaktifkan ulang skill ini dalam 2.5 detik 
+untuk melakukan dash kedua sejauh 5m (tanpa damage tambahan) (Dapat menembus tembok).
+
+Skill 2 (Kabut) [Mobility/Untargetable]:
+[Cooldown: 12 detik]
+Zed menghilang sesaat (tidak bisa ditarget selama 0.7 detik), lalu muncul di musuh terdekat 
+dalam jangkauan 5m (hanya bisa digunakan ketika ada musuh) dan memperoleh +30% movement speed, +15% attack speed, dan 75 shield
+selama 3 detik.
+
+Skill 3/Ultimate (Penguncian) [Burst/Mobility]:
+[Cooldown: 35 detik]
+Zed melesat mengitari 1 target musuh dalam jangkauan 4m selama 1.5 detik. selama durasi ini Zed kebal terhadap slow 
+dan proyektil single-target, memberikan 4 tebasan cepat (masing-masing 35 physical damage, total 140 damage) 
+
+[6]. Lumen (Support) (Pentagon) (250hp)
+
+Basic Skill:
+Lumen melemparkan sihir bulan ke 1 musuh terdekat dengan jangkauan 8m setiap 1 detik, memberikan 5 magic damage dan 5% slow 
+selama 1 detik ke lawan
+
+Skill 1 (Purnama) [Heal]:
+[Cooldown: 10 detik]
+Lumen memancarkan cahaya bulan kesegala arah dalam radius 6m. memberikan instant heal 50hp dan rekan tim dan ke dirinya sendiri 
+sekaligus memberikan 50 magic damage ke musuh yang terkena. Saat ultimate aktif, Lumen juga memberikan 
+tambahan instant heal 20hp keseluruh rekan tim
+
+Skill 2 (Pemantulan) [CC]:
+[Cooldown: 12 detik]
+Lumen melemparkan sihir bulan dengan jangkauan 6m yang dapat memantul sekali lagi ke musuh terdekatnya dengan jangkauan 4m,
+memberikan 50 magic damage, dengan pantulannya yang memberikan 70 magic damage dan hard stun selama 1.2 detik
+
+Skill 3/Ultimate (Peningkatan Tim) [Team Buff]:
+[Cooldown: 34 detik]
+Lumen memperoleh 35% movement speed ke dirinya sendiri serta memberikan 20% movement speed yang berkurang 
+bertahap keseluruh rekan tim selama 5 detik. 
+
+[7] VESPER (Mage/Support) (Circle, Teal) (275hp) 
+
+Basic Skill:
+Vesper menembakkan jarum bayangan ke 1 musuh terdekat dengan jangkauan 7m setiap 1.1 detik, memberikan 14 magic damage.
+
+Skill 1 (Rantai Gravitasi) [Pull/CC]:
+[Cooldown: 12 detik]
+Vesper menembakkan rantai energi lurus ke depan dengan jangkauan 7m (berhenti di hero musuh pertama yang terkena). 
+Memberikan 45 magic damage, menarik target ke arah Vesper sejauh 3m, dan memberikan 25% slow selama 1.5 detik.
+
+Skill 2 (Kutukan) [Debuff/Area]:
+[Cooldown: 14 detik]
+Vesper melempar energi kutukan ke area dalam jangkauan 7m yang menciptakan zona berdiameter 4m selama 3.5 detik. 
+Musuh di dalam area terkena 10 magic damage per 0.5 detik (70 magic damage total) dan efek Heal serta perolehan Shield 
+mereka berkurang sebesar 30% selama berada di dalam zona.
+
+Skill 3/Ultimate (Penjara Dimensi) [Zone Control/Soft CC]:
+[Cooldown: 40 detik]
+Vesper menciptakan dinding segi delapan berdiameter 6m di sekitar lokasi yang ditentukan (jangkauan 6m) selama 3.5 detik. 
+Musuh di dalam tidak bisa keluar melewati dinding (kecuali menggunakan Teleport atau skill tembus tembok seperti Bayangan Zed), 
+dan musuh yang menyentuh dinding terkena 60 magic damage serta 40% slow sine selama 2 detik.
+
+[8] SHIN (Assasin/Fighter) (Rhombus, Magenta) (280hp) [PENYESUAIAN]
+
+Basic Skill:
+Shin mencabik 1 musuh terdekat dengan jangkauan sangat dekat (2.5m) setiap 1.35 detik, memberikan 35 physical damage. 
+dan menambah +1 Petal Stack
+
+Passive (Petal Stack):
+Setiap basic attack yang mengenai hero musuh akan menambah +1 Petal Stack (maksimal 7 Stack).
+Setiap stack bertahan selama 5 detik; durasi akan ter-reset setiap kali stack bertambah, dan seluruh stack 
+akan hangus sepenuhnya jika durasi habis.
+
+Skill 1 (Penyerbuan) [Dash/Damage]:
+[Cooldown: 8 detik]
+Shin melesat cepat (bukan blink) ke arah yang ditentukan dengan jangkauan 7m, memberikan 45 physical damage kepada semua 
+musuh yang dilewati serta menambah +1 Petal Stack untuk setiap hero musuh yang terkena.
+
+Skill 2 (Tebasan Kelopak) [Burst/Utility]:
+[Cooldown: 10 detik]
+Shin melemparkan 3 kelopak tajam berbentuk kerucut ke depan dengan jangkauan 5.5m. Setiap kelopak memberikan 
+25 physical damage dan 20% slow selama 1.5 detik. Jika ketiga kelopak mengenai hero musuh yang sama, 
+Shin memperoleh +1 Petal Stack dan +25% movement speed selama 2 detik.
+
+Skill 3/Ultimate (Petal Area) [Area/Immunity]:
+[Cooldown: 36 detik]
+Shin menari berputar selama 3 detik, memperoleh imun terhadap SELURUH Hard CC/Stun dan Damage, namun terkena 20% slow alami 
+selama durasi berlangsung. Shin menembakkan harmoni petal berurutan searah jarum jam ke segala arah selama 2x (2 gelombang)
+dalam radius 6m sebanyak (4 + jumlah Petal Stack saat itu), dengan masing-masing petal memberikan 32 physical damage 
+(1 bonus petal akan mengurangi masing-masing 1.5 damage). Lalu seluruh Petal Stack kembali ke 0 setelah skill berakhir.
+
+[9] HIRADA (Ranged) (Upside Down Triangle, Lime/Olive) (210hp) [PENYESUAIAN]
+
+Basic Skill:
+Hirada menembakan wand ke 1 musuh dengan jangkauan 10m setiap 1.1 detik, memberikan 15 physical damage.
+
+Passive (Fokus Jarak):
+Semakin jauh jarak panah atau skill Hirada mengenai musuh, semakin besar damage-nya. 
+Damage meningkat hingga maksimal 25% bonus damage pada jangkauan maksimalnya
+
+Skill 1 (Tembakan Penembus) [Burst/Line]:
+[Cooldown: 8 detik]
+Hirada membidik selama 0.7 detik, lalu menembakkan vine tajam sejauh 12m yang menembus semua musuh di jalurnya. 
+Memberikan 60 physical damage ke musuh pertama yang terkena, dan berkurang 15% untuk setiap musuh berikutnya di belakangnya. 
+
+Skill 2 (Spore Peledak) [Utility/Escape]:
+[Cooldown: 12 detik]
+Hirada melompat mundur sejauh 2.5m sambil meninggalkan ranjau flower spore di posisi awalnya selama 4 detik (radius 2.5m). 
+Jika musuh menginjak ranjau tersebut, ranjau meledak dan memberikan 50 physical damage serta 40% slow sine selama 2 detik.
+
+Skill 3/Ultimate (Hujan Meteor) [Area/Zone]:
+[Cooldown: 38 detik]
+Hirada menembakkan spiky vine ke langit untuk menghujani area target (jangkauan 12m, durasi/animasi pelemparan 1.2 detik) Kemudian jatuh 
+dan membentuk area dengan radius 4m dengan 5 gelombang spiky vine jatuh selama 3 detik. Setiap gelombang memberikan 
+28 physical damage (total 140 damage jika terkena semua) dan memberikan 15% slow selama 1 detik yang dapat bertumpuk.
+
+[10] OSMIUM (Tank/Mage) (Hexagon 30°, Blue/Indigo) (515hp) [PENYESUAIAN]
+
+Basic Skill:
+Osmium melempar batuan biru dengan jangkauan 5m selama 1 detik, memberikan 10 magic damage. lemparan ke 4 ke 5 hanya jeda 0.5 detik
+
+Skill 1: (Benturan Kristal) [Slow/Shield]
+[Cooldown: 12 detik]
+Osmium menghantamkan energi magnetik ke tanah di sekelilingnya (radius 3.5m), memberikan 35 magic damage dan 25% slow selama 
+1.5 detik kepada musuh di sekitar. Untuk setiap hero musuh yang terkena (maksimal 3 hero), Osmium memperoleh 35 shield 
+selama 3 detik (maksimal 105 shield).
+
+Skill 2 (Lontaran Batu) [Poke/Synergy]:
+[Cooldown: 7 detik]
+Osmium menembakkan bongkahan batu biru ke arah yang ditentukan dengan jangkauan 6.5m, memberikan 35 magic damage pada musuh pertama yang 
+terkena dan memberinya tanda Resonansi selama 3 detik. Jika Osmium mengenai musuh yang bertanda Resonansi dengan lemparan cepat (ke-5) 
+dari Basic Skill, target terkena 20 magic damage tambahan dan 20% slow selama 1 detik.
+
+Skill 3/Ultimate (Tembok Tameng) [Area/Shield]:
+[Cooldown: 34 detik]
+Osmium menyusun batuan keras di langit selama 1.25 detik, selama ini Osmium memperoleh kekekebalan Soft CC dan 75 shield 
+(Dapat dibatalkan hard CC). lalu menjatuhkannya ke jangkauan 10m menjadi sebuah tembok horizontal sedikit cekung 
+yang lebanya 6m yang bertahan selama 5 detik. Tembok ini dapat memblokir segala proyektil (ultimate berjalan (nova, dll)). 
+Musuh yang terkena tembok dan area sekitar tembok akan sedikit terdorong keluar, menerima 80 magic damage dan slow 
+sine 30% selama 3 detik. Kemudian skill dapat diaktifkan kembali (selama tembok masih ada) untuk menarik tembok 
+ke arah Osmium; musuh/creep yang terseret akan tertarik sejauh 1.5m-5m (menyesuaikan sejauh apa Osmium) dan terkena stun 1 detik.
+
+[11] ANAHILTA (Fighter/Tank) (Square, Red) (380hp) [PENYESUAIAN]
+
+Basic Skill:
+Anahilta menyerang 1 musuh terdekat dengan Waraxe nya dalam jangkauan 2m setiap 1 detik. Setiap strike memberikan 18 physical damage. 
+Strike ke-4 (Mode Tebas) akan menebas dengan jangkauan 4m setengah lingkaran kedepan memberikan 32 physical damage dan 15% slow sine selama 3 detik.
+Setelah mode tebas habis/reset, Anahilta membutuhkan jeda ke strike awal tambahan 0.3 detik.
+
+Skill 1 (Perkuat) [Buff]:
+[Cooldown: 13 detik]
+Anahilta memperoleh kekebalan terhadap Soft CC (1 detik pertama), 15% movement speed, 15% damage reduction (baru), dan 50 shield selama 6 detik 
+dapat dibatalkan dengan mayoritas skill hero 
+
+Skill 2 (Penyerangan) [Lock/Damage]:
+[Cooldown: 11 detik]
+Anahilta menyergap bergerak ke arah musuh dalam jangkauan 5m, dan langsung membuka Mode Tebas/Strike-4 dari basic skill yang dapat digunakan 3 kali, dengan
+damage yang diperkuat 20% dan menerima 10hp dan 20 shield selama 2 detik (dapat ditumpuk). Kemudian setelah ketiga tebasan mengenai musuh/creature, 
+serangan terakhir akan menarget 1 musuh dalam jangkauan 2m membacok musuh dari atas, musuh menerima 75 physical damage dan 15% slow selama 2 detik.
+
+Skill 3/Ultimate (Pelampiasan) [Buff/Damage]:
+[Cooldown: 32 detik]
+Anahilta melompat dalam jangkauan 7m menarget 1 musuh (waktu melompat 0.8 detik), dan musuh yang terkena akan mendapatkan slow sine 30% selama 1.5 detik. 
+Kemudian Anahailta memperoleh peningkatan jangkauan basic attack 50%, kebal Soft CC, 10% movement speed, 8% damage reduction, dan 50 shield selama 5 detik
+
+[12] ECTIS (Support/Fighter) (Inverted Pentagon, Spring/Teal-Green) (320hp)
+
+Basic Skill:
+Ectis mengayunkan jangkar rantai ke 1 musuh terdekat dengan jangkauan 3.5m setiap 1.1 detik, memberikan 20 physical damage.
+
+Passive (Momentum):
+Setelah bergerak sejauh 6m, basic attack Ectis berikutnya memberikan +20 magic damage tambahan dan musuh tertarik ke arah Ectis
+ringan sejauh 0-1m (menyesuaikan jarak Ectis) dan mendapat 90% hard slow (tidak bs ditumpuk slow lain) selama 0.7 detik. 
+Passive cooldown: 10 detik.
+
+Skill 1 (Rantai Ketapel) [Enable/Reposition]:
+[Cooldown: 12 detik]
+Ectis menembakkan rantai ke 1 rekan tim dalam jangkauan 6m selama 3 detik (keduanya mendapat +20% movement speed). Saat diaktifkan ulang, 
+Ectis menarik dan melontarkan rekan tersebut melewati tubuhnya sejauh 4m ke depan (dapat menembus tembok tipis) serta memberinya 75 shield 
+selama 2 detik.
+
+Skill 2 (Benturan) [CC/Damage]:
+[Cooldown: 12 detik]
+Ectis menghantamkan jangkar lurus ke depan sejauh 5m, memberikan 45 physical damage dan 25% slow selama 1.5 detik. Jika mengenai 
+minimal 2 musuh, target akan saling dibenturkan ke tengah dan terkena Hard Stun selama 0.8 detik.
+
+Skill 3/Ultimate (Pusaran Jangkar) [Area/Buff]:
+[Cooldown: 36 detik]
+Ectis memutar rantai dalam radius 5m selama 3 detik, memperoleh 20% damage reduction dan kebal terhadap slow. Musuh di dalam area 
+terkena 30 magic damage per 0.75 detik (total 120 damage) dan terseret sedikit mengikuti arah putaran (arah putaran berganti antara 
+searah dan berlawanan jarum jam pada setiap penggunaan). Rekan tim yang masuk ke area ini langsung terbebas dari efek slow dan 
+mendapat +25% attack speed.
+
+GAME LEVELS:
+Level maksimal yang dapat dimiliki hero adalah 4.
+Level 1 > 2 > 3 > 4
+
+Builds:
+Terdapat 4 slot build yang dapat dimiliki seorang hero, build pertama langsung bisa diambil saat match dimulai
+
+Jenis-jenis Build:
+
+
+
+
+
+
+
+
+Desain dari Hero:
+Ragnar: 
+- Square
+- Hijau
+- punya kek pentungan senjata dan efek tebas
+- ada efek ulti yang kek imun dan mempercepat
+
+Kael: 
+- Triangle
+- Kuning
+- proyektil yang kecil kecil dan tajam segitiga
+
+Nova:
+- Circle
+- Biru
+- berbentuk bulat bulat efek magis dan pergerakan smooth
+
+Balthor:
+- Hexagon
+- Oranye/Kemerahan
+- berbentuk semacam pentungan besar senjatanya, dan efek getaran area dan gempa bumi kecil
+
+Zed:
+- Rhombus (Belah Ketupat)
+- Ungu
+- efek tebasan itu kek cambukan/pecut yang ada physic nya 
+
+Shin: (NEW):
+- efek ultimate nya memberikan harmoni nada overtone alami mulai dari ovretone ke 4, 4:5:6:7 plus bonus stack nya artinya ketika 
+full stack: 4:5:6:7:8:9:10:11:12:13:14
+
+Berikan sound sound effect atau webkit suara menghentak, dentuman, tebas, nyaring, dan bernada ringan
+
+
+
+
+
+

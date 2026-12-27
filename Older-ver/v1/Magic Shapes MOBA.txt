@@ -1,0 +1,167 @@
+HERO HERO DI "MAGIC SHAPES"
+1. Lebar map: 16m
+2. Diameter Turret (penuh 1 jalur): 15.5m
+Klasifikasi Jarak Serangan:
+Sangat Dekat: >=2m (Biasanya basic skill dan hero hero fighter, assasin, tank)
+Dekat: >=4m 
+Jauh: >=8m
+Sangat Jauh: >=12m
+
+Istilah:
+sine: efek yg berkurang perlahan dengan durasi yg ditentukan
+Slow sine: efek slow yang berkurang bertahap dengan durasi yg ditentukan
+Basic Attack: no coldown, menyerang biasa, kemampuan basic nya
+Stun terpental keatas: stun yg tidak bisa dilawan rekan tim saat berlangsung
+
+Damage: jenis damage biasa atau true damage
+Physical Damage: Damage diperkuat 10% ke target hero Fighter, Tank, dan Assasin
+Magic Damage: Damage diperkuat 10% ke semua target hero kecuali Mage dan Support
+
+Battle Spell/Power Ups: (anggap sudah proper dulu, sebagai skill tambahan aja)
+Semua Cooldown: 80 detik
+1. Teleport 
+2. Healing
+3. Inspire
+4. Petrify
+
+[1] RAGNAR (Fighter) (Square) (300hp)
+
+Basic Skill: 
+Ragnar menyerang 1 musuh terdekat dengan jangkauan sangat dekat (2m) setiap 1 detik.
+Setiap strike memberikan 20 physical damage dan memulihkan 4hp.
+
+Skill 1 (Penusukan) [Damage]:
+[Cooldown: 10 detik]
+Ragnar menusuk 1 target musuh ke depan dengan jangkauan 5m, 1 strike memberikan 100 physical damage 
+dan memberikan 30% slow selama 1.5 detik ke target musuh. Saat strike, Ragnar mendapatkan 100 shield selama 1.5 detik,
+dan setelahnya mendapatkan 60 shield selama 3 detik kedepan
+
+Skill 2 (Penebasan Area) [Slow]:
+[Cooldown: 12 detik]
+Ragnar menebas ke area depan dengan radius 4m, memberikan 60 physical damage dan 
+memberikan 50% slow sine selama 3 detik. 
+
+Skill 3/Ultimate (Memperkuat) [Immunity]:
+[Cooldown: 45 detik]
+Ragnar menghapus semua efek slow dan memperoleh 100 shield, 30% movement speed, 
+40% attack speed, dan kekebalan terhadap soft crowd control dan soft stun selama 5 detik
+
+
+[2] KAEL (Ranged) (Triangle) (200hp)
+
+Basic Skill:
+Kael menembakkan proyektil ke 1 target musuh dengan jangkauan 8m setiap 0.8 detik dan memberikan 15 damage
+
+Skill 1 (Triplets) [Slow]:
+[Cooldown: 8 detik]
+Kael menembakan 3 proyektil besar ke jangkauan depan bersamaan sejauh 8m, setiap proyektil 
+memberikan 40 damage dan 20% slow selama 2 detik ke musuh. Kael memperoleh 30% movement 
+speed secara sine selama 3 detik
+
+Skill 2 (Stunner) [Soft CC/Stun]:
+[Cooldown: 8 detik]
+Kael menembakan proyektil stun ke 1 musuh terdekat sejauh 10m, memberikan 100 damage dan 
+stun selama 1 detik
+
+Skill 3/Ultimate (Rage) [Lifesteal/Damage]:
+[Cooldown: 45 detik]
+Kael meningkatkan basic skill nya, jangkauan meningkat menjadi 10m, damage meningkat menjadi 50 damage,
+dan setiap serangan melambat menjadi 1.5 detik. Setiap proyektil yg mengenai lawan akan terkena 20% slow 
+selama 1 detik. Kael juga memperoleh 20hp tambahan setiap proyektil yg mengenai target. 
+Skill ini berlangsung selama 8 detik.
+
+
+[3]. Nova (Mage) (Circle) (250hp)
+
+Basic Skill:
+Nova menembakan orb kecil ke 1 target musuh dengan jangkauan 8m setiap 1 detik dan memberikan 12 magic damage
+
+Skill 1 (Pusaran) [Area/Slow]:
+[Cooldown: 10 detik]
+Nova membuat pusaran dengan diameter 4m selama 3 detik yg bisa diarahkan degan radius 8m, musuh yang berada di pusaran
+akan terkena 8 magic damage per 0.2 detik (40 magic damage/detik) dan 30% slow. Rekan Tim yang melewati 
+pusaran mendapatkan 10% movement speed selama 2 detik.
+
+Skill 2 (Penguatan Orb) [Damage]:
+[Cooldown: 8 detik]
+Nova menembakan 5 orb beruntun ke target musuh dengan jangkauan 6m selama 2 detik, setiap orb memberikan 15 magic damage, 
+dan slow 10% selama 2 detik yg bisa terakumulasi
+
+Skill 3/Ultimate (Super Orb) [Hard CC/Stun]:
+[Cooldown: 30 detik]
+Nova terkena 75% slow dan 75 shield untuk membentuk super orb selama 1.5 detik lalu menembakan super orb ke 1 target musuh 
+(jarak tidak terbatas dan hancur ketika menabrak tembok) dengan kecepatan lambat/sedang (6m/s). Memberikan 
+100 magic damage dan stun ke target musuh selama 2 detik
+
+
+[4]. Balthor (Tank) (Hexagon) (500hp)
+
+Basic Skill:
+Balthor menyerang 1 musuh terdekat dengan jangkauan sangat dekat (3m) setiap 1.5 detik. 
+Setiap strike memberikan 16 damage dan slow ke musuh 10% selama 1.5 detik
+
+Skill 1 (Getaran) [Shield/Slow]:
+[Cooldown: 10 detik]
+Balthor memperoleh 100 shield dan 50% kekebalan soft CC, membuat 3 gelombang getaran ke segala arah dengan 
+radius 4m selama 2 detik, setiap gelombang getaran memberikan 20 damage dan 10% slow selama 2 detik yang bisa terakumulasi.
+
+Skill 2 (Dash) [Dash/CC]:
+[Cooldown: 12 detik]
+Balthor melakukan dash ke arah yang ditentukan dengan jangkauan 5m, musuh yang terkena dash akan 
+terpental keatas/stun selama 0.8 detik
+
+Skill 3/Ultimate (Gempa Bumi) [Area/CC]:
+[Cooldown: 40 detik]
+Balthor membuat getaran retakan dengan radius sangat luas (8m), musuh yang berada dalam area akan terkena 60 damage dan 50% slow
+secara sine selama 4 detik, dengan tambahan musuh di radius 4m awal akan terpental keatas/stun selama 0.8 detik. Balthor juga 
+memperoleh 100 shield dan imun ke hard CC selama 2 detik.
+
+
+[5]. Zed (Assasin) (Rombus) (250hp)
+
+Basic Skill:
+Zed menebas 1 musuh terdekat dengan jangkauan sangat dekat (3m) setiap 0.9 detik, memberikan 22 physical damage.
+dan 3 tebasan beruntun yang mengenai 1 target yg sama, tebasan ke 4 memberikan 40 physical damage.
+
+Skill 1 (Bayangan) [Dash/Damage]:
+[Cooldown: 7 detik]
+Zed melakukan dash cepat menembus musuh ke arah yang ditentukan sejauh 5m, memberikan 55 physical damage pada musuh 
+yang dilewati. Jika mengenai minimal 1 hero musuh, Zed dapat mengaktifkan ulang skill ini dalam 2.5 detik 
+untuk melakukan dash kedua sejauh 5m (tanpa damage tambahan) (Dapat menembus tembok).
+
+Skill 2 (Kabut) [Mobility/Untargetable]:
+[Cooldown: 12 detik]
+Zed menghilang sesaat (tidak bisa ditarget selama 0.7 detik), lalu muncul di musuh terdekat 
+dalam jangkauan 5m (hanya bisa digunakan ketika ada musuh) dan memperoleh +30% movement speed, +15% attack speed, dan 50 shield
+selama 3 detik.
+
+Skill 3/Ultimate (Penguncian) [Burst/Mobility]:
+[Cooldown: 35 detik]
+Zed melesat mengitari 1 target musuh dalam jangkauan 4m selama 1.5 detik. selama durasi ini Zed kebal terhadap slow 
+dan proyektil single-target, memberikan 4 tebasan cepat (masing-masing 35 physical damage, total 140 damage) 
+
+[6]. Lumen (Support) (Pentagon) (250hp)
+
+Basic Skill:
+Lumen melemparkan sihir bulan ke 1 musuh terdekat dengan jangkauan 8m setiap 1 detik, memberikan 5 magic damage dan 5% slow 
+selama 1 detik ke lawan
+
+Skill 1 (Purnama) [Heal]:
+[Cooldown: 10 detik]
+Lumen memberikan instant heal 50hp keseluruh rekan tim dan dirinya sendiri dan memberikan 50 magic damage ke musuh dalam radius 6m. 
+Saat ultimate aktif, Lumen juga memberikan tambahan instant heal 20hp keseluruh rekan tim tanpa batas radius.
+
+Skill 2 (Pemantulan) [CC]:
+[Cooldown: 16 detik]
+Lumen melemparkan sihir bulan dengan jangkauan 6m yang dapat memantul sekali lagi ke musuh terdekatnya dengan jangkauan 4m,
+memberikan 50 magic damage, dengan pantulannya yang memberikan 70 magic damage dan hard stun selama 1.2 detik
+
+Skill 3/Ultimate (Peningkatan Tim) [Team Buff]:
+[Cooldown: 34 detik]
+Lumen memperoleh 35% movement speed ke dirinya sendiri serta memberikan 20% movement speed yang berkurang 
+bertahap keseluruh rekan tim selama 5 detik. 
+
+
+
+
+
