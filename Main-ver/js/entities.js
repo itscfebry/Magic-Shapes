@@ -4,14 +4,14 @@ const baseX=t=>t?L-6:6,spawnX=t=>t?L+5:-5;
 const inBush=o=>BUSH.find(b=>o.x>b.x&&o.x<b.x+b.w&&o.y>b.y&&o.y<b.y+b.h);
 function hidden(o,team){const b=o.h&&o.team!=team&&inBush(o);return!!b&&!(o.reveal>G.time)&&!G.units.some(a=>!a.dead&&a.team==team&&(dist(a,o)<2.5||inBush(a)==b))}
 function setLevel(u,lv){u.lvl=lv;const max=Math.round(u.h.hp*(1+LV_HP[lv-1]));u.hp+=max-u.max;u.max=max}
-function gainXP(u,v){if(u.lvl>=4)return;u.xp+=v;while(u.lvl<4&&u.xp>=XP_NEED[u.lvl-1]){u.xp-=XP_NEED[u.lvl-1];setLevel(u,u.lvl+1);fx('spawn',u.x,u.y,{color:'#f5c542',dur:.9});sfx('soft',u)}}
+function gainXP(u,v){if(u.lvl>=MAX_LV)return;u.xp+=v;while(u.lvl<MAX_LV&&u.xp>=XP_NEED[u.lvl-1]){u.xp-=XP_NEED[u.lvl-1];setLevel(u,u.lvl+1);fx('spawn',u.x,u.y,{color:'#f5c542',dur:.9});sfx('soft',u)}}
 function makeCamps(){for(const[x,y,buffType]of[[L/2-9,-15,'red'],[L/2-9,15,'blue'],[L/2+9,15,'red'],[L/2+9,-15,'blue']]){const red=buffType=='red';unit({kind:'creep',team:2,buffType,x,y,home:{x,y},r:1.1,hp:red?200:160,atk:red?20:18,reach:red?2.5:5,color:red?'#ff7a3d':'#46c8ff'})}}
 const later=(t,fn)=>G.timers.push({t,fn});
 const fx=(type,x,y,o={})=>G.fx.push({type,x,y,t:o.dur||.3,dur:.3,...o});
 function unit(o){const u={slows:[],shields:[],buffs:[],stun:0,air:0,acd:0,cd:[0,0,0],scd:0,face:o.team?Math.PI:0,dead:false,combo:0,think:0,swing:0,...o};u.max=u.hp;G.units.push(u);return u}
 function makeHero(key,team,spell){const h=HEROES[key];return unit({kind:'hero',key,h,team,spell,hp:h.hp,r:.8,x:spawnX(team),y:(Math.random()-.5)*6,lvl:1,xp:0,k:0,a:0,d:0,hitBy:new Map()})}
-function makeBuildings(){for(const team of[0,1])[[52,'turret',700,1],[28,'turret',700,2],[6,'base',1000,3]].forEach(([x,kind,hp,order])=>unit({kind,team,order,hp,r:kind=='base'?2.4:1.6,x:team?L-x:x,y:0}))}
-function makeWave(){for(const team of[0,1])for(let i=0;i<4;i++)unit({kind:'minion',team,hp:110+Math.min(60,G.time/6),power:Math.min(2,1+G.time/400),r:.4,x:baseX(team)+(team?-3:3),y:(i-1.5)*1.6})}
+function makeBuildings(){for(const team of[0,1])[[44,'turret',700,1],[25,'turret',700,2],[6,'base',1000,3]].forEach(([x,kind,hp,order])=>unit({kind,team,order,hp,r:kind=='base'?2.4:1.6,x:team?L-x:x,y:0}))}
+function makeWave(){for(const team of[0,1])for(let i=0;i<4;i++)unit({kind:'minion',team,hp:110+G.time/5,power:1+G.time/400,might:1+G.time/600,r:.4,x:baseX(team)+(team?-3:3),y:(i-1.5)*1.6})}
 // bangunan hanya bisa diserang berurutan: turret luar, turret dalam, base
 const exposed=u=>!u.order||!G.units.some(o=>o.team==u.team&&o.order&&o.order<u.order&&!o.dead);
 const buff=(u,k)=>u.buffs.reduce((s,b)=>s+(b[k]||0),0);
@@ -31,7 +31,7 @@ function hurt(t,amt,type,src,ult){
 function slow(t,amt,dur,sine,key){if(!t.h&&t.kind!='minion'||buff(t,'unslow')||buff(t,'unsoft'))return;if(key)t.slows=t.slows.filter(s=>s.key!=key);t.slows.push({amt,t:dur,dur,sine,key})}
 function stun(t,dur,type){if(t.order||untouchable(t)||buff(t,'unstun'))return;if(type=='soft'){if(buff(t,'unsoft'))return;dur*=1-buff(t,'resist')}else if(buff(t,'unhard'))return;t.stun=Math.max(t.stun,dur);if(type=='air')t.air=dur;if(type!='soft')t.hardAt=G.time}
 const cut=(u,v)=>u.cursed>G.time?v*.7:v;
-const shield=(u,v,t)=>u.shields.push({v:cut(u,v),t});
+const shield=(u,v,t)=>u.shields.push({v:cut(u,v*up(u,'sh')),t});
 const addBuff=(u,o,t)=>u.buffs.push({...o,t,dur:t});
 const heal=(u,v)=>{u.hp=Math.min(u.max,u.hp+cut(u,v));fx('ring',u.x,u.y,{r:1.4,color:'#8dffb0'})};
 function speed(u){const m=u.tether?.t>G.time?u.tether.m:u;const sl=u.slows.reduce((s,e)=>s+e.amt*(e.sine?Math.sin(Math.PI/2*e.t/e.dur):1),0);

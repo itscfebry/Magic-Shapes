@@ -1,5 +1,9 @@
 // Isi changelog: tambahkan penyesuaian dan hero baru di bagian atas PATCH
 const PATCH=[
+ ['7.0',['Level maksimal 6 dengan bonus khusus tiap hero','XP membunuh hero minimal 75, sesuai selisih level','Lumen, Ectis, Balthor, Osmium mendapat 40% XP dari hasil rekan tim','Bot memakai skill dan spell sesuai situasi, dan mundur saat kalah jumlah']],
+ ['6.4.2',['Batu mid: gaya tumpukan, bentuk segi enam tidak beraturan, sedikit lebih besar','Area mid sedikit lebih panjang dan lebih sempit']],
+ ['6.4.1',['Batu di mid: panjang 3 → 2m, menempel di ujung rumput, bentuk lebih alami']],
+ ['6.4',['Map diperpendek: panjang 144 → 124, jarak antar turret, base, dan mid lebih dekat','Batu di mid menjadi balok tipis dan sejajar dengan semak','Minion menguat tiap gelombang: menit 10 HP 230, damage ke hero dan minion 2x, damage ke turret 2,5x','Scrollbar dibuat tipis dan senada','Perbaikan teks lobby: ultimate Ragnar 6 detik, dash Shin 7m']],
  ['6.3',['Buff Osmium: cooldown Tembok Tameng 40 → 34 dtk, waktu susun 1,5 → 1,25 dtk']],
  ['6.2.1',['Ectis: rantai maksimal 8m, kecepatan mengikuti rekan yang dirantai','Perbaikan: cooldown Ketapel tidak berjalan bila rantai dibiarkan habis','Map: gap turret 2-3 lebih panjang, rumput setengah menjorok keluar']],
  ['6.2',['Hero terakhir: Ectis (Support/Fighter) dengan rantai berfisika ringan','Suara baru: rantai, jangkar, pusaran','Anahilta: cooldown ultimate 32 → 30 dtk']],
@@ -34,10 +38,10 @@ const DETAIL={
  vesper:['7m, tiap 1,1 dtk. 14 magic.','Rantai lurus 7m, kena hero pertama: 45 magic, tarik 3m, slow 25% 1,5 dtk.','Zona diameter 4m, jarak 7m, 3,5 dtk: 10 magic per 0,5 dtk (total 70). Heal dan shield -30%.','Dinding segi delapan diameter 6m, jarak 6m, 3,5 dtk. Sentuh dinding: 60 magic, slow sine 40% 2 dtk. Bisa ditembus Teleport dan Bayangan Zed.']};
 const MECH=[
  ['Kecepatan',['Area spawn memberi +20% speed yang memudar selama 5 detik.','Fighter normal; Mage, Ranged, Support 5% lebih lambat; Assasin dan Tank 5% lebih cepat (menurut peran pertama).']],
- ['Level dan XP',['XP naik level: 150, 180, 220. Maksimal level 4, ultimate di level 3.','Level 1-4: HP +0/5/10/15%, damage +0/2/4/8%, speed -4/0/+2/+4%.','Minion 40 XP, creature 100 XP, Turret/base 100 XP. Rekan tim dapat 10%.']],
+ ['Level dan XP',['XP naik level: 150, 180, 220, 280, 350. Maksimal level 6, ultimate di level 3.','Level 1-6: HP +0/5/10/15/20/25%, damage +0/2/4/6/8/10%, speed -4/0/+4/+8/+10/+12%.','Tiap hero punya bonus level sendiri.','Minion 40 XP, creature 100 XP, turret/base 100 XP, hero 100 ± 12,5 per selisih level (minimal 75). Rekan tim dapat 10%, tank/support 40%.']],
  ['Jungle dan semak',['Red Buff: 200 HP, 20 damage, jangkauan 2,5m. Hadiah: heal 50.','Blue Buff: 160 HP, 18 damage, jangkauan 5m. Hadiah: shield 75 selama 6 detik.','Muncul lagi 45 detik. Semak menyembunyikan hero sampai musuh dekat atau ia menyerang.']],
  ['Perlindungan turret',['Turret dan base menahan 90% damage jika tidak ada minion lawan di areanya.','Ultimate tidak melukai turret, kecuali efek buff diri (Rage Kael, Ragnar).']],
- ['Minion',['4 per tim tiap 15 detik, menyerang tiap 1 detik.','HP 110, naik bertahap sampai 170.','Damage: 8 ke minion, 3 ke hero, 22 ke turret/base (naik sampai 2x).']],
+ ['Minion',['4 per tim tiap 15 detik, menyerang tiap 1 detik.','Menguat terus tiap gelombang.','HP 110 di awal, 170 di menit 5, 230 di menit 10.','Damage awal: 8 ke minion, 3 ke hero, 22 ke turret/base. Menit 10: 16, 6, dan 55.']],
  ['Turret dan base',['Harus dihancurkan berurutan: turret luar, turret dalam, base.','HP turret 700, base 1000. Jangkauan diameter 15,5m, menyerang tiap 1,2 detik.','Damage 55 ke hero, 40 ke minion. Minion diserang lebih dulu.']],
  ['Battle spell (cooldown 80 detik)',['Teleport: blink 6m seketika, bisa menembus tembok.','Healing: pulihkan 100 HP.','Inspire: +50% attack speed 5 detik.','Petrify: stun 1 detik radius 4m.']],
  ['Aturan umum',['Physical +10% ke Fighter, Tank, Assasin.','Magic +10% ke selain Mage dan Support.','Respawn 6 detik, bertambah seiring waktu (maks 30). Area base memulihkan HP.']]];

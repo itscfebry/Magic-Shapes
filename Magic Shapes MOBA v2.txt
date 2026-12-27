@@ -324,20 +324,62 @@ searah dan berlawanan jarum jam pada setiap penggunaan). Rekan tim yang masuk ke
 mendapat +25% attack speed.
 
 GAME LEVELS:
-Level maksimal yang dapat dimiliki hero adalah 4.
-Level 1 > 2 > 3 > 4
+Level maksimal yang dapat dimiliki hero adalah 6.
+Level 1 > 2 > 3 > 4 > 5 > 6
+XP Need: 150/180/220/280/350
+Ulti Terbuka: tetap level 3
+Peningkatan HP: 0/0.05/0.1/0.15/0.2/0.25
+Peningkatan Damage: 0/0.02/0.04/0.06/0.08/0.1
+Peningkatan Mov.Speed: -0.04/0/0.04/0.08/0.1/0.12
 
-Builds:
-Terdapat 4 slot build yang dapat dimiliki seorang hero, build pertama langsung bisa diambil saat match dimulai
+Peningkatan Tambahan Hero Khusus:
+[1] Ragnar
+Peningkatan Heal/Lifesteal (Basic Attack): 0/0.02/0.04/0.08/0.16/0.2
+Peningkatan Shield: 0/0/0/0.1/0.2/0.3
 
-Jenis-jenis Build:
+[2] Kael
+Peningkatan Attack Speed: 0/0.03/0.06/0.09/0.12/0.15
+Peningkatan Heal (Ultimate): 0/0/0/0.1/0.15/0.2
 
+[3] Nova
+Peningkatan Cooldown Reduction: 0/0.02/0.04/0.06/0.08/0.1
+Peningkatan Shield (Ultimate): 0/0/0/0.1/0.15/0.2
 
+[4] Balthor
+Peningkatan Shield: 0/0/0/0.1/0.15/0.25
+Peningkatan Cooldown Reduction: 0/0.02/0.04/0.06/0.08/0.1
 
+[5] Zed
+Peningkatan Cooldown Reduction: 0/0.03/0.06/0.09/0.12/0.15
+Peningkatan Shield (Skill 2): 0/0/0/0.1/0.15/0.2
 
+[6] Lumen
+Peningkatan Skill Heal (Skill 1): 0/0.05/0.1/0.20/0.30/0.35
+Peningkatan Cooldown Reduction: 0/0/0/0.05/0.1/0.15
 
+[7] Vesper
+Peningkatan Cooldown Reduction: 0/0.03/0.06/0.09/0.12/0.15
+Peningkatan Damage (Skill 2): 0/0/0/0.05/0.1/0.15
 
+[8] Shin
+Peningkatan Attack Speed: 0/0.03/0.06/0.09/0.12/0.15
+Peningkatan Cooldown Reduction: 0/0/0/0.05/0.1/0.15
 
+[9] Hirada
+Peningkatan Attack Speed: 0/0.02/0.04/0.06/0.08/0.1
+Peningkatan Damage Skill (Skill 1 & 2): 0/0/0/0.05/0.08/0.12
+
+[10] Osmium
+Peningkatan Shield: 0/0.05/0.1/0.15/0.2/0.3
+Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.15/0.20
+
+[11] Anahilta
+Peningkatan Shield: 0/0.04/0.08/0.12/0.16/0.2
+Peningkatan Heal (Skill 2): 0/0/0/0.1/0.2/0.3
+
+[12] Ectis
+Peningkatan Range (Skill 1(jangkauan dan lontaran)): 0/0.05/0.1/0.2/0.25/0.25
+Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.15/0.20
 
 Desain dari Hero:
 Ragnar: 

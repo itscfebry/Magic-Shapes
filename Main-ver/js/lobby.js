@@ -1,13 +1,13 @@
 const $=id=>document.getElementById(id);
 let pick='ragnar',spell='healing',size=4;
-const INFO={ragnar:['Tusuk 5m, 100 damage, slow, shield','Tebas area 4m, slow sine 50%','Imun slow, shield, lebih cepat 5 detik'],
+const INFO={ragnar:['Tusuk 5m, 100 damage, slow, shield','Tebas area 4m, slow sine 50%','Imun slow, shield, lebih cepat 6 detik'],
  kael:['3 proyektil segitiga, slow','Stun 1 detik sejauh 10m','Serangan 50 damage, lifesteal 8 detik'],
  nova:['Pusaran sihir yang bisa diarahkan','5 orb beruntun, slow bertumpuk','Super orb tanpa batas jarak, stun 2 detik'],
  balthor:['3 gelombang getaran, shield','Dash 5m, musuh terpental','Gempa 8m, slow dan stun'],
  zed:['Dash tembus, bisa dua kali','Menghilang lalu muncul di musuh','Mengitari target, 4 tebasan'],
  lumen:['Heal tim 50 HP dan damage sekitar','Sihir memantul, hard stun','Tim dan diri lebih cepat'],
  vesper:['Rantai lurus 7m, menarik hero','Zona kutukan, heal dan shield -30%','Dinding segi delapan yang mengurung'],
- shin:['Dash 6m, menambah Petal Stack','3 kelopak kerucut, slow','Tarian 3 detik, kebal, 2 gelombang petal'],
+ shin:['Dash 7m, menambah Petal Stack','3 kelopak kerucut, slow','Tarian 3 detik, kebal, 2 gelombang petal'],
  hirada:['Tembakan lurus 12m yang menembus','Lompat mundur dan tinggalkan ranjau','Hujan vine radius 4m, slow bertumpuk'],
  osmium:['Hantaman radius 3,5m, slow dan shield','Batu 6,5m, memberi tanda Resonansi','Tembok penahan proyektil, bisa ditarik'],
  anahilta:['Shield, speed, dan tahan damage','Sergap, 3 tebasan kuat lalu bacokan','Lompat ke musuh, jangkauan bertambah'],

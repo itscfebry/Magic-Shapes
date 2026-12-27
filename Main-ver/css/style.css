@@ -69,3 +69,7 @@ dialog h3{margin:14px 0 4px;color:var(--ac)}dialog ul p{margin:6px 0;line-height
 #kda{position:fixed;left:8px;top:8px;padding:6px 10px;font-weight:800;white-space:pre;pointer-events:none}
 #btns button.off{filter:grayscale(1) brightness(.45)}
 @media(max-width:860px){#kda{top:calc(62px + min(170px,34vw));font-size:11px}}
+/* scrollbar tipis senada */
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:#2a2e3c;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:#474d63}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#2a2e3c transparent}}
