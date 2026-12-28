@@ -1,5 +1,13 @@
 // Isi changelog: tambahkan penyesuaian dan hero baru di bagian atas PATCH
 const PATCH=[
+ ['8.3',['Bot menghindari area Ice Blast, hujan vine Hirada, dan tembok Osmium bila serangan itu akan membunuhnya']],
+ ['8.2',['Indikator bidik tiap skill kini sesuai bentuk dan ukuran hitbox','Intania: warna cyan pucat, kristal es pada Frosting, bola es jatuh dan gelombang kejut pada Ice Blast','Freezing ditandai HP bar biru es dan serpihan es, warna badan tetap','Shin: 3 kelopak tampil sebagai bilah ke depan; Ragnar: efek Tebas setengah lingkaran']],
+ ['8.1',['Hero baru: Intania (Mage)','Telegraph area untuk skill berdelay (Anahilta, Osmium, Hirada, Intania)','Warna penanda untuk ulti Nova, Freezing, dan frost','Mobile: minimap di pojok kiri atas, analog gerak diturunkan']],
+ ['8.0',['Mobile: analog bidik saat tombol skill ditahan dan digeser','Mode pick: pilih hero tim dan musuh','Simulasi match (dev) dengan data per match dan ringkasan','Pengacakan hero kini merata']],
+ ['7.4',['Shin: ultimate hanya melukai musuh yang terkena kelopak (sebelumnya semua musuh dalam radius 6m)']],
+ ['7.3',['Avenn: Hisap memberi +10% speed 3 dtk','Avenn: Dash memberi 22 physical damage','Avenn: setelah Omnislash +25% speed 3 dtk dan 1 dash','Avenn: Omnislash langsung berhenti bila tidak ada target','Avenn: target Omnislash terkunci, hanya bisa bergerak']],
+ ['7.2',['Avenn: muatan dash hangus bila tidak dipakai dalam 1,5 dtk, dengan indikator di tombol','Avenn: Omnislash memberi slow 50% ke target utama, dan damage 20% ke musuh lain radius 4m','Cooldown skill dan spell berjalan saat hero mati','Urutan Avenn di lobby jadi hero ke-13']],
+ ['7.1',['Perbaikan crash saat membidik skill Avenn','Efek baru Avenn: area kerucut, jejak dash, tebasan Omnislash, dan suara dash','Hero baru: Avenn (Assasin), dengan bonus level lifesteal basic dan cooldown reduction','Hirada: HP 210 → 230, lompat mundur 2,5 → 3m']],
  ['7.0',['Level maksimal 6 dengan bonus khusus tiap hero','XP membunuh hero minimal 75, sesuai selisih level','Lumen, Ectis, Balthor, Osmium mendapat 40% XP dari hasil rekan tim','Bot memakai skill dan spell sesuai situasi, dan mundur saat kalah jumlah']],
  ['6.4.2',['Batu mid: gaya tumpukan, bentuk segi enam tidak beraturan, sedikit lebih besar','Area mid sedikit lebih panjang dan lebih sempit']],
  ['6.4.1',['Batu di mid: panjang 3 → 2m, menempel di ujung rumput, bentuk lebih alami']],
@@ -24,6 +32,8 @@ const PATCH=[
  ['3.0',['Kontrol ala MOBA, indikator hero, garis HP, teleport menjadi blink, optimasi']]];
 // tiap hero: basic, lalu skill 1, 2, 3 (cooldown diambil dari config)
 const DETAIL={
+ intania:['7m, tiap 1 dtk. 12 magic. Lemparan ke-4 pada target sama: slow 10% 2 dtk.','Kerucut 60°, 8m: 48 magic. Dalam 6m: frost 0,8 dtk, slow 10% 2 dtk, terdorong 0-2m. Frost: tidak bisa bergerak, kena damage, atau slow.','Lempar es 7m (0,8 dtk, radius 2,5m): 20 damage, Freezing 3-6 dtk (6 damage tiap 0,8 dtk, slow 5%).','Meteor es 12m, radius 6m, jatuh 1,2 dtk: 160 magic, slow sine 25% 2,5 dtk, Freezing 3 dtk.'],
+ avenn:['2,5m, tiap 0,76 dtk. 18 physical, heal 5.','Kerucut 45°, 5m: 50 physical, heal 25-50 per hero (ikut HP dasar target), 10 per creep, +10% speed 3 dtk. Soul Mark 3 dtk mengunci dash/blink dan spell.','Dash 4,5m, 3 kali (tiap lanjutan harus dipakai dalam 1,5 dtk atau hangus), menembus batu dan tembok Osmium. 22 physical dan slow sine 15% 1 dtk.','Target hero atau creature 6m (bukan minion): 10 tebasan x 18 dalam 2,2 dtk, kebal. Heal 3-6 per tebasan, 2x bila ada Soul Mark. Pindah target dalam 4m. Target terkunci (hanya bisa bergerak) dan slow 50%; musuh lain dan creep radius 4m hanya kena 20% damage. Berhenti langsung bila tidak ada target; setelahnya +25% speed 3 dtk dan 1 dash.'],
  ragnar:['2m, tiap 1 dtk. 20 physical, heal 6.','Tusuk 5m: 100 physical, slow 30% 1,5 dtk. Shield 100 (1,5 dtk), lalu 60 (3 dtk).','Tebas depan 4m: 60 physical, slow sine 50% 3 dtk.','Hapus slow, shield 100, +30% speed, +40% attack speed, imun soft CC 6 dtk.'],
  kael:['8m, tiap 0,8 dtk. 15 damage.','3 proyektil 8m: 40 damage dan slow 20% 2 dtk per proyektil. +30% speed sine 3 dtk.','10m: 100 damage, stun 1 dtk.','8 dtk: basic 10m, 50 damage, tiap 1,5 dtk, slow 20% 1 dtk, heal 20 per hit.'],
  nova:['8m, tiap 1 dtk. 12 magic.','Pusaran diameter 4m, jarak 8m, 3 dtk: 8 magic per 0,2 dtk, slow 30%. Tim yang lewat +10% speed 2 dtk.','5 orb dalam 2 dtk, 6m: 15 magic, slow 10% bertumpuk 2 dtk.','Charge 1,5 dtk (slow 75%, shield 75). Orb 6 m/dtk tanpa batas jarak, hancur kena tembok: 100 magic, stun 2 dtk.'],

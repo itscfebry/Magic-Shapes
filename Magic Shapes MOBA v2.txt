@@ -221,7 +221,7 @@ selama durasi berlangsung. Shin menembakkan harmoni petal berurutan searah jarum
 dalam radius 6m sebanyak (4 + jumlah Petal Stack saat itu), dengan masing-masing petal memberikan 32 physical damage 
 (1 bonus petal akan mengurangi masing-masing 1.5 damage). Lalu seluruh Petal Stack kembali ke 0 setelah skill berakhir.
 
-[9] HIRADA (Ranged) (Upside Down Triangle, Lime/Olive) (210hp) [PENYESUAIAN]
+[9] HIRADA (Ranged) (Upside Down Triangle, Lime/Olive) (230hp) [PENYESUAIAN]
 
 Basic Skill:
 Hirada menembakan wand ke 1 musuh dengan jangkauan 10m setiap 1.1 detik, memberikan 15 physical damage.
@@ -237,7 +237,7 @@ Memberikan 60 physical damage ke musuh pertama yang terkena, dan berkurang 15% u
 
 Skill 2 (Spore Peledak) [Utility/Escape]:
 [Cooldown: 12 detik]
-Hirada melompat mundur sejauh 2.5m sambil meninggalkan ranjau flower spore di posisi awalnya selama 4 detik (radius 2.5m). 
+Hirada melompat mundur sejauh 3m sambil meninggalkan ranjau flower spore di posisi awalnya selama 4 detik (radius 2.5m). 
 Jika musuh menginjak ranjau tersebut, ranjau meledak dan memberikan 50 physical damage serta 40% slow sine selama 2 detik.
 
 Skill 3/Ultimate (Hujan Meteor) [Area/Zone]:
@@ -323,6 +323,56 @@ terkena 30 magic damage per 0.75 detik (total 120 damage) dan terseret sedikit m
 searah dan berlawanan jarum jam pada setiap penggunaan). Rekan tim yang masuk ke area ini langsung terbebas dari efek slow dan 
 mendapat +25% attack speed.
 
+[13] AVENN (Assasin) (Rhombus, Warm Red) (245hp)
+
+Basic Skill:
+Avenn mencakar 1 musuh dengan jangkauan 2.5m selama 0.76 detik, memberikan 18 physical damage dan memperoleh 5hp (termasuk creeps)
+
+Skill 1 (Hisap) [Heal/Anti-Mobility]:
+[Cooldown: 12 detik]
+Avenn melemparkan taburan roh menyebar (kerucut tipis 45 derajat membuka) ke target dengan jangkauan 5m ke arah yang ditentukan, 
+memberikan 50 physical damage, memperoleh 25-50hp untuk hero/10hp untuk creeps (dapat ditumpuk), 10% movement speed selama 3 detik, 
+dan menanamkan Soul Mark selama 3 detik. Musuh yang terkena Soul Mark tidak dapat menggunakan skill kabur (dash/blink) dan spell 
+(kecuali skill mov.speed).
+
+Skill 2 (Dash) [Dash]:
+[Cooldown: 10 detik]
+Avenn melesat cepat seperti kabut ke arah yang ditentukan sejauh 4.5m (dapat menembus tembok tipis), (bertipe dash lemah), dapat digunakan selama 3 kali 
+(skill aktif durasi 1.5 detik) Musuh yang terkena akan mendapatkan 22 physical damage (66 total) dan slow sine 15% selama 1 detik
+
+Skill 3/Ultimate (Omnislash) [Burst]:
+[Cooldown: 45 detik]
+Avenn melesat menyambar 1 target lawan dalam jangkauan 6m dan kemudian melebur menjadi roh bayangan mengikuti target (tidak dapat ditarget serta kebal terhadap segala damage dan CC),
+target/musuh terlock dan terkena 50% slow, lalu mencakar-tebas lawan sebanyak 10 kali dengan tempo yang semakin cepat mengikuti 10 sudut garis acak oktagon selama 2.2 detik dalam radius 4m. Setiap tebasan 
+memberikan 18 physical damage (total 180 damage) dan memulihkan 3-6 HP (6-12 HP jika target memiliki Soul Mark) (musuh yang berada dalam radius omnislash terkena 20% damage dan tidak ada hp tambahan). 
+Jika target tereliminasi sebelum 10 tebasan selesai, sisa tebasan akan otomatis berpindah menyambar musuh terdekat dalam radius 4m. Setelah itu Avenn memperoleh 
+25% movement speed selama 3 detik dan dapat menggunakan skill 2 dash nya 1 kali.
+
+[14] INTANIA (Mage) (Circle, Silver) (290hp)
+
+Basic Skill:
+Intania melempar sihir es ke 1 target musuh dengan jangkauan 7m setiap 1 detik dan memberikan 12 magic damage. Jika 3 lemparan mengenai target yg sama, 
+lemparan ke 4 memberikan tambahan slow 10% selama 2 detik
+
+Skill 1 (Frosting) [CC]:
+[Cooldown: 12 detik]
+Intania menyebarkan sihir beku ke area depan dengan jangkauan 8m yang merambat dan memberikan 48 magic damage. musuh dalam jangkauan 6m akan terkena stun 
+frost selama 0.8 detik dan 10% slow selama 2 detik, dan musuh akan terdorong keluar (knockback) 0-2m (menyesuaikan jarak target).
+
+Skill 2 (Freezing) [Slow]:
+[Cooldown: 12 detik]
+Intania melempar ramuan es ke target musuh dalam jangkauan 7m (waktu pelemparan 0,8 detik, radius terkena 2.5m, dan tidak bisa mengikuti musuh setelah 
+terlempar aka musuh bisa menghindar selama es terlempar). musuh yg terkena lemparan menerima 20 damage, dan Freezing Effect selama 3-6 detik. 
+Freezing Effect: merupakan efek freezing yang dapat menguras 6hp setiap 0.8 detik (menggetarkan kamera) dan efek slow 5%. Efek ini tidak dapat digandakan
+
+Skill 3 (Ice Blast) [Damage/Slow]:
+[Cooldown: 36 detik]
+Intania memanggil meteor es yg dapat diarahkan dalam jangkauan 12m, lalu menjatuhkan meteor es raksasa dengan radius 6m (durasi jatuh 1.2 detik). musuh yang 
+terkena akan menerima 160 magic damage secara instan, 25% slow sine selama 2.5 detik, dan Freezing Effect selama 3 detik.
+
+
+
+
 GAME LEVELS:
 Level maksimal yang dapat dimiliki hero adalah 6.
 Level 1 > 2 > 3 > 4 > 5 > 6
@@ -380,6 +430,10 @@ Peningkatan Heal (Skill 2): 0/0/0/0.1/0.2/0.3
 [12] Ectis
 Peningkatan Range (Skill 1(jangkauan dan lontaran)): 0/0.05/0.1/0.2/0.25/0.25
 Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.15/0.20
+
+[13] Avenn
+Peningkatan Heal/Lifesteal (Basic Attack): 0/0.02/0.04/0.08/0.16/0.2
+Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.18/0.2
 
 Desain dari Hero:
 Ragnar: 

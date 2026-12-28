@@ -12,15 +12,28 @@ const USE={
  hirada:[c=>c.d>3&&c.d<=12,c=>c.d<4,c=>c.d<=12&&(c.f.stun>0||c.r<.5||c.n(12)>1)],
  osmium:[c=>c.n(3.5)>0,c=>c.d<=6.5,c=>c.u.stone?c.u.stone.t<1.5||c.u.stone.pts.some(p=>dist(p,c.f)>dist(p,c.u)):c.orb||c.d>=8&&c.d<=11],
  anahilta:[c=>c.d<=6,c=>c.d<=5,c=>c.d<=7&&(c.r<.6||c.n(7)>1)],
- ectis:[c=>c.u.tether?.t>G.time?c.u.tether.m.hp<c.u.tether.m.max*.4:c.hurtMate||c.d<8,c=>c.d<=5,c=>c.n(5)>1||c.d<4&&c.me<.5]};
+ intania:[c=>c.d<=6,c=>c.d<=7,c=>c.d<=12&&(c.n(12)>1||c.r<.5||c.f.stun>0)],
+ ectis:[c=>c.u.tether?.t>G.time?c.u.tether.m.hp<c.u.tether.m.max*.4:c.hurtMate||c.d<8,c=>c.d<=5,c=>c.n(5)>1||c.d<4&&c.me<.5],
+ avenn:[c=>c.d<=5,c=>c.d>2.5&&c.d<7,c=>c.d<=6&&(c.r<.55||c.n(6)>1)]};
 function think(u,foe,back){const d=foe?dist(u,foe):99,home=u.team?0:Math.PI,orb=G.shots.find(s=>s.ult&&s.team!=u.team);
  const c={u,f:foe||{},d,r:foe?foe.hp/foe.max:1,me:u.hp/u.max,orb,n:x=>enemies(u,x).filter(o=>o.h).length,hurtMate:allies(u).some(m=>m!=u&&dist(u,m)<8&&m.hp<m.max*.55)};
  if(u.spell=='healing'&&c.me<.45||u.spell=='petrify'&&c.n(4)||u.spell=='inspire'&&!back&&d<=u.h.range+1||u.spell=='teleport'&&back&&c.me<.3&&d<8)useSpell(u);
- const escape={shin:0,balthor:1,zed:0}[u.key],noChase={anahilta:[1,2],zed:[1,2]}[u.key]||[];
+ const escape={shin:0,balthor:1,zed:0,avenn:1}[u.key],noChase={anahilta:[1,2],zed:[1,2],avenn:[1]}[u.key]||[];
  for(const i of[2,0,1]){const again=i==2&&u.stone?.t>0||i==0&&u.tether?.t>G.time;if(!again&&(u.cd[i]>0||i==2&&u.lvl<ULT_LV))continue;
   const run=back&&i===escape&&d<8;if(!run&&(back&&noChase.includes(i)||!foe&&u.key!='lumen'&&u.key!='ectis'&&!(u.key=='osmium'&&i==2&&(orb||u.stone))||!USE[u.key][i](c)))continue;
   const aim=orb&&u.key=='osmium'&&i==2?orb.src:foe;cast(u,i,run?home:aim?Math.atan2(aim.y-u.y,aim.x-u.x):u.face,aim?dist(u,aim):0);return}}
-function heroAI(u,dt){const dir=u.team?-1:1,foe=enemies(u,11).find(o=>o.h),mins=G.units.filter(o=>!o.dead&&o.kind=='minion'&&o.team==u.team);
+// area berbahaya yang sudah ditandai: at = kena pertama, end = berakhir
+function danger(u,x,y,r,at,end,dmg){G.dangers=(G.dangers||[]).filter(d=>d.end>G.time&&d.end<G.time+5);G.dangers.push({x,y,r,team:u.team,at:G.time+at,end:G.time+end+.05,dmg:dmg*(1+LV_DMG[u.lvl-1])})}
+// hanya menghindar kalau akan mati. Urutan: jalan bila sempat, lalu dash, lalu teleport
+function dodge(u,dt){const hp=u.hp+u.shields.reduce((s,e)=>s+e.v,0);
+ const z=G.dangers?.find(d=>d.team!=u.team&&d.end>G.time&&d.end<G.time+5&&hp<=d.dmg&&dist(u,d)<d.r+u.r+1);if(!z)return false;
+ const need=z.r+u.r+.3-dist(u,z);if(need<=0)return true; // sudah aman: tunggu di luar
+ const a=Math.atan2(u.y-z.y,u.x-z.x),left=(z.at>G.time?z.at:z.end)-G.time;
+ if(need/speed(u)>=left){const[i,len]={shin:[0,7],balthor:[1,5],zed:[0,5],avenn:[1,4.5],hirada:[1,3]}[u.key]||[];
+  if(i!=null&&u.cd[i]<=0&&len>=need){cast(u,i,u.key=='hirada'?a+Math.PI:a,len);return true}
+  if(u.spell=='teleport'&&u.scd<=0&&dist({x:u.x+(u.team?6:-6),y:u.y},z)>=z.r+u.r){useSpell(u);return true}}
+ walk(u,u.x+Math.cos(a)*3,u.y+Math.sin(a)*3,dt);return true}
+function heroAI(u,dt){if(dodge(u,dt))return;const dir=u.team?-1:1,foe=enemies(u,11).find(o=>o.h),mins=G.units.filter(o=>!o.dead&&o.kind=='minion'&&o.team==u.team);
  const tower=enemies(u,TURRET_R+2).find(o=>o.order),safe=!tower||mins.some(m=>dist(m,tower)<TURRET_R);
  if(u.hp<u.max*.3)u.back=true;if(u.hp>u.max*.8)u.back=false;
  const back=u.back||u.hp<u.max*.5&&enemies(u,9).filter(o=>o.h).length>allies(u).filter(m=>dist(u,m)<9).length;
@@ -37,4 +50,4 @@ function minionAI(u,dt){const t=enemies(u,6).find(o=>o.kind!='creep');
 function turretAI(u){if(u.acd>0)return;const list=enemies(u,TURRET_R),t=list.find(o=>o.kind=='minion')||list.find(o=>!untouchable(o,true));u.aim=t;if(!t)return;
  u.acd=1.2;shoot(u,{target:t,spd:14,r:.4,color:u.team?'#ff6b6b':'#6bb6ff',hit:o=>hurt(o,o.kind=='minion'?40:55,0,u)});sfx('thump',u)}
 // creature jungle: diam di tempat, menyerang hero terdekat dalam jangkauan
-function creepAI(u){u.x+=(u.home.x-u.x)*.02;u.y+=(u.home.y-u.y)*.02;if(u.acd>0)return;const t=enemies(u,u.reach).find(o=>o.h);if(!t)return;u.acd=1;shoot(u,{target:t,spd:12,r:.3,color:u.color,hit:o=>hurt(o,u.atk,0,u)})}
+function creepAI(u){u.x+=(u.home.x-u.x)*.02;u.y+=(u.home.y-u.y)*.02;if(u.acd>0||locked(u))return;const t=enemies(u,u.reach).find(o=>o.h);if(!t)return;u.acd=1;shoot(u,{target:t,spd:12,r:.3,color:u.color,hit:o=>hurt(o,u.atk,0,u)})}

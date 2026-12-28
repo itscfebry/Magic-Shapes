@@ -28,7 +28,7 @@ function hurt(t,amt,type,src,ult){
  for(const s of t.shields){const a=Math.min(s.v,amt);s.v-=a;amt-=a}
  t.hp-=amt;
  if(t.hp<=0){t.dead=true;if(t.kind=='hero'){G.kills[1-t.team]++;t.respawn=Math.min(30,6+G.time/15);sfx('boom',t)}else if(t.order){sfx('boom',t);if(t.kind=='base'){G.over=true;G.winner=1-t.team}}}}
-function slow(t,amt,dur,sine,key){if(!t.h&&t.kind!='minion'||buff(t,'unslow')||buff(t,'unsoft'))return;if(key)t.slows=t.slows.filter(s=>s.key!=key);t.slows.push({amt,t:dur,dur,sine,key})}
+function slow(t,amt,dur,sine,key){if(t.ice>G.time||!t.h&&t.kind!='minion'||buff(t,'unslow')||buff(t,'unsoft'))return;if(key)t.slows=t.slows.filter(s=>s.key!=key);t.slows.push({amt,t:dur,dur,sine,key})}
 function stun(t,dur,type){if(t.order||untouchable(t)||buff(t,'unstun'))return;if(type=='soft'){if(buff(t,'unsoft'))return;dur*=1-buff(t,'resist')}else if(buff(t,'unhard'))return;t.stun=Math.max(t.stun,dur);if(type=='air')t.air=dur;if(type!='soft')t.hardAt=G.time}
 const cut=(u,v)=>u.cursed>G.time?v*.7:v;
 const shield=(u,v,t)=>u.shields.push({v:cut(u,v*up(u,'sh')),t});
@@ -40,7 +40,7 @@ function move(u,dx,dy,d,ghost){const px=u.x,py=u.y;u.x=Math.max(XMIN+u.r,Math.mi
  if(!ghost)for(const w of WALLS){const l=u.x-(w.x-u.r),r=w.x+w.w+u.r-u.x,t=u.y-(w.y-u.r),b=w.y+w.h+u.r-u.y,m=Math.min(l,r,t,b);if(m<=0)continue;
   if(m==l)u.x-=l;else if(m==r)u.x+=r;else if(m==t)u.y-=t;else u.y+=b}
  if(!ghost&&!u.order)for(const s of G.stones)if(!s.pull)for(const p of s.pts){const q=Math.hypot(u.x-p.x,u.y-p.y),min=u.r+.35;if(q<min&&q>0){u.x=p.x+(u.x-p.x)/q*min;u.y=p.y+(u.y-p.y)/q*min}}
- if(!ghost&&!u.order)for(const z of G.zones)if(z.cage&&z.team!=u.team)fence(u,z,px,py)}
+ if(ghost!==true&&!u.order)for(const z of G.zones)if(z.cage&&z.team!=u.team)fence(u,z,px,py)}
 const blocked=(x,y,team,ult)=>G.stones.some(s=>!(ult&&s.team==team)&&s.pts.some(p=>Math.hypot(x-p.x,y-p.y)<.6));
 // dinding Vesper: yang di dalam tertahan, yang menyentuh terluka sekali
 function fence(u,z,px,py){const inside=Math.hypot(px-z.x,py-z.y)<z.r,d=Math.hypot(u.x-z.x,u.y-z.y),edge=z.r-.4;if(inside?d<edge:d>=z.r)return;

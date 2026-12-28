@@ -1,6 +1,6 @@
 const keys={},mouse={x:0,y:0,used:false};let running=false,joy=null,last=0;
 const baseHurt=hurt;
-hurt=function(t,amt,type,src,ult){if(t.dead||G.over)return;const before=t.hp+t.shields.reduce((s,e)=>s+e.v,0);baseHurt(t,amt,type,src,ult);
+hurt=function(t,amt,type,src,ult){if(t.dead||G.over||t.ice>G.time)return;const before=t.hp+t.shields.reduce((s,e)=>s+e.v,0);baseHurt(t,amt,type,src,ult);
  const done=before-t.hp-t.shields.reduce((s,e)=>s+e.v,0);if(done>0&&(t==G.me||src==G.me))fx('num',t.x,t.y,{text:Math.round(done),color:t==G.me?'#ff7b7b':'#ffe08a',dur:.8});
  if(t.h&&src?.h&&done>0)t.hitBy.set(src,G.time);
  if(t.dead&&t.h)score(t,src);
@@ -10,8 +10,11 @@ hurt=function(t,amt,type,src,ult){if(t.dead||G.over)return;const before=t.hp+t.s
  if(t.dead){fx('burst',t.x,t.y,{color:t.team?'#ff5c5c':'#4da6ff',dur:1});if(t.h)banner(`${src?.h?src.h.name:src?.order?'Turret':'Minion'} mengalahkan ${t.h.name}`,t.team?'#4da6ff':'#ff5c5c');
   if(t.order){G.shake=.6;banner(t.kind=='base'?'Base hancur':t.team?'Turret musuh hancur':'Turret timmu hancur','#f5c542')}}};
 function banner(text,color){const b=$('ban');b.textContent=text;b.style.color=color;b.className='';void b.offsetWidth;b.className='go'}
-function team(first){const pool=Object.keys(HEROES).filter(k=>k!=first).sort(()=>Math.random()-.5);return first?[first,...pool.slice(0,size-1)]:pool.slice(0,size)}
-$('play').onclick=()=>{initAudio();const mine=team(pick),theirs=team(),lists=document.querySelectorAll('#vs ul');$('lobby').hidden=true;$('match').hidden=false;$('mt').textContent='Mencari pemain';for(const l of lists)l.textContent='';let n=0;
+// Fisher-Yates: tiap hero punya peluang yang sama
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function team(first){const pool=shuffle(Object.keys(HEROES).filter(k=>k!=first));return first?[first,...pool.slice(0,size-1)]:pool.slice(0,size)}
+$('play').onclick=()=>{initAudio();if(pickOn)openPick();else matchmake(team(pick),team())};
+function matchmake(mine,theirs){const lists=document.querySelectorAll('#vs ul');$('lobby').hidden=true;$('match').hidden=false;$('mt').textContent='Mencari pemain';for(const l of lists)l.textContent='';let n=0;
  const t=setInterval(()=>{if(n<size*2){const side=n%2,k=(side?theirs:mine)[n>>1],li=document.createElement('li');li.textContent=HEROES[k].name+(n?'':' (kamu)');li.style.borderColor=HEROES[k].color;lists[side].append(li);sfx('soft')}
   else if(n<size*2+3){$('mt').textContent=`Mulai dalam ${size*2+3-n}`;sfx('thump')}else{clearInterval(t);start(mine,theirs)}n++},450)};
 function start(mine,theirs){makeBuildings();makeCamps();const sp=()=>Object.keys(SPELLS)[1+Math.random()*3|0];
@@ -24,14 +27,17 @@ function update(dt){G.time+=dt;G.wave-=dt;if(G.wave<=0){G.wave=15;makeWave()}
  G.timers=G.timers.filter(t=>(t.t-=dt)>0||(t.fn(),false));
  G.zones=G.zones.filter(z=>{z.tick-=dt;if(z.tick<=0){z.tick+=z.every;z.fn(z)}return(z.t-=dt)>0});
  for(const u of G.units){
-  if(u.dead){u.born=false;if((u.h||u.kind=='creep')&&(u.respawn-=dt)<=0)Object.assign(u,{dead:false,hp:u.max,...(u.h&&{x:spawnX(u.team),y:0}),slows:[],buffs:[],shields:[],stun:0,air:0,stack:0,dash:null,blades:0,finisher:false,axe:0,leap:null,tether:null,spin:0,fly:null});continue}
+  if(u.chainT&&G.time>u.chainT){u.chainT=0;u.charges=3;u.cd[1]=cdOf(u,1)}
+  if(u.dead&&u.h){u.scd-=dt;u.cd=u.cd.map(c=>Math.max(0,c-dt))}
+  if(u.dead){u.born=false;if((u.h||u.kind=='creep')&&(u.respawn-=dt)<=0)Object.assign(u,{dead:false,hp:u.max,...(u.h&&{x:spawnX(u.team),y:0}),slows:[],buffs:[],shields:[],stun:0,air:0,ice:0,chill:0,navy:0,stack:0,dash:null,blades:0,finisher:false,axe:0,leap:null,tether:null,spin:0,fly:null});continue}
   if(!u.born){u.born=true;if(!u.order)fx('spawn',u.x,u.y,{color:u.team?'#ff5c5c':'#4da6ff',dur:u.h?1.2:.6})}
   u.acd-=dt;u.scd-=dt;u.think-=dt;u.swing-=dt;u.air-=dt;u.stun=Math.max(0,u.stun-dt);u.cd=u.cd.map(c=>Math.max(0,c-dt));
   for(const list of['slows','shields','buffs'])u[list]=u[list].filter(e=>(e.t-=dt)>0&&e.v!==0);
+  if(u.chill&&G.time>=u.chillAt){if(u.chillAt>u.chill+.01)u.chill=0;else{u.chillAt+=.8;hurt(u,6,'magic',u.chillBy);if(u==G.me||u.chillBy==G.me)G.shake=Math.max(G.shake||0,.2);if(u.dead)continue}}
   if(u.order){turretAI(u);continue}
   if(u.kind=='creep'){creepAI(u);continue}
   if(u.h&&Math.hypot(u.x-spawnX(u.team),u.y)<6){u.hp=Math.min(u.max,u.hp+60*dt);u.buffs=u.buffs.filter(b=>!b.home);addBuff(u,{speed:.2,sine:1,home:1},5)}
-  const o=u.buffs.find(b=>b.orbit);if(o){const a=G.time*13;u.x=o.orbit.x+Math.cos(a)*2;u.y=o.orbit.y+Math.sin(a)*2;move(u,0,0,0);continue}
+  const o=u.buffs.find(b=>b.orbit);if(o){if(o.omni&&!omniAim(u,o))continue;const a=G.time*13,q=o.omni?0:2;u.x=o.orbit.x+Math.cos(a)*q;u.y=o.orbit.y+Math.sin(a)*q;move(u,0,0,0);continue}
   if(u.tether&&(u.tether.t<=G.time||u.tether.m.dead||dist(u,u.tether.m)>8)){u.tether=null;u.cd[0]=u.h.cds[0]}
   if(u.fly){stepFly(u,dt);continue}
   if(u.key=='ectis'&&!u.charged&&!(u.momentumCd>G.time)){const s=Math.hypot(u.x-u.ox,u.y-u.oy);if(s<2)u.moved=(u.moved||0)+s;if(u.moved>=6)u.charged=true}u.ox=u.x;u.oy=u.y;

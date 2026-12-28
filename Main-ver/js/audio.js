@@ -3,6 +3,7 @@ function initAudio(){AC=AC||new (window.AudioContext||window.webkitAudioContext)
 function tone(f,end,dur,type,vol){const o=AC.createOscillator(),v=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+dur);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+dur)}
 function noise(dur,freq,vol){const n=AC.sampleRate*dur|0,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;v.gain.value=vol;s.connect(f).connect(v).connect(AC.destination);s.start()}
 const SFX={
+ rush:v=>{noise(.28,1300,v*1.8);tone(620,130,.24,'sawtooth',v*.25)},
  chain:v=>{[0,45,80,130,165].forEach((t,i)=>setTimeout(()=>tone(2100-i*170,900,.07,'square',v*.25),t));noise(.2,4200,v)},
  anchor:v=>{tone(330,310,.45,'triangle',v);tone(467,440,.35,'square',v*.25);tone(80,35,.3,'sine',v*1.8)},
  whirl:v=>{noise(.6,600,v*1.6);tone(180,460,.4,'sine',v*.6);setTimeout(()=>tone(1500,1100,.1,'square',v*.2),200)},

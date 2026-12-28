@@ -73,3 +73,14 @@ dialog h3{margin:14px 0 4px;color:var(--ac)}dialog ul p{margin:6px 0;line-height
 ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
 ::-webkit-scrollbar-thumb{background:#2a2e3c;border-radius:3px}::-webkit-scrollbar-thumb:hover{background:#474d63}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#2a2e3c transparent}}
+/* v8: analog bidik, pick, simulasi */
+#stick{display:none;position:fixed;width:140px;height:140px;margin:-70px;border-radius:50%;border:2px solid #cfe0ff99;background:#8fb4ff22;pointer-events:none;z-index:4}
+#stick i{position:absolute;left:47px;top:47px;width:42px;height:42px;border-radius:50%;background:#cfe0ffaa}
+#hud{-webkit-touch-callout:none;touch-action:none}
+dialog.wide nav{align-items:center;z-index:1}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.row>b{width:56px}
+button:disabled{opacity:.3}select,input[type=number]{font:inherit;color:#fff;background:#161922;border:1px solid var(--ln);border-radius:8px;padding:8px;width:84px}
+table{width:100%;border-collapse:collapse;margin:8px 0}td,th{text-align:left;padding:4px 6px;border-bottom:1px solid var(--ln)}
+@media(max-width:500px){#btns{transform:scale(.82);transform-origin:bottom right}}
+@media(hover:none) and (orientation:landscape){#me{left:50%;transform:translateX(-50%)}#kda{top:8px;left:calc(16px + min(130px,26vw))}}
+@media(hover:none){#mm{left:0;top:0;border-radius:0 0 10px 0}}
+@media(hover:none) and (orientation:landscape){#joy{bottom:22px}#kda{top:4px;left:calc(6px + min(130px,26vw))}}
