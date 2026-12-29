@@ -28,7 +28,7 @@ function hurt(t,amt,type,src,ult){
  for(const s of t.shields){const a=Math.min(s.v,amt);s.v-=a;amt-=a}
  t.hp-=amt;
  if(t.hp<=0){t.dead=true;if(t.kind=='hero'){G.kills[1-t.team]++;t.respawn=Math.min(30,6+G.time/15);sfx('boom',t)}else if(t.order){sfx('boom',t);if(t.kind=='base'){G.over=true;G.winner=1-t.team}}}}
-function slow(t,amt,dur,sine,key){if(t.ice>G.time||!t.h&&t.kind!='minion'||buff(t,'unslow')||buff(t,'unsoft'))return;if(key)t.slows=t.slows.filter(s=>s.key!=key);t.slows.push({amt,t:dur,dur,sine,key})}
+function slow(t,amt,dur,sine,key){if(t.hover>G.time)amt*=.75;if(t.ice>G.time||!t.h&&t.kind!='minion'||buff(t,'unslow')||buff(t,'unsoft'))return;if(key)t.slows=t.slows.filter(s=>s.key!=key);t.slows.push({amt,t:dur,dur,sine,key})}
 function stun(t,dur,type){if(t.order||untouchable(t)||buff(t,'unstun'))return;if(type=='soft'){if(buff(t,'unsoft'))return;dur*=1-buff(t,'resist')}else if(buff(t,'unhard'))return;t.stun=Math.max(t.stun,dur);if(type=='air')t.air=dur;if(type!='soft')t.hardAt=G.time}
 const cut=(u,v)=>u.cursed>G.time?v*.7:v;
 const shield=(u,v,t)=>u.shields.push({v:cut(u,v*up(u,'sh')),t});

@@ -52,3 +52,7 @@ const opt={aim:true,atk:true};
 try{Object.assign(opt,JSON.parse(localStorage.getItem('ms-opt')))}catch(e){}
 for(const[id,k]of[['oaim','aim'],['oatk','atk']]){const c=$(id);c.checked=opt[k];c.onchange=()=>{opt[k]=c.checked;c.blur();try{localStorage.setItem('ms-opt',JSON.stringify(opt))}catch(e){}}}
 $('gear').onclick=()=>{$('opts').hidden=!$('opts').hidden;$('gear').blur()};
+
+// saat mati: geser layar untuk melihat map, dibatasi 20m memanjang dan 10m melintang
+{let last=null;cv.addEventListener('pointerdown',e=>last=[e.clientX,e.clientY]);for(const t of['pointerup','pointercancel'])addEventListener(t,()=>last=null);
+cv.addEventListener('pointermove',e=>{if(!last||!G.me?.dead)return;const v=unrot(last[0]-e.clientX,last[1]-e.clientY),p=G.pan??={x:0,y:0},lim=(a,m)=>Math.max(-m,Math.min(m,a));p.x=lim(p.x+v[0]/S,20);p.y=lim(p.y+v[1]/S,10);last=[e.clientX,e.clientY]})}

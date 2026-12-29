@@ -3,6 +3,8 @@ function initAudio(){AC=AC||new (window.AudioContext||window.webkitAudioContext)
 function tone(f,end,dur,type,vol){const o=AC.createOscillator(),v=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+dur);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+dur)}
 function noise(dur,freq,vol){const n=AC.sampleRate*dur|0,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;v.gain.value=vol;s.connect(f).connect(v).connect(AC.destination);s.start()}
 const SFX={
+ amber:v=>tone(620,240,.09,'triangle',v*.6),glue:v=>{tone(240,70,.3,'sine',v);noise(.15,500,v)},fly:v=>tone(260,980,.4,'sine',v*.6),
+ charge:v=>tone(70,760,1.25,'sawtooth',v*.35),laser:v=>{tone(1500,55,.8,'sawtooth',v*.7);tone(220,40,.8,'square',v*.4);noise(.6,1800,v*2)},
  rush:v=>{noise(.28,1300,v*1.8);tone(620,130,.24,'sawtooth',v*.25)},
  chain:v=>{[0,45,80,130,165].forEach((t,i)=>setTimeout(()=>tone(2100-i*170,900,.07,'square',v*.25),t));noise(.2,4200,v)},
  anchor:v=>{tone(330,310,.45,'triangle',v);tone(467,440,.35,'square',v*.25);tone(80,35,.3,'sine',v*1.8)},

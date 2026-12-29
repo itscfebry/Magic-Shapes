@@ -348,7 +348,7 @@ memberikan 18 physical damage (total 180 damage) dan memulihkan 3-6 HP (6-12 HP 
 Jika target tereliminasi sebelum 10 tebasan selesai, sisa tebasan akan otomatis berpindah menyambar musuh terdekat dalam radius 4m. Setelah itu Avenn memperoleh 
 25% movement speed selama 3 detik dan dapat menggunakan skill 2 dash nya 1 kali.
 
-[14] INTANIA (Mage) (Circle, Silver) (290hp)
+[14] INTANIA (Mage) (Circle, Silver) (290hp) [PENYESUAIAN]
 
 Basic Skill:
 Intania melempar sihir es ke 1 target musuh dengan jangkauan 7m setiap 1 detik dan memberikan 12 magic damage. Jika 3 lemparan mengenai target yg sama, 
@@ -357,20 +357,43 @@ lemparan ke 4 memberikan tambahan slow 10% selama 2 detik
 Skill 1 (Frosting) [CC]:
 [Cooldown: 12 detik]
 Intania menyebarkan sihir beku ke area depan dengan jangkauan 8m yang merambat dan memberikan 48 magic damage. musuh dalam jangkauan 6m akan terkena stun 
-frost selama 0.8 detik dan 10% slow selama 2 detik, dan musuh akan terdorong keluar (knockback) 0-2m (menyesuaikan jarak target).
+frost selama 1 detik dan 10% slow selama 2 detik, dan musuh akan terdorong keluar (knockback) 0-2m (menyesuaikan jarak target).
 
 Skill 2 (Freezing) [Slow]:
 [Cooldown: 12 detik]
-Intania melempar ramuan es ke target musuh dalam jangkauan 7m (waktu pelemparan 0,8 detik, radius terkena 2.5m, dan tidak bisa mengikuti musuh setelah 
+Intania melempar ramuan es ke target musuh dalam jangkauan 7m (waktu pelemparan 0,8 detik, radius terkena 1m, dan tidak bisa mengikuti musuh setelah 
 terlempar aka musuh bisa menghindar selama es terlempar). musuh yg terkena lemparan menerima 20 damage, dan Freezing Effect selama 3-6 detik. 
-Freezing Effect: merupakan efek freezing yang dapat menguras 6hp setiap 0.8 detik (menggetarkan kamera) dan efek slow 5%. Efek ini tidak dapat digandakan
+Freezing Effect: merupakan efek freezing yang dapat menguras 6hp setiap 0.8 detik (menggetarkan kamera target) dan efek slow 5%. Efek ini tidak dapat digandakan
 
 Skill 3 (Ice Blast) [Damage/Slow]:
 [Cooldown: 36 detik]
 Intania memanggil meteor es yg dapat diarahkan dalam jangkauan 12m, lalu menjatuhkan meteor es raksasa dengan radius 6m (durasi jatuh 1.2 detik). musuh yang 
-terkena akan menerima 160 magic damage secara instan, 25% slow sine selama 2.5 detik, dan Freezing Effect selama 3 detik.
+terkena akan menerima 160 magic damage secara instan, 25% slow sine selama 2.5 detik, dan Freezing Effect selama 3 detik. 
 
+[15] ENKA (Ranged/Mage) (Triangle, Amber) (215hp) [NEW]
 
+Basic Skill:
+Enka menembak peluru amber (bola agak besar) ke 1 target musuh dengan jangkauan 6.75m dan memberikan 6 magic damage selama 0.3 detik (20 magic damage per detik),
+slow 5-15% ke musuh selama 1 detik. Memiliki total 30 peluru (total durasi basic skill 9 detik) dan waktu reload 1.25 detik.
+
+Passive:
+Peningkatan Basic Skill: Peluru yang 10% lebih besar, jangkauan meningkat menjadi 8.5m dan memberikan 18 magic damage selama 0.6 detik. 
+memperoleh 10% movement speed tambahan. durasi passive skill 4.2 detik. (1 shot memakan 3 peluru).
+
+Skill 1 (Lem Amber) [Poke/Slow]:
+[Cooldown: 10 detik]
+Enka meluncurkan proyektil amber besar ke 1 target musuh dalam jangkauan 6.75m, memberikan 50 magic damage dan efek slow sebesar 50% selama 2 detik. 
+Mengaktifkan efek Passive setelahnya.
+
+Skill 2 (Terbang) [Buff/Mobility]:
+[Cooldown: 18 detik]
+Enka langsung menghapus semua efek slow yang aktif, memperoleh 35% movement speed tambahan yang berkurang secara bertahap selama 8 detik, 
+serta memasuki mode semi-terbang selama 6 detik pertama (mengurangi efek slow yang diterima sebesar 25% selama terbang).
+
+Skill 3 (Bazooka) [Burst/Area]:
+[Cooldown: 40 detik]
+Enka mengisi energi (tidak dapat bergerak) selama 1.25 detik, lalu menembakkan bola amber raksasa ke arah depan sejauh 16m (lebar 5m). 
+Memberikan 145 magic damage dan efek slow sebesar 10% selama 3 detik kepada semua musuh yang terkena. Mengaktifkan efek Passive setelahnya.
 
 
 GAME LEVELS:
@@ -434,6 +457,14 @@ Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.15/0.20
 [13] Avenn
 Peningkatan Heal/Lifesteal (Basic Attack): 0/0.02/0.04/0.08/0.16/0.2
 Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.18/0.2
+
+[14] Intania
+Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.18/0.2
+Damage Tambahan Ultimate: 0/0/0/0.04/0.08/0.12
+
+[15] Enka
+Peningkatan Cooldown Reduction (kecuali Skill 1): 0/0.05/0.1/0.15/0.25/0.3
+Damage Tambahan Ultimate: 0/0/0/0.04/0.08/0.12
 
 Desain dari Hero:
 Ragnar: 

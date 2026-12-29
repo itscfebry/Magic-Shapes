@@ -13,6 +13,7 @@ const USE={
  osmium:[c=>c.n(3.5)>0,c=>c.d<=6.5,c=>c.u.stone?c.u.stone.t<1.5||c.u.stone.pts.some(p=>dist(p,c.f)>dist(p,c.u)):c.orb||c.d>=8&&c.d<=11],
  anahilta:[c=>c.d<=6,c=>c.d<=5,c=>c.d<=7&&(c.r<.6||c.n(7)>1)],
  intania:[c=>c.d<=6,c=>c.d<=7,c=>c.d<=12&&(c.n(12)>1||c.r<.5||c.f.stun>0)],
+ enka:[c=>c.d<=6.75,c=>c.d<=5||c.me<.5,c=>c.d<=11&&(c.r<.55||c.n(11)>1||c.f.stun>0)],
  ectis:[c=>c.u.tether?.t>G.time?c.u.tether.m.hp<c.u.tether.m.max*.4:c.hurtMate||c.d<8,c=>c.d<=5,c=>c.n(5)>1||c.d<4&&c.me<.5],
  avenn:[c=>c.d<=5,c=>c.d>2.5&&c.d<7,c=>c.d<=6&&(c.r<.55||c.n(6)>1)]};
 function think(u,foe,back){const d=foe?dist(u,foe):99,home=u.team?0:Math.PI,orb=G.shots.find(s=>s.ult&&s.team!=u.team);
@@ -23,10 +24,11 @@ function think(u,foe,back){const d=foe?dist(u,foe):99,home=u.team?0:Math.PI,orb=
   const run=back&&i===escape&&d<8;if(!run&&(back&&noChase.includes(i)||!foe&&u.key!='lumen'&&u.key!='ectis'&&!(u.key=='osmium'&&i==2&&(orb||u.stone))||!USE[u.key][i](c)))continue;
   const aim=orb&&u.key=='osmium'&&i==2?orb.src:foe;cast(u,i,run?home:aim?Math.atan2(aim.y-u.y,aim.x-u.x):u.face,aim?dist(u,aim):0);return}}
 // area berbahaya yang sudah ditandai: at = kena pertama, end = berakhir
-function danger(u,x,y,r,at,end,dmg){G.dangers=(G.dangers||[]).filter(d=>d.end>G.time&&d.end<G.time+5);G.dangers.push({x,y,r,team:u.team,at:G.time+at,end:G.time+end+.05,dmg:dmg*(1+LV_DMG[u.lvl-1])})}
+function danger(u,x,y,r,at,end,dmg,line){G.dangers=(G.dangers||[]).filter(d=>d.end>G.time&&d.end<G.time+5);G.dangers.push({...line,x,y,r,team:u.team,at:G.time+at,end:G.time+end+.05,dmg:dmg*(1+LV_DMG[u.lvl-1])})}
 // hanya menghindar kalau akan mati. Urutan: jalan bila sempat, lalu dash, lalu teleport
 function dodge(u,dt){const hp=u.hp+u.shields.reduce((s,e)=>s+e.v,0);
- const z=G.dangers?.find(d=>d.team!=u.team&&d.end>G.time&&d.end<G.time+5&&hp<=d.dmg&&dist(u,d)<d.r+u.r+1);if(!z)return false;
+ const near=d=>{if(!d.len)return d;const t=Math.max(0,Math.min(d.len,(u.x-d.x)*Math.cos(d.ang)+(u.y-d.y)*Math.sin(d.ang)));return{...d,x:d.x+Math.cos(d.ang)*t,y:d.y+Math.sin(d.ang)*t}};
+ let z=G.dangers?.find(d=>d.team!=u.team&&d.end>G.time&&d.end<G.time+5&&hp<=d.dmg&&dist(u,near(d))<d.r+u.r+1);if(!z)return false;z=near(z);
  const need=z.r+u.r+.3-dist(u,z);if(need<=0)return true; // sudah aman: tunggu di luar
  const a=Math.atan2(u.y-z.y,u.x-z.x),left=(z.at>G.time?z.at:z.end)-G.time;
  if(need/speed(u)>=left){const[i,len]={shin:[0,7],balthor:[1,5],zed:[0,5],avenn:[1,4.5],hirada:[1,3]}[u.key]||[];

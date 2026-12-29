@@ -1,6 +1,7 @@
 const locked=u=>G.units.some(a=>a.buffs.some(b=>b.omni&&b.orbit==u));
-function basic(u){if(locked(u))return;if(u.key=='anahilta')return axe(u);const h=u.h,rage=buff(u,'rage'),range=rage?10:h.range,fourth=u.key=='zed'&&u.combo%4==3&&enemies(u,4).find(o=>o==u.last&&!untouchable(o,true)),t=fourth||enemies(u,range).find(o=>!untouchable(o,true));if(!t)return;
- u.reveal=G.time+1;u.acd=(rage?1.5:h.cd)/(buff(u,'aspd')+up(u,'as'));u.face=Math.atan2(t.y-u.y,t.x-u.x);u.swing=.2;
+function basic(u){if(locked(u))return;if(u.key=='anahilta')return axe(u);const h=u.h,rage=buff(u,'rage'),range=rage?10:u.amp>G.time?8.5:h.range,fourth=u.key=='zed'&&u.combo%4==3&&enemies(u,4).find(o=>o==u.last&&!untouchable(o,true)),t=fourth||enemies(u,range).find(o=>!untouchable(o,true));if(!t)return;
+ u.reveal=G.time+1;u.acd=(rage?1.5:u.amp>G.time?.6:h.cd)/(buff(u,'aspd')+up(u,'as'));
+ if(u.key=='enka'){const big=u.amp>G.time;shoot(u,{target:t,r:big?.3:.27,hit:o=>{G.basic=true;hurt(o,big?18:h.dmg,h.type,u);o.ambN=o.ambT>G.time?Math.min(30,o.ambN+1):1;o.ambT=G.time+3;slow(o,.05+.1*(o.ambN-1)/29,1,false,'enka')}});sfx('amber',u);u.ammo=(u.ammo??30)-(big?3:1);if(u.ammo<=0){u.ammo=30;u.acd=1.25}return}u.face=Math.atan2(t.y-u.y,t.x-u.x);u.swing=.2;
  let dmg=rage?50:h.dmg,quick=false;if(u.key=='osmium'){u.throws=(u.throws||0)%5+1;quick=u.throws==5;if(u.throws==4)u.acd=.5/(1+buff(u,'aspd'))}
  const land=o=>{if(u.key=='intania'){u.ic=u.icT==o?u.ic+1:1;u.icT=o;if(u.ic==4){slow(o,.1,2);u.ic=0}}G.basic=true;hurt(o,u.key=='hirada'?dmg*far(u,o,10):dmg,h.type,u);if(u.key=='ragnar')heal(u,6*up(u,'ls'));if(u.key=='avenn')heal(u,5*up(u,'ls'));if(u.key=='ectis'&&u.charged)momentum(u,o);if(quick&&o.reso>G.time){hurt(o,20,'magic',u);slow(o,.2,1,false,'res');fx('ring',o.x,o.y,{r:1.6,color:'#9fa8ff'});sfx('crystal',o)}if(u.key=='balthor')slow(o,.1,1.2,false,'bb');if(u.key=='lumen')slow(o,.05,1,false,'lb');if(u.key=='shin'&&o.h)addStack(u,1);if(rage){slow(o,.2,1,false,'kr');heal(u,20*up(u,'heal'))}G.basic=false};
  if(u.key=='zed'){u.combo=u.last==t?u.combo+1:1;u.last=t;if(u.combo%4==0)dmg=42}
@@ -120,18 +121,27 @@ function omniAim(u,b){let t=b.orbit;if(!t.dead)return t;t=enemies(u,4,t,true).fi
 // selesai ulti: +25% speed 3 dtk dan 1 dash gratis bila dash sedang cooldown
 function omniEnd(u,b){if(!u.buffs.includes(b))return;u.buffs=u.buffs.filter(x=>x!=b);addBuff(u,{speed:.25},3);if(u.cd[1]>0){u.cd[1]=0;u.charges=1;u.chainT=0}move(u,0,0,0)}
 // Freezing: 6 damage tiap 0,8 dtk + slow 5%, tidak menumpuk
+const amp=u=>{u.amp=G.time+4.2;u.buffs=u.buffs.filter(b=>!b.amp);addBuff(u,{speed:.1,amp:1},4.2)};
 function chill(src,t,dur){if(t.order||untouchable(t))return;t.chill=Math.max(t.chill||0,G.time+dur);t.chillBy=src;if(!(t.chillAt>G.time))t.chillAt=G.time+.8;slow(t,.05,dur,false,'chill')}
 const spot=(u,a,d,max)=>[u.x+Math.cos(a)*Math.min(max,d),u.y+Math.sin(a)*Math.min(max,d)];
 SKILLS.intania=[
  (u,a)=>{if(u!=G.me&&!enemies(u,7).some(o=>o.h))return false;const x=u.x,y=u.y,hit=new Set();fx('frost',x,y,{ang:a,r:8,dur:1});sfx('crystal',u);
   for(let j=1;j<=8;j++)later(j*.04,()=>area(u,j,o=>{const q=Math.atan2(o.y-y,o.x-x)-a,d=dist({x,y},o);if(o.order||hit.has(o)||Math.abs(Math.atan2(Math.sin(q),Math.cos(q)))>TAU/12)return;hit.add(o);hurt(o,48,'magic',u);
-   if(d<=6){slow(o,.1,2);if(!untouchable(o)&&!buff(o,'unstun')&&!buff(o,'unhard')){move(o,(o.x-x)/(d||1),(o.y-y)/(d||1),2*Math.max(0,1-d/6));stun(o,.8,'hard');o.ice=G.time+.8}}},x,y))},
- (u,a,d)=>{if(u!=G.me&&!enemies(u,7).some(o=>o.h))return false;const[x,y]=spot(u,a,d,7);fx('warn',x,y,{r:2.5,dur:.8,color:u.h.color});sfx('soft',u);
-  later(.8,()=>{area(u,2.5,o=>{if(o.order)return;hurt(o,20,'magic',u);chill(u,o,3+3*Math.max(0,1-dist({x,y},o)/2.5))},x,y);fx('burst',x,y,{color:u.h.color,dur:.6});sfx('crystal',u)})},
- (u,a,d)=>{if(u!=G.me&&!enemies(u,12).some(o=>o.h))return false;const[x,y]=spot(u,a,d,12);fx('warn',x,y,{r:6,dur:1.2,color:u.h.color});fx('orb',x,y,{dur:1.2});danger(u,x,y,6,1.2,1.2,160);sfx('raise',u);
-  later(1.2,()=>{area(u,6,o=>{if(o.order)return;hurt(o,160,'magic',u);slow(o,.25,2.5,true);chill(u,o,3)},x,y);fx('shock',x,y,{r:7.5,dur:.9});fx('burst',x,y,{color:'#fff',dur:.8});G.shake=.9;sfx('boom',u)})}];
-function cast(u,i,ang,d){if(locked(u))return;if(buff(u,'omni')||u.mark>G.time&&DASH[u.key]?.includes(i))return;if(i==0&&u.tether?.t>G.time&&!u.dead&&u.stun<=0)return fling(u);if(i==2&&u.stone?.t>0&&!u.dead&&u.stun<=0)return pullWall(u);if(u.dead||u.stun>0||u.cd[i]>0||G.over||i==2&&u.lvl<ULT_LV)return;u.reveal=G.time+1;u.face=ang;const res=SKILLS[u.key][i](u,ang,d);if(res===false)return;u.cd[i]=res=='keep'?.3:typeof res=='number'?res:cdOf(u,i)}
-function useSpell(u){if(locked(u))return;if(u.dead||u.scd>0||u.stun>0||u.mark>G.time||buff(u,'omni'))return;u.scd=80;sfx('soft',u);const s=u.spell;
+   if(d<=6){slow(o,.1,2);if(!untouchable(o)&&!buff(o,'unstun')&&!buff(o,'unhard')){move(o,(o.x-x)/(d||1),(o.y-y)/(d||1),2*Math.max(0,1-d/6));stun(o,1,'hard');o.ice=G.time+1}}},x,y))},
+ (u,a,d)=>{if(u!=G.me&&!enemies(u,7).some(o=>o.h))return false;const[x,y]=spot(u,a,d,7);fx('warn',x,y,{r:1,dur:.8,color:u.h.color});fx('lob',u.x,u.y,{tx:x,ty:y,h:2.5,color:'#9fe8ff',dur:.8});sfx('soft',u);
+  later(.8,()=>{area(u,1,o=>{if(o.order)return;hurt(o,20,'magic',u);chill(u,o,3+3*Math.max(0,1-dist({x,y},o)/1))},x,y);fx('burst',x,y,{color:u.h.color,dur:.6});sfx('crystal',u)})},
+ (u,a,d)=>{if(u!=G.me&&!enemies(u,12).some(o=>o.h))return false;const[x,y]=spot(u,a,d,12);fx('warn',x,y,{r:6,dur:1.2,color:u.h.color});fx('orb',x,y,{dur:1.2});danger(u,x,y,6,1.2,1.2,160*up(u,'ult'));sfx('raise',u);
+  later(1.2,()=>{area(u,6,o=>{if(o.order)return;hurt(o,160*up(u,'ult'),'magic',u);slow(o,.25,2.5,true);chill(u,o,3)},x,y);fx('husk',x,y,{dur:1.1});fx('shock',x,y,{r:7.5,dur:.8});fx('shock',x,y,{r:10,dur:1.4});fx('burst',x,y,{color:'#fff',dur:.8});G.shake=.9;sfx('boom',u)})}];
+SKILLS.enka=[
+ (u,a)=>{const t=aimed(u,6.75,a,o=>o.h)||aimed(u,6.75,a,o=>!o.order);if(!t)return false;fx('lob',u.x,u.y,{follow:t,tx:t.x,ty:t.y,h:.6,color:'#ffb020',dur:.3});sfx('glue',u);
+  later(.3,()=>{amp(u);if(t.dead||untouchable(t))return;hurt(t,50,'magic',u);slow(t,.5,2);fx('shock',t.x,t.y,{r:1.8,dur:.45,color:'#ffd978'})})},
+ u=>{u.slows=[];u.hover=G.time+6;addBuff(u,{speed:.35,sine:1},8);sfx('fly',u)},
+ (u,a)=>{if(u!=G.me&&!enemies(u,16).some(o=>o.h))return false;const x=u.x,y=u.y,hit=new Set(),m=up(u,'ult');let ok=false;u.channel=G.time+1.25;u.face=a;sfx('charge',u);
+  fx('beam',x,y,{ang:a,dur:1.25,color:u.h.color});danger(u,x,y,2.5,1.25,1.65,145*m,{ang:a,len:16});
+  later(1.25,()=>{ok=!u.dead&&!(u.stun>0);if(!ok)return;fx('laser',x,y,{ang:a,dur:1});sfx('laser',u);G.shake=.5;amp(u)});
+  for(let j=1;j<=10;j++)later(1.25+j*.04,()=>{if(ok)area(u,2.5,o=>{if(o.order||hit.has(o))return;hit.add(o);hurt(o,145*m,'magic',u);slow(o,.1,3)},x+Math.cos(a)*j*1.6,y+Math.sin(a)*j*1.6)})}];
+function cast(u,i,ang,d){if(locked(u)||u.key=='enka'&&u.channel>G.time)return;if(buff(u,'omni')||u.mark>G.time&&DASH[u.key]?.includes(i))return;if(i==0&&u.tether?.t>G.time&&!u.dead&&u.stun<=0)return fling(u);if(i==2&&u.stone?.t>0&&!u.dead&&u.stun<=0)return pullWall(u);if(u.dead||u.stun>0||u.cd[i]>0||G.over||i==2&&u.lvl<ULT_LV)return;u.reveal=G.time+1;u.face=ang;const res=SKILLS[u.key][i](u,ang,d);if(res===false)return;u.cd[i]=res=='keep'?.3:typeof res=='number'?res:cdOf(u,i)}
+function useSpell(u){if(locked(u)||u.key=='enka'&&u.channel>G.time)return;if(u.dead||u.scd>0||u.stun>0||u.mark>G.time||buff(u,'omni'))return;u.scd=80;sfx('soft',u);const s=u.spell;
  if(s=='healing')heal(u,100);if(s=='inspire')addBuff(u,{aspd:.5},5);
  if(s=='petrify'){area(u,4,o=>stun(o,1,'hard'));fx('ring',u.x,u.y,{r:4,color:'#ccc'})}
  if(s=='teleport'){if(u!=G.me)u.face=u.team?0:Math.PI;fx('burst',u.x,u.y,{color:'#8ff',dur:.5});move(u,Math.cos(u.face),Math.sin(u.face),6,true);move(u,0,0,0);fx('spawn',u.x,u.y,{color:'#8ff',dur:.4})}}

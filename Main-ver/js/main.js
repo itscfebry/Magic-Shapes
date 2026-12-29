@@ -29,11 +29,11 @@ function update(dt){G.time+=dt;G.wave-=dt;if(G.wave<=0){G.wave=15;makeWave()}
  for(const u of G.units){
   if(u.chainT&&G.time>u.chainT){u.chainT=0;u.charges=3;u.cd[1]=cdOf(u,1)}
   if(u.dead&&u.h){u.scd-=dt;u.cd=u.cd.map(c=>Math.max(0,c-dt))}
-  if(u.dead){u.born=false;if((u.h||u.kind=='creep')&&(u.respawn-=dt)<=0)Object.assign(u,{dead:false,hp:u.max,...(u.h&&{x:spawnX(u.team),y:0}),slows:[],buffs:[],shields:[],stun:0,air:0,ice:0,chill:0,navy:0,stack:0,dash:null,blades:0,finisher:false,axe:0,leap:null,tether:null,spin:0,fly:null});continue}
+  if(u.dead){u.born=false;if((u.h||u.kind=='creep')&&(u.respawn-=dt)<=0)Object.assign(u,{dead:false,hp:u.max,...(u.h&&{x:spawnX(u.team),y:0}),slows:[],buffs:[],shields:[],stun:0,air:0,ice:0,chill:0,ammo:30,amp:0,hover:0,navy:0,stack:0,dash:null,blades:0,finisher:false,axe:0,leap:null,tether:null,spin:0,fly:null});continue}
   if(!u.born){u.born=true;if(!u.order)fx('spawn',u.x,u.y,{color:u.team?'#ff5c5c':'#4da6ff',dur:u.h?1.2:.6})}
   u.acd-=dt;u.scd-=dt;u.think-=dt;u.swing-=dt;u.air-=dt;u.stun=Math.max(0,u.stun-dt);u.cd=u.cd.map(c=>Math.max(0,c-dt));
   for(const list of['slows','shields','buffs'])u[list]=u[list].filter(e=>(e.t-=dt)>0&&e.v!==0);
-  if(u.chill&&G.time>=u.chillAt){if(u.chillAt>u.chill+.01)u.chill=0;else{u.chillAt+=.8;hurt(u,6,'magic',u.chillBy);if(u==G.me||u.chillBy==G.me)G.shake=Math.max(G.shake||0,.2);if(u.dead)continue}}
+  if(u.chill&&G.time>=u.chillAt){if(u.chillAt>u.chill+.01)u.chill=0;else{u.chillAt+=.8;hurt(u,6,'magic',u.chillBy);if(u==G.me)G.shake=Math.max(G.shake||0,.2);if(u.dead)continue}}
   if(u.order){turretAI(u);continue}
   if(u.kind=='creep'){creepAI(u);continue}
   if(u.h&&Math.hypot(u.x-spawnX(u.team),u.y)<6){u.hp=Math.min(u.max,u.hp+60*dt);u.buffs=u.buffs.filter(b=>!b.home);addBuff(u,{speed:.2,sine:1,home:1},5)}
@@ -43,7 +43,7 @@ function update(dt){G.time+=dt;G.wave-=dt;if(G.wave<=0){G.wave=15;makeWave()}
   if(u.key=='ectis'&&!u.charged&&!(u.momentumCd>G.time)){const s=Math.hypot(u.x-u.ox,u.y-u.oy);if(s<2)u.moved=(u.moved||0)+s;if(u.moved>=6)u.charged=true}u.ox=u.x;u.oy=u.y;
   if(u.leap){stepLeap(u,dt);continue}
   if(u.dash){dashStep(u,dt);continue}
-  if(u.stun>0)continue;
+  if(u.stun>0||u.key=='enka'&&u.channel>G.time)continue;
   if(u.kind=='minion'){minionAI(u,dt);continue}
   if(u!=G.me){heroAI(u,dt);if(u.acd<=0&&!untouchable(u)&&!buff(u,'dance'))basic(u)}else playerStep(u,dt)}
  G.units=G.units.filter(u=>!u.dead||u.kind!='minion');stepShots(dt);G.fx=G.fx.filter(f=>(f.t-=dt)>0)}

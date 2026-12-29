@@ -15,10 +15,10 @@ const XP_NEED=[150,180,220,280,350],MAX_LV=6,ULT_LV=3,LV_HP=[0,.05,.1,.15,.2,.25
 const XP_SUPPORT=.4,SUPPORTS=['lumen','ectis','balthor','osmium'],XP_KILL=100,XP_KILL_STEP=12.5;
 // bonus khusus hero per level 1-6
 const A=[0,.03,.06,.09,.12,.15],B=[0,.02,.04,.06,.08,.1],C=[0,0,0,.1,.15,.2],D=[0,0,0,.05,.1,.15],F=[0,.05,.1,.15,.15,.2];
-const PERK={avenn:{ls:[0,.02,.04,.08,.16,.2],cdr:[0,.05,.1,.15,.18,.2]},ragnar:{ls:[0,.02,.04,.08,.16,.2],sh:[0,0,0,.1,.2,.3]},kael:{as:A,heal:C},nova:{cdr:B,ult:C},balthor:{sh:[0,0,0,.1,.15,.25],cdr:B},zed:{cdr:A,s2:C},
+const PERK={intania:{cdr:[0,.05,.1,.15,.18,.2],ult:[0,0,0,.04,.08,.12]},enka:{cdr:[0,.05,.1,.15,.25,.3],ult:[0,0,0,.04,.08,.12]},avenn:{ls:[0,.02,.04,.08,.16,.2],cdr:[0,.05,.1,.15,.18,.2]},ragnar:{ls:[0,.02,.04,.08,.16,.2],sh:[0,0,0,.1,.2,.3]},kael:{as:A,heal:C},nova:{cdr:B,ult:C},balthor:{sh:[0,0,0,.1,.15,.25],cdr:B},zed:{cdr:A,s2:C},
  lumen:{heal:[0,.05,.1,.2,.3,.35],cdr:D},vesper:{cdr:A,s2:D},shin:{as:A,cdr:D},hirada:{as:B,skill:[0,0,0,.05,.08,.12]},osmium:{sh:[0,.05,.1,.15,.2,.3],cdr:F},
  anahilta:{sh:[0,.04,.08,.12,.16,.2],heal:[0,0,0,.1,.2,.3]},ectis:{rng:[0,.05,.1,.2,.25,.25],cdr:F}};
-const up=(u,k)=>1+(PERK[u.key]?.[k]?.[u.lvl-1]||0),cdOf=(u,i)=>u.h.cds[i]*(2-up(u,'cdr'));
+const up=(u,k)=>1+(PERK[u.key]?.[k]?.[u.lvl-1]||0),cdOf=(u,i)=>u.h.cds[i]*(u.key=='enka'&&i==0?1:2-up(u,'cdr'));
 const HEROES={
  ragnar:{name:'Ragnar',role:'Fighter',sides:4,color:'#4cd964',hp:300,range:2,cd:1,dmg:20,type:'phys',cds:[10,12,45],skills:['Tusuk','Tebas','Imun']},
  kael:{name:'Kael',role:'Ranged',sides:3,color:'#ffd93d',hp:200,range:8,cd:.8,dmg:15,cds:[8,8,45],skills:['Triplets','Stunner','Rage']},
@@ -33,5 +33,6 @@ const HEROES={
  anahilta:{name:'Anahilta',role:'Fighter/Tank',sides:4,color:'#ff3b4e',hp:380,range:2,cd:1,dmg:18,type:'phys',cds:[13,11,30],skills:['Perkuat','Sergap','Lampias']},
  ectis:{name:'Ectis',role:'Support/Fighter',sides:'p',color:'#19e68c',hp:320,range:3.5,cd:1.1,dmg:20,type:'phys',cds:[12,12,36],skills:['Ketapel','Benturan','Pusaran']},
  avenn:{name:'Avenn',role:'Assasin',sides:'r',color:'#e8503a',hp:245,range:2.5,cd:.76,dmg:18,type:'phys',cds:[12,10,45],skills:['Hisap','Dash Roh','Omnislash']},
- intania:{name:'Intania',role:'Mage',sides:0,color:'#c4f6ff',hp:290,range:7,cd:1,dmg:12,type:'magic',cds:[12,12,36],skills:['Frosting','Freezing','Ice Blast']}};
+ intania:{name:'Intania',role:'Mage',sides:0,color:'#c4f6ff',hp:290,range:7,cd:1,dmg:12,type:'magic',cds:[12,12,36],skills:['Frosting','Freezing','Ice Blast']},
+ enka:{name:'Enka',role:'Ranged/Mage',sides:3,color:'#ffb020',hp:215,range:6.75,cd:.3,dmg:6,type:'magic',cds:[10,18,40],skills:['Lem Amber','Terbang','Bazooka']}};
 const SPELLS={teleport:'Teleport',healing:'Healing',inspire:'Inspire',petrify:'Petrify'};
