@@ -14,13 +14,14 @@ const USE={
  anahilta:[c=>c.d<=6,c=>c.d<=5,c=>c.d<=7&&(c.r<.6||c.n(7)>1)],
  intania:[c=>c.d<=6,c=>c.d<=7,c=>c.d<=12&&(c.n(12)>1||c.r<.5||c.f.stun>0)],
  enka:[c=>c.d<=6.75,c=>c.d<=5||c.me<.5,c=>c.d<=11&&(c.r<.55||c.n(11)>1||c.f.stun>0)],
+ mordax:[c=>c.d<=9&&c.d>2,c=>c.d<=3,c=>c.u.force?c.n(6)>0&&c.u.force.t-G.time<1:c.n(6)>1||c.d<=5&&c.r<.5],
  ectis:[c=>c.u.tether?.t>G.time?c.u.tether.m.hp<c.u.tether.m.max*.4:c.hurtMate||c.d<8,c=>c.d<=5,c=>c.n(5)>1||c.d<4&&c.me<.5],
  avenn:[c=>c.d<=5,c=>c.d>2.5&&c.d<7,c=>c.d<=6&&(c.r<.55||c.n(6)>1)]};
 function think(u,foe,back){const d=foe?dist(u,foe):99,home=u.team?0:Math.PI,orb=G.shots.find(s=>s.ult&&s.team!=u.team);
  const c={u,f:foe||{},d,r:foe?foe.hp/foe.max:1,me:u.hp/u.max,orb,n:x=>enemies(u,x).filter(o=>o.h).length,hurtMate:allies(u).some(m=>m!=u&&dist(u,m)<8&&m.hp<m.max*.55)};
  if(u.spell=='healing'&&c.me<.45||u.spell=='petrify'&&c.n(4)||u.spell=='inspire'&&!back&&d<=u.h.range+1||u.spell=='teleport'&&back&&c.me<.3&&d<8)useSpell(u);
  const escape={shin:0,balthor:1,zed:0,avenn:1}[u.key],noChase={anahilta:[1,2],zed:[1,2],avenn:[1]}[u.key]||[];
- for(const i of[2,0,1]){const again=i==2&&u.stone?.t>0||i==0&&u.tether?.t>G.time;if(!again&&(u.cd[i]>0||i==2&&u.lvl<ULT_LV))continue;
+ for(const i of[2,0,1]){const again=i==2&&(u.stone?.t>0||u.force)||i==0&&u.tether?.t>G.time;if(!again&&(u.cd[i]>0||i==2&&u.lvl<ULT_LV))continue;
   const run=back&&i===escape&&d<8;if(!run&&(back&&noChase.includes(i)||!foe&&u.key!='lumen'&&u.key!='ectis'&&!(u.key=='osmium'&&i==2&&(orb||u.stone))||!USE[u.key][i](c)))continue;
   const aim=orb&&u.key=='osmium'&&i==2?orb.src:foe;cast(u,i,run?home:aim?Math.atan2(aim.y-u.y,aim.x-u.x):u.face,aim?dist(u,aim):0);return}}
 // area berbahaya yang sudah ditandai: at = kena pertama, end = berakhir

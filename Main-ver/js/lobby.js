@@ -1,20 +1,21 @@
 const $=id=>document.getElementById(id);
 let pick='ragnar',spell='healing',size=4;
-const INFO={ragnar:['Tusuk 5m, 100 damage, slow, shield','Tebas area 4m, slow sine 50%','Imun slow, shield, lebih cepat 6 detik'],
- kael:['3 proyektil segitiga, slow','Stun 1 detik sejauh 10m','Serangan 50 damage, lifesteal 8 detik'],
+const INFO={ragnar:['Tusuk 5m, 80 damage, slow, shield','Tebas area 4m, slow sine 50%','Imun slow, shield, lebih cepat 6 detik'],
+ kael:['3 proyektil segitiga, slow','Stun 1 detik sejauh 10m','Serangan 40 damage, lifesteal 8,4 detik'],
  nova:['Pusaran sihir yang bisa diarahkan','5 orb beruntun, slow bertumpuk','Super orb tanpa batas jarak, stun 2 detik'],
  balthor:['3 gelombang getaran, shield','Dash 5m, musuh terpental','Gempa 8m, slow dan stun'],
  zed:['Dash tembus, bisa dua kali','Menghilang lalu muncul di musuh','Mengitari target, 4 tebasan'],
  lumen:['Heal tim 50 HP dan damage sekitar','Sihir memantul, hard stun','Tim dan diri lebih cepat'],
- vesper:['Rantai lurus 7m, menarik hero','Zona kutukan, heal dan shield -30%','Dinding segi delapan yang mengurung'],
+ vesper:['Rantai lurus 7m, menarik hero','Zona kutukan, heal dan shield -50%','Dinding segi delapan yang mengurung'],
  shin:['Dash 7m, menambah Petal Stack','3 kelopak kerucut, slow','Tarian 3 detik, kebal, 2 gelombang petal'],
  hirada:['Tembakan lurus 12m yang menembus','Lompat mundur dan tinggalkan ranjau','Hujan vine radius 4m, slow bertumpuk'],
  osmium:['Hantaman radius 3,5m, slow dan shield','Batu 6,5m, memberi tanda Resonansi','Tembok penahan proyektil, bisa ditarik'],
  anahilta:['Shield, speed, dan tahan damage','Sergap, 3 tebasan kuat lalu bacokan','Lompat ke musuh, jangkauan bertambah'],
- ectis:['Rantai rekan tim lalu lontarkan','Hantam jangkar, dua musuh dibenturkan','Putar rantai, seret musuh, dukung tim'],
+ ectis:['Rantai rekan tim lalu lontarkan','Hantam jangkar, dua musuh dibenturkan','Putar rantai 4 detik, seret musuh, dukung tim'],
  avenn:['Kerucut roh 5m, heal, speed, Soul Mark','Dash 4,5m, 3 kali, damage dan slow','10 tebasan roh radius 4m, slow 50%, kebal'],
  intania:['Sihir beku 8m, frost dan dorong','Ramuan es, Freezing Effect','Meteor es radius 6m'],
- enka:['Bola lem amber, slow 50%','Terbang: hapus slow, speed +35%','Bazooka amber 16m']};
+ enka:['Bola lem amber, slow 50%','Terbang: hapus slow, speed +35%','Bazooka amber 16m'],
+ mordax:['Tameng hexagon penahan proyektil','Medan energi 4m, stun frost','Magnet 7m, tekan lagi untuk knockback']};
 function icon(c,k,size){const x=c.getContext('2d'),h=HEROES[k],o=h.sides=='r'?[[1.3,0],[0,.8],[-1.3,0],[0,-.8]]:Array.from({length:h.sides||24},(_,i)=>{const a=i/(h.sides||24)*TAU+(h.sides==4?Math.PI/4:-Math.PI/2);return[Math.cos(a),Math.sin(a)]});
  if(h.sides=='v')o.splice(0,o.length,...[0,1,2].map(i=>[Math.cos(Math.PI/2+i*TAU/3)*1.25,Math.sin(Math.PI/2+i*TAU/3)*1.25]));if(h.sides=='h')o.splice(0,o.length,...[0,1,2,3,4,5].map(i=>[Math.cos(i*TAU/6),Math.sin(i*TAU/6)]));if(h.sides=='p')o.splice(0,o.length,...[0,1,2,3,4].map(i=>[Math.cos(Math.PI/2+i*TAU/5),Math.sin(Math.PI/2+i*TAU/5)]));const ys=o.map(p=>p[1]),mid=(Math.min(...ys)+Math.max(...ys))/2;x.fillStyle=h.color;x.beginPath();for(const[a,b]of o)x.lineTo(c.width/2+a*size,c.height/2+(b-mid)*size);x.fill()}
 function choose(k){pick=k;const h=HEROES[k];[...$('heroes').children].forEach(b=>b.className=b.dataset.k==k?'on':'');$('hn').textContent=h.name;$('hn').style.color=h.color;$('hr').textContent=h.role;

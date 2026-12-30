@@ -4,7 +4,7 @@ hurt=function(t,amt,type,src,ult){if(t.dead||G.over||t.ice>G.time)return;const b
  const done=before-t.hp-t.shields.reduce((s,e)=>s+e.v,0);if(done>0&&(t==G.me||src==G.me))fx('num',t.x,t.y,{text:Math.round(done),color:t==G.me?'#ff7b7b':'#ffe08a',dur:.8});
  if(t.h&&src?.h&&done>0)t.hitBy.set(src,G.time);
  if(t.dead&&t.h)score(t,src);
- if(t.dead&&src?.h){if(t.h)gainXP(src,Math.max(75,XP_KILL+(t.lvl-src.lvl)*XP_KILL_STEP));const xp=t.kind=='minion'?XP_MINION:t.kind=='creep'?XP_CREEP:t.order?XP_TURRET:0;if(xp)for(const m of G.units.filter(o=>o.h&&o.team==src.team))gainXP(m,m==src?xp:xp*(SUPPORTS.includes(m.key)?XP_SUPPORT:XP_SHARE));
+ if(t.dead&&src?.h){if(t.h)gainXP(src,Math.max(75,XP_KILL+(t.lvl-src.lvl)*XP_KILL_STEP));const xp=t.kind=='minion'?XP_MINION*(t.big?1.25:1):t.kind=='creep'?XP_CREEP:t.order?XP_TURRET:0;if(xp)for(const m of G.units.filter(o=>o.h&&o.team==src.team))gainXP(m,m==src?xp:xp*(SUPPORTS.includes(m.key)?XP_SUPPORT:m.h.role.split('/')[0]=='Mage'?XP_MAGE:XP_SHARE));
   if(t.kind=='creep'){if(t.buffType=='red')heal(src,50);else shield(src,75,6)}}
  if(t.dead&&t.kind=='creep')t.respawn=45;
  if(t.dead){fx('burst',t.x,t.y,{color:t.team?'#ff5c5c':'#4da6ff',dur:1});if(t.h)banner(`${src?.h?src.h.name:src?.order?'Turret':'Minion'} mengalahkan ${t.h.name}`,t.team?'#4da6ff':'#ff5c5c');
@@ -28,8 +28,10 @@ function update(dt){G.time+=dt;G.wave-=dt;if(G.wave<=0){G.wave=15;makeWave()}
  G.zones=G.zones.filter(z=>{z.tick-=dt;if(z.tick<=0){z.tick+=z.every;z.fn(z)}return(z.t-=dt)>0});
  for(const u of G.units){
   if(u.chainT&&G.time>u.chainT){u.chainT=0;u.charges=3;u.cd[1]=cdOf(u,1)}
+  if(u.energy>0){if(G.time-(u.war||0)>6){u.energy=Math.max(0,u.energy-10*dt);const s=u.shields.find(x=>x.mp);if(s)s.v=Math.min(s.v,15*Math.floor(u.energy/20))}
+   if(u.dead)u.lost=1;else if(u.lost){u.lost=0;const v=15*Math.floor(u.energy/20);if(v)u.shields.push({v,t:1e9,mp:1})}}
   if(u.dead&&u.h){u.scd-=dt;u.cd=u.cd.map(c=>Math.max(0,c-dt))}
-  if(u.dead){u.born=false;if((u.h||u.kind=='creep')&&(u.respawn-=dt)<=0)Object.assign(u,{dead:false,hp:u.max,...(u.h&&{x:spawnX(u.team),y:0}),slows:[],buffs:[],shields:[],stun:0,air:0,ice:0,chill:0,ammo:30,amp:0,hover:0,navy:0,stack:0,dash:null,blades:0,finisher:false,axe:0,leap:null,tether:null,spin:0,fly:null});continue}
+  if(u.dead){u.born=false;if((u.h||u.kind=='creep')&&(u.respawn-=dt)<=0)Object.assign(u,{dead:false,hp:u.max,...(u.h&&{x:spawnX(u.team),y:0}),slows:[],buffs:[],shields:[],stun:0,air:0,ice:0,chill:0,ammo:30,guard:0,hex:0,force:null,combo:0,amp:0,hover:0,navy:0,stack:0,dash:null,blades:0,finisher:false,axe:0,leap:null,tether:null,spin:0,fly:null});continue}
   if(!u.born){u.born=true;if(!u.order)fx('spawn',u.x,u.y,{color:u.team?'#ff5c5c':'#4da6ff',dur:u.h?1.2:.6})}
   u.acd-=dt;u.scd-=dt;u.think-=dt;u.swing-=dt;u.air-=dt;u.stun=Math.max(0,u.stun-dt);u.cd=u.cd.map(c=>Math.max(0,c-dt));
   for(const list of['slows','shields','buffs'])u[list]=u[list].filter(e=>(e.t-=dt)>0&&e.v!==0);

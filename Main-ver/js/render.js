@@ -38,11 +38,13 @@ function drawUnit(u){const c=u.ice>G.time?'#e8fdff':u.navy>G.time?'#4da6ff':u.co
  if(u.key=='shin')for(let i=0,n=stacks(u);i<7;i++){g.fillStyle=i<n?'#ff4fc0':'#ffffff22';g.fillRect(x-w/2+i*w/7+1,y+bh+3,w/7-2,S*.14)}
  if(locked(u)){g.fillStyle='#ff6b5c';g.fillText('TERKUNCI',x,y-S*1.7)}
  if(u.key=='enka'&&u==G.me){g.fillStyle='#ffd978';g.fillText((u.ammo??30)+'/30',x,y-S*.9)}
+ if(u.key=='mordax'&&u==G.me){g.fillStyle='#9dff9a';g.fillText('Energi '+Math.floor((u.energy||0)/4)+'%',x,y-S*.9)}
  if(u.mark>G.time){g.fillStyle='#ff6b5c';g.fillText('SOUL',x,y-S*1.3)}
  if(buff(u,'invul')){g.fillStyle='#ff9ee0';g.fillText('KEBAL',x,y-S*.9)}
  if(u.key=='anahilta')for(let i=0,n=u.finisher?4:u.blades>0?u.blades:u.axe||0;i<4;i++){g.fillStyle=i<n?(u.blades>0||u.finisher?'#ffd166':'#ff6b7a'):'#ffffff22';g.fillRect(x-w/2+i*w/4+1,y+bh+3,w/4-2,S*.14)}
  if(u.stun>0)for(let i=0;i<3;i++){g.fillStyle='#ffe66d';g.fillRect(x+Math.cos(G.time*7+i*2.1)*S*.7,y+S*.6+Math.sin(G.time*7+i*2.1)*S*.2,S*.18,S*.18)}}
 function drawFx(f){const k=Math.max(0,f.t/f.dur),p=ease(1-k);g.globalAlpha=Math.min(1,k*1.6);
+ if(f.type=='hex'){const t=Math.max(0,Math.min(1,1-f.t/f.dur));g.setTransform(1,0,0,1,0,0);g.globalAlpha=1-t;path(g,Array.from({length:6},(_,i)=>P(f.x+Math.cos(i*TAU/6)*f.r*ease(t),f.y+Math.sin(i*TAU/6)*f.r*ease(t))));g.strokeStyle='#9dff9a';g.lineWidth=S*.3*(1-t);g.stroke();g.fillStyle='#2ee64d22';g.fill();g.globalAlpha=1;return}
  if(f.type=='lob'){const t=Math.max(0,Math.min(1,1-f.t/f.dur));g.setTransform(1,0,0,1,0,0);const[x,y]=P(f.x+((f.follow?.x??f.tx)-f.x)*t,f.y+((f.follow?.y??f.ty)-f.y)*t,.6+Math.sin(t*Math.PI)*f.h);g.globalAlpha=1;g.fillStyle=f.color;g.strokeStyle='#fff';g.lineWidth=S*.08;g.beginPath();g.arc(x,y,S*.45,0,TAU);g.fill();g.stroke();return}
  if(f.type=='laser'){const t=1-f.t/f.dur,d=16*Math.min(1,t*2.5);g.setTransform(1,0,0,1,0,0);
   for(let i=13;i>=0;i--){const q=d-i*1.1;if(q<0)continue;const[x,y]=P(f.x+Math.cos(f.ang)*q,f.y+Math.sin(f.ang)*q,1);for(const[w,col]of[[2.5,'#ffb020'],[1.25,'#fff3c4']]){g.globalAlpha=(1-t)*(1-i/15);g.fillStyle=col;g.beginPath();g.arc(x,y,S*w*(1-i*.06),0,TAU);g.fill()}}g.globalAlpha=1;return}
@@ -91,7 +93,8 @@ function render(){const me=G.me||{x:30,y:0};const far=G.aim&&G.aim.i<3&&SHAPE[me
  for(const w of G.stones)drawWall(w);
  for(const u of G.units)if(!u.dead&&u.channel>G.time){g.setTransform(1,0,0,1,0,0);for(let i=0;i<5;i++){const q=G.time*4+i*1.26;prism(u.x+Math.cos(q)*1.1,u.y+Math.sin(q)*1.1,6,.4,q,.5,'#6d78e8',3+Math.sin(q*2)*.3)}}
  for(const z of G.zones)if(z.cage){g.setTransform(1,0,0,1,0,0);const p=h=>Array.from({length:8},(_,i)=>P(z.x+Math.cos(i*TAU/8)*z.r,z.y+Math.sin(i*TAU/8)*z.r,h)),lo=p(0),hi=p(1.6);g.strokeStyle=z.color;g.lineWidth=S*.1;path(g,lo);g.stroke();path(g,hi);g.stroke();for(let i=0;i<8;i++){path(g,[lo[i],hi[i]]);g.stroke()}g.fillStyle=z.color+'22';for(let i=0;i<8;i++){path(g,[lo[i],lo[(i+1)%8],hi[(i+1)%8],hi[i]]);g.fill()}}
- g.setTransform(1,0,0,1,0,0);for(const u of G.units)if(!u.dead&&(u.ice>G.time||u.chill>G.time)&&seen(u))iceMark(u);
+ g.setTransform(1,0,0,1,0,0);for(const u of G.units)if(!u.dead&&u.key=='mordax'&&seen(u))mordaxFx(u);
+ for(const u of G.units)if(!u.dead&&(u.ice>G.time||u.chill>G.time)&&seen(u))iceMark(u);
  for(const s of G.shots){if(s.src.key=='shin'){ground();g.translate(s.x,s.y);g.rotate(s.ang||0);g.fillStyle=s.color;g.beginPath();g.moveTo(-1.1,0);g.quadraticCurveTo(0,-.5,.8,0);g.quadraticCurveTo(0,.5,-1.1,0);g.fill();g.setTransform(1,0,0,1,0,0);continue}g.shadowColor=s.color;g.shadowBlur=0;for(let i=1;i>=0;i--){g.globalAlpha=1-i*.25;prism(s.x-Math.cos(s.ang||0)*i*.35,s.y-Math.sin(s.ang||0)*i*.35,s.src.key=='kael'||s.src.key=='hirada'?3:s.src.key=='osmium'?6:0,s.r*(1.2-i*.2),s.ang||0,.1,s.color,.8)}g.globalAlpha=1;g.shadowBlur=0}
  G.fx.forEach(drawFx);g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);
  if(!(frame++%6))minimap()}
@@ -106,18 +109,19 @@ function minimap(){const k=2.35,M=(x,y)=>[130+((x-L/2)*CO-y*SI)*k,170+((x-L/2)*S
 let frame=0;
 const seen=u=>{const[x,y]=P(u.x,u.y),m=S*9;return x>-m&&y>-m&&x<cv.width+m&&y<cv.height+m};
 // jangkauan tiap skill untuk indikator bidik (0 = efek ke diri sendiri)
-const AIM={ragnar:[5,4,0],kael:[8,10,0],nova:[8,6,30],balthor:[4,5,8],zed:[5,5,4],lumen:[6,6,6],vesper:[7,7,6],shin:[7,5.5,6],hirada:[12,3,12],osmium:[3.5,6.5,10],anahilta:[0,5,7],ectis:[6,5,5],avenn:[5,4.5,6],intania:[8,7,12],enka:[6.75,1.5,16]};
+const AIM={ragnar:[5,4,0],kael:[8,10,0],nova:[8,6,30],balthor:[4,5,8],zed:[5,5,4],lumen:[6,6,6],vesper:[7,7,6],shin:[7,5.5,6],hirada:[12,3,12],osmium:[3.5,6.5,10],anahilta:[0,5,7],ectis:[6,5,5],avenn:[5,4.5,6],intania:[8,7,12],enka:[6.75,1.5,16],mordax:[2.5,3,7]};
 // indikator per skill, ukurannya sama dengan hitbox: C kerucut, L garis, F 3 garis, A lingkaran diri, G area jatuh, T target
 const PI=Math.PI,SHAPE={ragnar:[['T',5],['C',4,PI/2],['A',1.5]],kael:[['F',8,.18,.45],['T',10],['A',10]],nova:[['G',8,2],['T',6],['T',14]],
  balthor:[['A',4],['L',5,1],['A',8]],zed:[['L',5,1],['T',5],['T',4]],lumen:[['A',6],['T',6],['A',1.5]],vesper:[['L',7,.5],['G',7,2],['G',6,3]],
  shin:[['L',7,1],['F',5.5,.24,.4],['A',6]],hirada:[['L',12,.5],['B',3,2.5],['G',12,4]],osmium:[['A',3.5],['L',6.5,.55],['W',10]],
- anahilta:[['A',1.5],['T',5],['T',7]],ectis:[['T',6],['L',5,.8],['A',5]],enka:[['T',6.75],['A',1.5],['L',16,2.5]],avenn:[['C',5,TAU/16],['L',4.5,1],['T',6]],intania:[['C',8,TAU/12,6],['G',7,1],['G',12,6]]};
+ anahilta:[['A',1.5],['T',5],['T',7]],ectis:[['T',6],['L',5,.8],['A',5]],mordax:[['C',2.5,Math.PI/3],['H',3],['H',7]],enka:[['T',6.75],['A',1.5],['L',16,2.5]],avenn:[['C',5,TAU/16],['L',4.5,1],['T',6]],intania:[['C',8,TAU/12,6],['G',7,1],['G',12,6]]};
 function drawAim(){const a=G.aim,u=G.me;if(!a||!u||u.dead)return;const[type,n,m,w]=a.i==3?(u.spell=='teleport'?['L',6,.5]:['A',u.spell=='petrify'?4:1.5]):SHAPE[u.key][a.i];
  ground();g.fillStyle='#4da6ff30';g.strokeStyle='#cfe4ff';g.lineWidth=.09;
  const shape=()=>{g.fill();g.stroke()},circ=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,TAU);shape()};
  const line=(ang,len,hw)=>{g.save();g.translate(u.x,u.y);g.rotate(ang);g.beginPath();g.rect(0,-hw,len,hw*2);shape();g.restore()};
  const d=Math.min(a.d,n),x=u.x+Math.cos(a.ang)*d,y=u.y+Math.sin(a.ang)*d;
- if(type=='A')circ(u.x,u.y,n);
+ if(type=='H'){g.beginPath();for(let i=0;i<6;i++)g.lineTo(u.x+Math.cos(i*TAU/6)*n,u.y+Math.sin(i*TAU/6)*n);g.closePath();shape()}
+ else if(type=='A')circ(u.x,u.y,n);
  else if(type=='L')line(a.ang,n,m);
  else if(type=='F')for(const q of[-m,0,m])line(a.ang+q,n,w);
  else if(type=='B'){line(a.ang+PI,n,.3);circ(u.x,u.y,m)}
@@ -126,6 +130,16 @@ function drawAim(){const a=G.aim,u=G.me;if(!a||!u||u.dead)return;const[type,n,m,
   if(type=='G')circ(x,y,m);
   else if(type=='T'){line(a.ang,d,.08);circ(x,y,.9)}
   else{g.lineWidth=1.1;g.strokeStyle='#8f9bff99';g.beginPath();for(let i=0;i<11;i++){const s=(i-5)*.6,b=n-.11*s*s;g.lineTo(u.x+Math.cos(a.ang)*b-Math.sin(a.ang)*s,u.y+Math.sin(a.ang)*b+Math.cos(a.ang)*s)}g.stroke()}}}
+function mordaxFx(u){g.setTransform(1,0,0,1,0,0);const hex=(x,y,R,from=0,n=6,z=0)=>Array.from({length:n+1},(_,i)=>P(x+Math.cos(from+i*TAU/6)*R,y+Math.sin(from+i*TAU/6)*R,z));
+ const line=(pts,col,w)=>{g.strokeStyle=col;g.lineWidth=S*w;g.beginPath();for(const p of pts)g.lineTo(...p);g.stroke()};
+ if(u.guard>G.time){ // sisi depan segi enam penuh + setengah sisi kiri dan kanan
+  const at=z=>[[.433,-.75],[.866,-.5],[.866,.5],[.433,.75]].map(([x,y])=>P(u.x+(x*Math.cos(u.gang)-y*Math.sin(u.gang))*2.67,u.y+(x*Math.sin(u.gang)+y*Math.cos(u.gang))*2.67,z)),lo=at(0),hi=at(1.4);
+  for(let i=0;i<3;i++){path(g,[lo[i],lo[i+1],hi[i+1],hi[i]]);g.fillStyle='#9dff9a30';g.fill();g.strokeStyle='#9dff9a';g.lineWidth=S*.08;g.stroke()}}
+ const fill=(pts,col)=>{path(g,pts);g.fillStyle=col;g.fill()};
+ if(u.hex>G.time){ // bayangan berlapis yang ikut Mordax, plus gelombang arus tipis
+  for(const R of[3,2.3,1.6])fill(hex(u.x,u.y,R),'#2ee64d1c');line(hex(u.x,u.y,3),'#2ee64d88',.06);
+  for(const k of[0,.5]){const q=(G.time*.9+k)%1;line(hex(u.x,u.y,1+q*2),'#9dff9a'+Math.round((1-q)*90+16).toString(16),.05)}}
+ if(u.force){const{x,y,t}=u.force,left=Math.max(0,(t-G.time)/2.5);fill(hex(x,y,7),'#2ee64d18');for(const k of[0,.33,.66])line(hex(x,y,7*((left+k)%1)),'#9dff9aaa',.1);line(hex(x,y,7),'#2ee64d',.14)}}
 // kristal es di unit yang beku (besar) atau Freezing (kecil)
 function iceMark(u){const hard=u.ice>G.time,n=hard?7:3;g.setTransform(1,0,0,1,0,0);g.fillStyle='#bff4ffcc';g.strokeStyle='#fff';g.lineWidth=S*.04;
  for(let i=0;i<n;i++){const q=i*TAU/n+(hard?0:G.time*3),x=u.x+Math.cos(q)*(u.r+.25),y=u.y+Math.sin(q)*(u.r+.25),z=hard?0:.6,h=hard?1.1+(i%3)*.4:.4;path(g,[P(x-.18,y,z),P(x,y,z+h),P(x+.18,y,z),P(x,y,z-(hard?0:.25))]);g.fill();g.stroke()}}

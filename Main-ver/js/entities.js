@@ -11,7 +11,8 @@ const fx=(type,x,y,o={})=>G.fx.push({type,x,y,t:o.dur||.3,dur:.3,...o});
 function unit(o){const u={slows:[],shields:[],buffs:[],stun:0,air:0,acd:0,cd:[0,0,0],scd:0,face:o.team?Math.PI:0,dead:false,combo:0,think:0,swing:0,...o};u.max=u.hp;G.units.push(u);return u}
 function makeHero(key,team,spell){const h=HEROES[key];return unit({kind:'hero',key,h,team,spell,hp:h.hp,r:.8,x:spawnX(team),y:(Math.random()-.5)*6,lvl:1,xp:0,k:0,a:0,d:0,hitBy:new Map()})}
 function makeBuildings(){for(const team of[0,1])[[44,'turret',700,1],[25,'turret',700,2],[6,'base',1000,3]].forEach(([x,kind,hp,order])=>unit({kind,team,order,hp,r:kind=='base'?2.4:1.6,x:team?L-x:x,y:0}))}
-function makeWave(){for(const team of[0,1])for(let i=0;i<4;i++)unit({kind:'minion',team,hp:110+G.time/5,power:1+G.time/400,might:1+G.time/600,r:.4,x:baseX(team)+(team?-3:3),y:(i-1.5)*1.6})}
+function makeWave(){const t=G.time,sup=t<240?0:t>=900?4:1+Math.floor((t-240)/220),n=t<240?3:4;
+ for(const team of[0,1]){const dir=team?-1:1;for(let i=0;i<n;i++){const big=i<sup;unit({kind:'minion',team,big,hp:(110+t/5)*(big?2:1),power:(1+t/400)*(big?1.2:1),might:(1+t/600)*(big?1.2:1),r:big?.55:.4,x:baseX(team)+dir*(3-i*1.4),y:0})}}}
 // bangunan hanya bisa diserang berurutan: turret luar, turret dalam, base
 const exposed=u=>!u.order||!G.units.some(o=>o.team==u.team&&o.order&&o.order<u.order&&!o.dead);
 const buff=(u,k)=>u.buffs.reduce((s,b)=>s+(b[k]||0),0);
@@ -22,6 +23,8 @@ const guarded=t=>G.units.some(m=>m.kind=='minion'&&!m.dead&&m.team!=t.team&&dist
 function hurt(t,amt,type,src,ult){
  if(t.dead||G.over||untouchable(t)||buff(t,'invul')||ult&&t.order)return;
  if(src?.h)amt*=1+LV_DMG[src.lvl-1];
+ if(src?.h&&t.h){t.war=G.time;src.war=G.time}
+ if(G.proj&&t.key=='mordax'){charge(t,G.pt??amt);amt*=.9}
  if(t.order&&!guarded(t))amt*=.1;amt*=1-Math.min(.6,buff(t,'dr'));
  if(!ult&&!G.basic&&src?.h&&/Mage|Support|Ranged/.test(src.h.role)&&buff(t,'cancel')){t.buffs=t.buffs.filter(b=>!b.cancel);t.shields=t.shields.filter(s=>!s.ax);fx('burst',t.x,t.y,{color:'#fff',dur:.4})}
  if(t.h){const r=t.h.role;if(type=='phys'&&/Fighter|Tank|Assasin/.test(r))amt*=1.1;if(type=='magic'&&!/Mage|Support/.test(r))amt*=1.1}
@@ -30,12 +33,12 @@ function hurt(t,amt,type,src,ult){
  if(t.hp<=0){t.dead=true;if(t.kind=='hero'){G.kills[1-t.team]++;t.respawn=Math.min(30,6+G.time/15);sfx('boom',t)}else if(t.order){sfx('boom',t);if(t.kind=='base'){G.over=true;G.winner=1-t.team}}}}
 function slow(t,amt,dur,sine,key){if(t.hover>G.time)amt*=.75;if(t.ice>G.time||!t.h&&t.kind!='minion'||buff(t,'unslow')||buff(t,'unsoft'))return;if(key)t.slows=t.slows.filter(s=>s.key!=key);t.slows.push({amt,t:dur,dur,sine,key})}
 function stun(t,dur,type){if(t.order||untouchable(t)||buff(t,'unstun'))return;if(type=='soft'){if(buff(t,'unsoft'))return;dur*=1-buff(t,'resist')}else if(buff(t,'unhard'))return;t.stun=Math.max(t.stun,dur);if(type=='air')t.air=dur;if(type!='soft')t.hardAt=G.time}
-const cut=(u,v)=>u.cursed>G.time?v*.7:v;
+const cut=(u,v)=>u.cursed>G.time?v*.5:v;
 const shield=(u,v,t)=>u.shields.push({v:cut(u,v*up(u,'sh')),t});
 const addBuff=(u,o,t)=>u.buffs.push({...o,t,dur:t});
 const heal=(u,v)=>{u.hp=Math.min(u.max,u.hp+cut(u,v));fx('ring',u.x,u.y,{r:1.4,color:'#8dffb0'})};
 function speed(u){const m=u.tether?.t>G.time?u.tether.m:u;const sl=u.slows.reduce((s,e)=>s+e.amt*(e.sine?Math.sin(Math.PI/2*e.t/e.dur):1),0);
- const up=m.buffs.reduce((s,b)=>s+(b.speed||0)*(b.sine?b.t/b.dur:1),0);return(u.kind=='minion'?3:5)*(m.h?(1+LV_SPD[m.lvl-1])*ROLE_SPD[m.h.role.split('/')[0]]:1)*(1-(u.slows.some(s=>s.key=='momentum')?.9:Math.min(.8,sl)))*(1+up)}
+ const up=m.buffs.reduce((s,b)=>s+(b.speed||0)*(b.sine?b.t/b.dur:1),0);return(u.kind=='minion'?3:5)*(m.h?(1+LV_SPD[m.lvl-1])*ROLE_SPD[m.h.role.split('/')[0]]:1)*(1-(u.slows.some(s=>s.key=='momentum')?.9:Math.min(.8,sl)))*(1+up)*(1-.005*Math.floor((u.energy||0)/20))}
 function move(u,dx,dy,d,ghost){const px=u.x,py=u.y;u.x=Math.max(XMIN+u.r,Math.min(L-XMIN-u.r,u.x+dx*d));const hw=Math.max(0,halfW(u.x)-u.r);u.y=Math.max(-hw,Math.min(hw,u.y+dy*d));
  if(!ghost)for(const w of WALLS){const l=u.x-(w.x-u.r),r=w.x+w.w+u.r-u.x,t=u.y-(w.y-u.r),b=w.y+w.h+u.r-u.y,m=Math.min(l,r,t,b);if(m<=0)continue;
   if(m==l)u.x-=l;else if(m==r)u.x+=r;else if(m==t)u.y-=t;else u.y+=b}
@@ -45,14 +48,15 @@ const blocked=(x,y,team,ult)=>G.stones.some(s=>!(ult&&s.team==team)&&s.pts.some(
 // dinding Vesper: yang di dalam tertahan, yang menyentuh terluka sekali
 function fence(u,z,px,py){const inside=Math.hypot(px-z.x,py-z.y)<z.r,d=Math.hypot(u.x-z.x,u.y-z.y),edge=z.r-.4;if(inside?d<edge:d>=z.r)return;
  if(inside){u.x=z.x+(u.x-z.x)/d*edge;u.y=z.y+(u.y-z.y)/d*edge}
- if(!z.touched.has(u)){z.touched.add(u);hurt(u,60,'magic',z.src,true);slow(u,.4,2,true)}}
+ if(!z.touched.has(u)){z.touched.add(u);hurt(u,80,'magic',z.src,true);slow(u,.4,2,true)}}
 // proyektil: target = mengejar satu musuh, ang = lurus
 function shoot(src,o){const s={x:src.x,y:src.y,team:src.team,src,spd:16,r:.25,range:30,color:src.h?src.h.color:'#fff',...o};G.shots.push(s);return s}
 function stepShots(dt){G.shots=G.shots.filter(s=>{const t=s.target;
  if(t){if(t.dead||untouchable(t,true))return false;s.ang=Math.atan2(t.y-s.y,t.x-s.x)}
  const d=s.spd*dt;s.x+=Math.cos(s.ang)*d;s.y+=Math.sin(s.ang)*d;s.range-=d;
+ if(!s.ult){const m=guardAt(s);if(m){parry(m,s.pt);return false}}
  if(blocked(s.x,s.y,s.team,s.ult)){fx('ring',s.x,s.y,{r:.8,color:'#9fa8ff'});return false}
  if(s.wall&&(Math.abs(s.y)>halfW(s.x)||WALLS.some(w=>s.x>w.x&&s.x<w.x+w.w&&s.y>w.y&&s.y<w.y+w.h)))return false;
  const hit=t?(dist(s,t)<t.r+s.r?t:null):G.units.find(o=>!o.dead&&o.team!=s.team&&(!s.heroOnly||o.h)&&exposed(o)&&!untouchable(o)&&dist(s,o)<o.r+s.r);
- if(hit){s.hit(hit);fx('ring',s.x,s.y,{r:s.r*3,color:s.color});return false}
+ if(hit){G.proj=!s.ult;G.pt=s.pt;s.hit(hit);G.proj=false;G.pt=undefined;fx('ring',s.x,s.y,{r:s.r*3,color:s.color});return false}
  return s.range>0})}
