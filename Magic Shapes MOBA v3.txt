@@ -288,8 +288,8 @@ dapat dibatalkan dengan mayoritas skill hero
 
 Skill 2 (Penyerangan) [Lock/Damage]:
 [Cooldown: 11 detik]
-Anahilta menyergap bergerak ke arah musuh dalam jangkauan 5m, dan langsung membuka Mode Tebas/Strike-4 dari basic skill yang dapat digunakan 3 kali, dengan
-damage yang diperkuat 20% dan menerima 10hp dan 20 shield selama 2 detik (dapat ditumpuk). Kemudian setelah ketiga tebasan mengenai musuh/creature, 
+Anahilta menyergap bergerak ke arah musuh dalam jangkauan 4m, dan langsung membuka Mode Tebas/Strike-4 dari basic skill yang dapat digunakan 3 kali, dengan
+damage yang diperkuat 20% dan menerima 10hp dan 10 shield selama 2 detik (dapat ditumpuk). Kemudian setelah ketiga tebasan mengenai musuh/creature, 
 serangan terakhir akan menarget 1 musuh dalam jangkauan 2m membacok musuh dari atas, musuh menerima 75 physical damage dan 15% slow selama 2 detik.
 
 Skill 3/Ultimate (Pelampiasan) [Buff/Damage]:
@@ -428,7 +428,59 @@ Mordax membuat area magnet hexagon dalam radius 7m yang menarik musuh ke arah pu
 luar biasa ke segala arah sejauh 6-8m keluar dan memberi musuh 40 physical damage dan hard stun 1 detik. Ketika tidak ditekan kembali, setelah 2.5 detik itu, 
 Mordax menghantamkan gadanya untuk meledakkan area tersebut memberikan 80 physical damage dan hard stun selama 2 detik kepada musuh di dalamnya. 
 
+[17] RAZON (Fighter) (Square, Azure) (320hp) [NEW]
 
+Basic Skill:
+Razon menyerang 1 musuh dengan pedang birunya dalam jangkauan 2.5m setiap 0.9 detik, memberikan 20 physical damage.
+
+Passive (Mini Laser):
+Target yang diserang Basic Attack Razon secara konsisten selama 4 kali atau setelah Ultimate. Target akan dilaser dari atas pada posisi 
+saat itu (radius 1m, jeda sebelum menyambar 0.5 detik), memperoleh 40 physical damage dan 0.8 detik stun.
+
+Skill 1 (Laser Line) [Damage/Slow]:
+[Cooldown: 9 detik]
+Razon mengeluarkan garis laser yang bergerak cepat ke arah target dalam jangkauan 6m, memberikan 80 physical damage dan 
+30% slow selama 1 detik kepada lawan di jalurnya.
+
+Skill 2 (R-Drone) [Summon]:
+[Cooldown: 12 detik]
+Razon memanggil R-Drone yang dapat menarget 1 lawan dengan HP terendah (atau target pilihan) dalam jangkauan 12m. 
+R-Drone menembak musuh tersebut dalam jangkauan 4m setiap 0.7 detik dan memberikan 10 physical damage per tembakan. 
+R-Drone memiliki 100hp dan kecepatan 1.25x hero yg ditarget dan akan despawn setelah 6 detik dipanggil. 
+Saat R-Drone hancur, R-Drone meledak dalam radius 4m, memberi 40 physical damage dan knockback kecil disekitarnya
+
+Skill 3/Ultimate (Sky Slash) [Hard CC/Burst]:
+[Cooldown: 38 detik]
+Razon melesat ke 1 hero musuh dalam jangkauan 5m dan mengangkat target ke udara lalu menjatuhkannya selama 1 detik (target terkunci (stun) posisinya, 
+tidak dapat bergerak atau memakai skill, namun tetap dapat diserang rekan tim). Memberikan 50 + 50 physical damage. dan setelah itu
+Razon memperoleh 50 shield dan 10% movement+attack speed selama 4 detik
+
+[18] AURELIA (Support) (Pentagon/Light Yellow) (250hp):
+
+Basic Skill:
+Aurelia menembakkan berkas cahaya bintang ke 1 musuh terdekat dengan jangkauan 8m setiap 1.1 detik, memberikan 10 magic damage. 
+Jika mengenai minion atau hero musuh, memulihkan 4 HP ke rekan setim terdekat dengan darah paling sekarat dalam radius 6m.
+
+Skill 1 (Ray-Link) [Debuff]:
+[Cooldown: 12 detik]
+Aurelia mengikat 1 musuh/creep dengan benang cahaya (jangkauan 7m, putus di 9m) selama 5 detik, memberikan 45 magic damage, 25% slow, 
+50% anti-heal/shield, dan mengunci skill kabur (kecuali spell). Basic Attack ke target terikat menggandakan efek heal pasif (8 HP). 
+Jika target memutus tali sebelum durasi habis, target terkena stun 0.5 detik.
+
+Skill 2 (Prism-Burst) [Area/Debuff]:
+[Cooldown: 16 detik]
+Aurelia meledakkan kilau bintang di area target dalam jangkauan 7.5m (radius ledakan 3m, jeda 0.5 detik). Musuh yang terkena menerima 
+70 magic damage, 25% slow selama 1.5 detik, dan efek Silau (Blind) selama 2 detik (jangkauan pandang musuh mengecil (musuh diluar jangkauan 
+5m tidak terlihat) dan Basic Attack meleset/miss 50%).
+
+Skill 3 (Rebirth) [Revival/Utility]:
+[Cooldown: 55 detik]
+Aurelia menyalurkan energi bintang selama 1.5 detik (dapat digagalkan oleh Hard CC/Stun, Aurelia menerima 30% slow dan 50 shield saat menyalurkan) pada 
+titik roh rekan setim yang gugur dalam jangkauan 7m (rekan yang mati meninggalkan tanda bintang di tanah). 
+[A] Jika berhasil: Rekan tersebut hidup kembali di lokasi bintang dengan 45% Max HP, kebal terhadap damage dan CC selama 0.8 detik saat bangkit, 
+serta mendapatkan +20% Movement Speed yg berkurang bertahap selama 2 detik.
+[B] Jika tidak ada rekan yang mati / dipakai ke rekan yang masih hidup: Memberikan berkah bintang ke 1 rekan terdekat (jangkauan 7m) berupa 100 Shield 
+selama 3 detik dan langsung me-reset cooldown Skill 1 (Ray-Link)
 
 GAME LEVELS:
 Level maksimal yang dapat dimiliki hero adalah 6.
@@ -448,7 +500,8 @@ Peningkatan Movement Speed Tambahan Ultimate: 0/0/0/0.05/0.1/0.2
 [2] Kael
 Peningkatan Attack Speed: 0/0.03/0.06/0.09/0.12/0.15
 Peningkatan Heal (Ultimate): 0/0/0/0.1/0.15/0.2
-Peningkatan Damage Tambahan Ultimate: 0/0/0/0.1/0.3/0.35
+Peningkatan Damage Tambahan Ultimate: 0/0/0/0.2/0.35/0.45
+Peningkatan HP tambahan Kael: 0/0.02/0.04/0.15/0.17/0.2
 
 [3] Nova
 Peningkatan Cooldown Reduction: 0/0.02/0.04/0.06/0.08/0.1
@@ -480,6 +533,7 @@ Peningkatan Cooldown Reduction: 0/0/0/0.05/0.1/0.15
 [9] Hirada 
 Peningkatan Attack Speed: 0/0.02/0.04/0.1/0.15/0.2
 Peningkatan Damage Skill (Skill 1 & 2): 0/0/0.02/0.05/0.08/0.12
+Peningkatan HP tambahan Hirada: 0/0.02/0.04/0.1/0.12/0.15
 
 [10] Osmium
 Peningkatan Shield: 0/0.05/0.1/0.15/0.2/0.3
@@ -489,12 +543,12 @@ Peningkatan Damage Tambahan Ultimate: 0/0/0/0.1/0.3/0.45
 [11] Anahilta
 Peningkatan Shield: 0/0.04/0.08/0.12/0.16/0.2
 Peningkatan Heal (Skill 2): 0/0/0/0.1/0.2/0.3
-Peningkatan Damage Reduction Tambahan (Skill 1 & 3): 0/0.02/0.04/0.1/0.2/0.3
 
 [12] Ectis
 Peningkatan Range (Skill 1(jangkauan dan lontaran)): 0/0.05/0.1/0.2/0.25/0.25
 Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.15/0.20
 Peningkatan Damage Tambahan Ultimate: 0/0/0/0.1/0.3/0.45
+Peningkatan Shield Tambahan + Durasinya yg diberikan ke rekan (Skill 1): 0/0.02/0.05/0.1/0.25/0.3
 
 [13] Avenn
 Peningkatan Heal/Lifesteal (Basic Attack): 0/0.02/0.04/0.08/0.16/0.2
@@ -508,10 +562,23 @@ Damage Tambahan Ultimate: 0/0/0/0.08/0.25/0.45
 [15] Enka
 Peningkatan Cooldown Reduction (kecuali Skill 1): 0/0.05/0.1/0.15/0.25/0.3
 Damage Tambahan Ultimate: 0/0/0/0.1/0.4/0.45
+Peningkatan HP tambahan Enka: 0/0.02/0.04/0.1/0.12/0.15
+Peningkatan Damage Tambahan (Basic Attack): 0/0.03/0.06/0.2/0.2/0.25
 
 [16] Mordax
 Peningkatan Cooldown Reduction (Skill 1,2): 0/0.05/0.1/0.15/0.17/0.2
-Peningkatan Cooldown Reduction Tambahan (Ultimate): 0/0/0/0.1/0.25/0.4
+Peningkatan Cooldown Reduction Tambahan (Ultimate): 0/0/0/0.1/0.25/0.3
+
+[17] Razon [Adj]
+Peningkatan Attack Speed: 0/0.03/0.06/0.1/0.15/0.2
+Peningkatan HP R-Drone: 0/0.05/0.1/0.15/0.2/0.3, Kecepatan R-Drone: 0/0.02/0.05/0.08/0.1/0.15
+Peningkatan Shield dan Damage Tambahan Ultimate: 0/0/0/0.1/0.2/0.35
+
+[18] Aurelia [Beta]
+Peningkatan Skill Heal & Shield (Basic, Ulti(B)): 0/0.05/0.1/0.2/0.3/0.4
+Peningkatan Cooldown Reduction: 0/0.03/0.06/0.10/0.15/0.20
+Peningkatan HP Tambahan Aurelia: 0/0.02/0.05/0.1/0.15/0.2
+
 
 Desain dari Hero:
 Ragnar: 

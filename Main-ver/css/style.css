@@ -84,3 +84,5 @@ table{width:100%;border-collapse:collapse;margin:8px 0}td,th{text-align:left;pad
 @media(hover:none) and (orientation:landscape){#me{left:50%;transform:translateX(-50%)}#kda{top:8px;left:calc(16px + min(130px,26vw))}}
 @media(hover:none){#mm{left:0;top:0;border-radius:0 0 10px 0}}
 @media(hover:none) and (orientation:landscape){#joy{bottom:22px}#kda{top:4px;left:calc(6px + min(130px,26vw))}}
+
+#od{position:fixed;top:50px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #000}

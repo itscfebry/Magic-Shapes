@@ -24,6 +24,7 @@ function initControls(){const box=$('btns'),stick=$('stick');
    if(e.type=='pointercancel'||e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)G.aim=null;else fire();c.style.display='none'}});
  G.units.filter(u=>u.h).forEach(u=>{const d=document.createElement('div'),c=document.createElement('canvas'),hp=document.createElement('i'),t=document.createElement('span');c.width=c.height=48;icon(c,u.key,17);d.className=u==G.me?'chip self':'chip';d.append(c,hp,t);$('top').children[u.team?2:0].append(d);chips.push({u,d,hp,t})})}
 function hud(){const u=G.me;if(!u||ticks++%6)return;const s=G.time|0;
+ $('od').textContent=G.camp.n?`${G.camp.team?'Musuh':'Tim'} · Minion Overdrive ${G.camp.n}/${EMPOWER_KILLS}`:'';$('od').style.color=G.camp.team?'#ff5c5c':'#ffd93d';
  $('score').textContent=`${G.kills[0]}  ${s/60|0}:${String(s%60).padStart(2,'0')}  ${G.kills[1]}`;
   $('kda').textContent=`⚔️ ${u.k}   🤝 ${u.a}   💀 ${u.d}`;
  for(const c of chips){c.d.classList.toggle('mati',c.u.dead);c.hp.style.width=(c.u.dead?0:c.u.hp/c.u.max*100)+'%';c.t.textContent=c.u.dead?Math.ceil(c.u.respawn):''}

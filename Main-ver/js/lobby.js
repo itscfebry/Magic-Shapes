@@ -1,6 +1,7 @@
 const $=id=>document.getElementById(id);
 let pick='ragnar',spell='healing',size=4;
-const INFO={ragnar:['Tusuk 5m, 80 damage, slow, shield','Tebas area 4m, slow sine 50%','Imun slow, shield, lebih cepat 6 detik'],
+const INFO={razon:['Garis laser 6m, 80 damage, slow 30%. Pasif: 4 basic beruntun memanggil Mini Laser (40 damage, stun 0,8 dtk)','Drone 6 detik memburu hero ber-HP terendah, 10 damage per 0,7 dtk','Angkat hero 1 detik, 75 + 50 damage, Mini Laser, shield dan speed'],
+ ragnar:['Tusuk 5m, 80 damage, slow, shield','Tebas area 4m, slow sine 50%','Imun slow, shield, lebih cepat 6 detik'],
  kael:['3 proyektil segitiga, slow','Stun 1 detik sejauh 10m','Serangan 40 damage, lifesteal 8,4 detik'],
  nova:['Pusaran sihir yang bisa diarahkan','5 orb beruntun, slow bertumpuk','Super orb tanpa batas jarak, stun 2 detik'],
  balthor:['3 gelombang getaran, shield','Dash 5m, musuh terpental','Gempa 8m, slow dan stun'],

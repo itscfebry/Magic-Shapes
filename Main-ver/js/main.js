@@ -3,11 +3,12 @@ const baseHurt=hurt;
 hurt=function(t,amt,type,src,ult){if(t.dead||G.over||t.ice>G.time)return;const before=t.hp+t.shields.reduce((s,e)=>s+e.v,0);baseHurt(t,amt,type,src,ult);
  const done=before-t.hp-t.shields.reduce((s,e)=>s+e.v,0);if(done>0&&(t==G.me||src==G.me))fx('num',t.x,t.y,{text:Math.round(done),color:t==G.me?'#ff7b7b':'#ffe08a',dur:.8});
  if(t.h&&src?.h&&done>0)t.hitBy.set(src,G.time);
- if(t.dead&&t.h)score(t,src);
- if(t.dead&&src?.h){if(t.h)gainXP(src,Math.max(75,XP_KILL+(t.lvl-src.lvl)*XP_KILL_STEP));const xp=t.kind=='minion'?XP_MINION*(t.big?1.25:1):t.kind=='creep'?XP_CREEP:t.order?XP_TURRET:0;if(xp)for(const m of G.units.filter(o=>o.h&&o.team==src.team))gainXP(m,m==src?xp:xp*(SUPPORTS.includes(m.key)?XP_SUPPORT:m.h.role.split('/')[0]=='Mage'?XP_MAGE:XP_SHARE));
-  if(t.kind=='creep'){if(t.buffType=='red')heal(src,50);else shield(src,75,6)}}
+ let multi='';if(t.dead&&t.h){score(t,src);t.mk=null}if(t.dead&&t.kind=='drone')droneBoom(t);
+ if(t.dead&&src?.h){if(t.h)multi=killReward(src,t);const xp=t.kind=='minion'?XP_MINION*(t.big?1.25:1):t.kind=='creep'?XP_CREEP:t.order?XP_TURRET:0;if(xp)for(const m of G.units.filter(o=>o.h&&o.team==src.team))gainXP(m,m==src?xp:xp*(SUPPORTS.includes(m.key)?XP_SUPPORT:m.h.role.split('/')[0]=='Mage'?XP_MAGE:XP_SHARE));
+  if(t.kind=='creep'){if(claimCamp(src.team))banner('Minion Overdrive Dimulai',src.team?'#ff5c5c':'#ffd93d');if(t.buffType=='red')heal(src,50);else shield(src,75,6)}}
  if(t.dead&&t.kind=='creep')t.respawn=45;
- if(t.dead){fx('burst',t.x,t.y,{color:t.team?'#ff5c5c':'#4da6ff',dur:1});if(t.h)banner(`${src?.h?src.h.name:src?.order?'Turret':'Minion'} mengalahkan ${t.h.name}`,t.team?'#4da6ff':'#ff5c5c');
+ if(t.dead){fx('burst',t.x,t.y,{color:t.team?'#ff5c5c':'#4da6ff',dur:1});if(t.h)banner(`${multi?multi.toUpperCase()+'! ':''}${src?.h?src.h.name:src?.order?'Turret':'Minion'} mengalahkan ${t.h.name}`,multi?'#f5c542':t.team?'#4da6ff':'#ff5c5c');
+  if(multi){fx('num',src.x,src.y,{text:multi,color:'#f5c542',dur:1.6});sfx('boom')}
   if(t.order){G.shake=.6;banner(t.kind=='base'?'Base hancur':t.team?'Turret musuh hancur':'Turret timmu hancur','#f5c542')}}};
 function banner(text,color){const b=$('ban');b.textContent=text;b.style.color=color;b.className='';void b.offsetWidth;b.className='go'}
 // Fisher-Yates: tiap hero punya peluang yang sama
@@ -36,6 +37,7 @@ function update(dt){G.time+=dt;G.wave-=dt;if(G.wave<=0){G.wave=15;makeWave()}
   u.acd-=dt;u.scd-=dt;u.think-=dt;u.swing-=dt;u.air-=dt;u.stun=Math.max(0,u.stun-dt);u.cd=u.cd.map(c=>Math.max(0,c-dt));
   for(const list of['slows','shields','buffs'])u[list]=u[list].filter(e=>(e.t-=dt)>0&&e.v!==0);
   if(u.chill&&G.time>=u.chillAt){if(u.chillAt>u.chill+.01)u.chill=0;else{u.chillAt+=.8;hurt(u,6,'magic',u.chillBy);if(u==G.me)G.shake=Math.max(G.shake||0,.2);if(u.dead)continue}}
+  if(u.kind=='drone'){if(!u.dead)stepDrone(u,dt);continue}
   if(u.order){turretAI(u);continue}
   if(u.kind=='creep'){creepAI(u);continue}
   if(u.h&&Math.hypot(u.x-spawnX(u.team),u.y)<6){u.hp=Math.min(u.max,u.hp+60*dt);u.buffs=u.buffs.filter(b=>!b.home);addBuff(u,{speed:.2,sine:1,home:1},5)}
@@ -48,7 +50,7 @@ function update(dt){G.time+=dt;G.wave-=dt;if(G.wave<=0){G.wave=15;makeWave()}
   if(u.stun>0||u.key=='enka'&&u.channel>G.time)continue;
   if(u.kind=='minion'){minionAI(u,dt);continue}
   if(u!=G.me){heroAI(u,dt);if(u.acd<=0&&!untouchable(u)&&!buff(u,'dance'))basic(u)}else playerStep(u,dt)}
- G.units=G.units.filter(u=>!u.dead||u.kind!='minion');stepShots(dt);G.fx=G.fx.filter(f=>(f.t-=dt)>0)}
+ G.units=G.units.filter(u=>!u.dead||u.kind!='minion'&&u.kind!='drone');stepShots(dt);G.fx=G.fx.filter(f=>(f.t-=dt)>0)}
 
 // pembunuh: hero pemukul terakhir (atau yang terakhir melukai bila mati oleh turret/minion); assist: 10 detik terakhir
 function score(t,src){const recent=[...t.hitBy].filter(([h,at])=>G.time-at<10).sort((a,b)=>b[1]-a[1]).map(e=>e[0]),killer=src?.h?src:recent[0];

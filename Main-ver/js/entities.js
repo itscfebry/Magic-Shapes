@@ -1,10 +1,13 @@
-const G={chains:[],stones:[],units:[],shots:[],zones:[],timers:[],fx:[],kills:[0,0],time:0,wave:2,me:null,over:false};
+const G={chains:[],stones:[],units:[],shots:[],zones:[],timers:[],fx:[],kills:[0,0],time:0,wave:2,me:null,over:false,camp:{},sup:[0,0]};
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const baseX=t=>t?L-6:6,spawnX=t=>t?L+5:-5;
 const inBush=o=>BUSH.find(b=>o.x>b.x&&o.x<b.x+b.w&&o.y>b.y&&o.y<b.y+b.h);
 function hidden(o,team){const b=o.h&&o.team!=team&&inBush(o);return!!b&&!(o.reveal>G.time)&&!G.units.some(a=>!a.dead&&a.team==team&&(dist(a,o)<2.5||inBush(a)==b))}
-function setLevel(u,lv){u.lvl=lv;const max=Math.round(u.h.hp*(1+LV_HP[lv-1]));u.hp+=max-u.max;u.max=max}
+function setLevel(u,lv){u.lvl=lv;const max=Math.round(u.h.hp*(LV_HP[lv-1]+up(u,'hp')));u.hp+=max-u.max;u.max=max}
 function gainXP(u,v){if(u.lvl>=MAX_LV)return;u.xp+=v;while(u.lvl<MAX_LV&&u.xp>=XP_NEED[u.lvl-1]){u.xp-=XP_NEED[u.lvl-1];setLevel(u,u.lvl+1);fx('spawn',u.x,u.y,{color:'#f5c542',dur:.9});sfx('soft',u)}}
+// XP kill hero + bonus multi kill, mengembalikan nama multi kill (kosong bila kill biasa)
+function killReward(u,t){const base=Math.max(XP_KILL_MIN,XP_KILL+(t.lvl-u.lvl)*XP_KILL_STEP),n=u.mk&&G.time-u.mk.t<=MULTI_TIME?u.mk.n+1:1;
+ u.mk={n,t:G.time};const i=Math.min(n,MULTI_BONUS.length-1);gainXP(u,base*(1+MULTI_BONUS[i]));return MULTI_NAME[i]}
 function makeCamps(){for(const[x,y,buffType]of[[L/2-9,-15,'red'],[L/2-9,15,'blue'],[L/2+9,15,'red'],[L/2+9,-15,'blue']]){const red=buffType=='red';unit({kind:'creep',team:2,buffType,x,y,home:{x,y},r:1.1,hp:red?200:160,atk:red?20:18,reach:red?2.5:5,color:red?'#ff7a3d':'#46c8ff'})}}
 const later=(t,fn)=>G.timers.push({t,fn});
 const fx=(type,x,y,o={})=>G.fx.push({type,x,y,t:o.dur||.3,dur:.3,...o});
@@ -12,7 +15,7 @@ function unit(o){const u={slows:[],shields:[],buffs:[],stun:0,air:0,acd:0,cd:[0,
 function makeHero(key,team,spell){const h=HEROES[key];return unit({kind:'hero',key,h,team,spell,hp:h.hp,r:.8,x:spawnX(team),y:(Math.random()-.5)*6,lvl:1,xp:0,k:0,a:0,d:0,hitBy:new Map()})}
 function makeBuildings(){for(const team of[0,1])[[44,'turret',700,1],[25,'turret',700,2],[6,'base',1000,3]].forEach(([x,kind,hp,order])=>unit({kind,team,order,hp,r:kind=='base'?2.4:1.6,x:team?L-x:x,y:0}))}
 function makeWave(){const t=G.time,sup=t<240?0:t>=900?4:1+Math.floor((t-240)/220),n=t<240?3:4;
- for(const team of[0,1]){const dir=team?-1:1;for(let i=0;i<n;i++){const big=i<sup;unit({kind:'minion',team,big,hp:(110+t/5)*(big?2:1),power:(1+t/400)*(big?1.2:1),might:(1+t/600)*(big?1.2:1),r:big?.55:.4,x:baseX(team)+dir*(3-i*1.4),y:0})}}}
+ for(const team of[0,1]){const dir=team?-1:1,emp=G.sup[team]>0;if(emp)G.sup[team]--;for(let i=0;i<n;i++){const big=i<sup;unit({kind:'minion',team,big,emp,hp:(110+t/5)*(big?2:1)*(emp?1+EMPOWER_HP_LATE*lateFrac():1),power:(1+t/400)*(big?1.2:1),might:(1+t/600)*(big?1.2:1),r:big?.55:.4,x:baseX(team)+dir*(3-i*1.4),y:0})}}}
 // bangunan hanya bisa diserang berurutan: turret luar, turret dalam, base
 const exposed=u=>!u.order||!G.units.some(o=>o.team==u.team&&o.order&&o.order<u.order&&!o.dead);
 const buff=(u,k)=>u.buffs.reduce((s,b)=>s+(b[k]||0),0);
@@ -20,10 +23,18 @@ const enemies=(u,r,from=u,all)=>G.units.filter(o=>!o.dead&&o.team!=u.team&&expos
 const allies=u=>G.units.filter(o=>!o.dead&&o.team==u.team&&o.kind=='hero');
 const untouchable=(u,single)=>u.buffs.some(b=>b.ghost||(single&&b.dodge));
 const guarded=t=>G.units.some(m=>m.kind=='minion'&&!m.dead&&m.team!=t.team&&dist(m,t)<=TURRET_R);
+const empowered=m=>m.kind=='minion'&&!!m.emp;
+const lateFrac=()=>Math.min(1,G.time/MINION_LATE_TIME/MINION_LATE_MAX),empDmg=()=>EMPOWER_DMG+EMPOWER_DMG_LATE*lateFrac();
+function vsMinion(t,src){let k=empowered(t)?1:1+Math.min(MINION_LATE_MAX,G.time/MINION_LATE_TIME);
+ if(G.basic){if(!(G.time-src.lockT<=LOCK_TIME))src.lock=0;if(src.lockT!==G.time){src.lock=(src.lock||0)+1;src.lockT=G.time}}
+ if(src.lock>LOCK_HITS&&G.time-src.lockT<=LOCK_TIME)k*=1+LOCK_BONUS;return k}
+// semua creature dianggap sama: hitungan beruntun, kill creature oleh lawan memulai hitungan lawan dari 1
+function claimCamp(team){if(G.time<EMPOWER_START)return false;G.camp={team,n:G.camp.team===team?G.camp.n+1:1};if(G.camp.n<EMPOWER_KILLS)return false;G.camp={};G.sup[team]=EMPOWER_WAVES;return true}
 function hurt(t,amt,type,src,ult){
  if(t.dead||G.over||untouchable(t)||buff(t,'invul')||ult&&t.order)return;
  if(src?.h)amt*=1+LV_DMG[src.lvl-1];
  if(src?.h&&t.h){t.war=G.time;src.war=G.time}
+ if(src?.h){if(t.kind=='minion')amt*=vsMinion(t,src);else if(G.basic)src.lock=0}
  if(G.proj&&t.key=='mordax'){charge(t,G.pt??amt);amt*=.9}
  if(t.order&&!guarded(t))amt*=.1;amt*=1-Math.min(.6,buff(t,'dr'));
  if(!ult&&!G.basic&&src?.h&&/Mage|Support|Ranged/.test(src.h.role)&&buff(t,'cancel')){t.buffs=t.buffs.filter(b=>!b.cancel);t.shields=t.shields.filter(s=>!s.ax);fx('burst',t.x,t.y,{color:'#fff',dur:.4})}

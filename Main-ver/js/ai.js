@@ -1,6 +1,7 @@
 function walk(u,x,y,dt){const d=Math.hypot(x-u.x,y-u.y);if(d>.3){const a=Math.atan2(y-u.y,x-u.x);u.face=a;move(u,Math.cos(a),Math.sin(a),speed(u)*dt)}}
 // kapan tiap skill layak dipakai. d=jarak musuh, r=rasio HP musuh, me=HP sendiri, n(x)=jumlah musuh dalam x m, hurtMate=kawan terluka
 const USE={
+ razon:[c=>c.d<=6,c=>c.d<=11,c=>c.d<=5&&(c.r<.65||c.n(8)>1)],
  ragnar:[c=>c.d<=5,c=>c.d<=3.8,c=>c.d<6&&c.me<.65],
  kael:[c=>c.d<=8,c=>c.d<=10,c=>c.d<=8&&(c.r<.6||c.n(9)>1)],
  nova:[c=>c.d<=8,c=>c.d<=6,c=>c.d>4&&(c.f.stun>0||c.r<.45||c.n(11)>1)],
@@ -11,7 +12,7 @@ const USE={
  shin:[c=>c.d<=7,c=>c.d<=5.5,c=>c.n(6)>1||c.d<=5&&c.r<.6],
  hirada:[c=>c.d>3&&c.d<=12,c=>c.d<4,c=>c.d<=12&&(c.f.stun>0||c.r<.5||c.n(12)>1)],
  osmium:[c=>c.n(3.5)>0,c=>c.d<=6.5,c=>c.u.stone?c.u.stone.t<1.5||c.u.stone.pts.some(p=>dist(p,c.f)>dist(p,c.u)):c.orb||c.d>=8&&c.d<=11],
- anahilta:[c=>c.d<=6,c=>c.d<=5,c=>c.d<=7&&(c.r<.6||c.n(7)>1)],
+ anahilta:[c=>c.d<=6,c=>c.d<=4,c=>c.d<=7&&(c.r<.6||c.n(7)>1)],
  intania:[c=>c.d<=6,c=>c.d<=7,c=>c.d<=12&&(c.n(12)>1||c.r<.5||c.f.stun>0)],
  enka:[c=>c.d<=6.75,c=>c.d<=5||c.me<.5,c=>c.d<=11&&(c.r<.55||c.n(11)>1||c.f.stun>0)],
  mordax:[c=>c.d<=9&&c.d>2,c=>c.d<=3,c=>c.u.force?c.n(6)>0&&c.u.force.t-G.time<1:c.n(6)>1||c.d<=5&&c.r<.5],
@@ -43,12 +44,15 @@ function heroAI(u,dt){if(dodge(u,dt))return;const dir=u.team?-1:1,foe=enemies(u,
  if(u.think<=0){u.think=.35;think(u,foe,back)}
  if(back)return walk(u,spawnX(u.team),0,dt);
  if(!safe)return walk(u,tower.x-dir*(TURRET_R+3),u.y,dt);
+ // R-Drone yang mengincar bot ini: 50% peluang dilawan
+ const drone=G.units.find(o=>o.kind=='drone'&&!o.dead&&o.target==u);u.prey=drone&&(drone.hunted??=Math.random()<.5)?drone:null;
+ if(u.prey){if(dist(u,drone)>u.h.range*.85)walk(u,drone.x,drone.y,dt);return}
  const t=foe||tower;
  if(t){const want=u.h.range*.85+t.r;if(dist(u,t)>want)walk(u,t.x,t.y,dt);else if(u.h.range>=7&&dist(u,t)<want-3)walk(u,u.x-dir*3,u.y,dt);return}
  const camp=u.lvl<MAX_LV&&u.hp>u.max*.6&&G.units.find(o=>o.kind=='creep'&&!o.dead&&dist(u,o)<14);if(camp){if(dist(u,camp)>u.h.range*.85+camp.r)walk(u,camp.x,camp.y,dt);return}
  const lead=mins.sort((a,b)=>(b.x-a.x)*dir)[0];walk(u,lead?lead.x-dir*2:baseX(u.team)+dir*30,(u.lane??=(Math.random()-.5)*9),dt)}
-function minionAI(u,dt){const t=enemies(u,6).find(o=>o.kind!='creep');
- if(t&&dist(u,t)-t.r<1.5){if(u.acd<=0){u.acd=1;hurt(t,t.order?22*u.power:(t.h?3:8)*u.might,0,u)}}else if(t)walk(u,t.x,t.y,dt);else walk(u,u.x+(u.team?-5:5),u.y*.98,dt)}
+function minionAI(u,dt){const t=enemies(u,6).find(o=>o.kind!='creep'&&o.kind!='drone');
+ if(t&&dist(u,t)-t.r<1.5){if(u.acd<=0){u.acd=1;hurt(t,(t.order?22*u.power:(t.h?3:8)*u.might)*(empowered(u)?empDmg():1),0,u)}}else if(t)walk(u,t.x,t.y,dt);else walk(u,u.x+(u.team?-5:5),u.y*.98,dt)}
 // turret mendahulukan minion, baru hero
 function turretAI(u){if(u.acd>0)return;const list=enemies(u,TURRET_R),t=list.find(o=>o.kind=='minion')||list.find(o=>!untouchable(o,true));u.aim=t;if(!t)return;
  u.acd=1.2;shoot(u,{target:t,spd:14,r:.4,color:u.team?'#ff6b6b':'#6bb6ff',hit:o=>hurt(o,o.kind=='minion'?40:55,0,u)});sfx('thump',u)}
