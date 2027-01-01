@@ -25,7 +25,7 @@ function start(mine,theirs){makeBuildings();makeCamps();const sp=()=>Object.keys
 function update(dt){G.time+=dt;G.wave-=dt;if(G.wave<=0){G.wave=15;makeWave()}
  for(const s of G.stones)if(s.pull)stepPull(s,dt);
  G.stones=G.stones.filter(s=>(s.t-=dt)>0);
- G.timers=G.timers.filter(t=>(t.t-=dt)>0||(t.fn(),false));
+ {const due=G.timers;G.timers=[];for(const t of due)(t.t-=dt)>0?G.timers.push(t):t.fn()}
  G.zones=G.zones.filter(z=>{z.tick-=dt;if(z.tick<=0){z.tick+=z.every;z.fn(z)}return(z.t-=dt)>0});
  for(const u of G.units){
   if(u.chainT&&G.time>u.chainT){u.chainT=0;u.charges=3;u.cd[1]=cdOf(u,1)}

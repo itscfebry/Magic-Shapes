@@ -1,6 +1,7 @@
 function walk(u,x,y,dt){const d=Math.hypot(x-u.x,y-u.y);if(d>.3){const a=Math.atan2(y-u.y,x-u.x);u.face=a;move(u,Math.cos(a),Math.sin(a),speed(u)*dt)}}
 // kapan tiap skill layak dipakai. d=jarak musuh, r=rasio HP musuh, me=HP sendiri, n(x)=jumlah musuh dalam x m, hurtMate=kawan terluka
 const USE={
+ aurelia:[c=>c.d<=7,c=>c.d<=7.5,c=>c.d<=8],
  razon:[c=>c.d<=6,c=>c.d<=11,c=>c.d<=5&&(c.r<.65||c.n(8)>1)],
  ragnar:[c=>c.d<=5,c=>c.d<=3.8,c=>c.d<6&&c.me<.65],
  kael:[c=>c.d<=8,c=>c.d<=10,c=>c.d<=8&&(c.r<.6||c.n(9)>1)],
@@ -37,7 +38,7 @@ function dodge(u,dt){const hp=u.hp+u.shields.reduce((s,e)=>s+e.v,0);
   if(i!=null&&u.cd[i]<=0&&len>=need){cast(u,i,u.key=='hirada'?a+Math.PI:a,len);return true}
   if(u.spell=='teleport'&&u.scd<=0&&dist({x:u.x+(u.team?6:-6),y:u.y},z)>=z.r+u.r){useSpell(u);return true}}
  walk(u,u.x+Math.cos(a)*3,u.y+Math.sin(a)*3,dt);return true}
-function heroAI(u,dt){if(dodge(u,dt))return;const dir=u.team?-1:1,foe=enemies(u,11).find(o=>o.h),mins=G.units.filter(o=>!o.dead&&o.kind=='minion'&&o.team==u.team);
+function heroAI(u,dt){if(u.key=='aurelia'){if(u.chan>G.time)return;if(u.lvl>=ULT_LV&&u.cd[2]<=0&&u.stun<=0&&G.units.some(o=>o.h&&o!=u&&o.team==u.team&&o.dead&&dist(u,o)<=7))cast(u,2,0,0)}if(dodge(u,dt))return;const dir=u.team?-1:1,foe=enemies(u,11).find(o=>o.h),mins=G.units.filter(o=>!o.dead&&o.kind=='minion'&&o.team==u.team);
  const tower=enemies(u,TURRET_R+2).find(o=>o.order),safe=!tower||mins.some(m=>dist(m,tower)<TURRET_R);
  if(u.hp<u.max*.3)u.back=true;if(u.hp>u.max*.8)u.back=false;
  const back=u.back||u.hp<u.max*.5&&enemies(u,9).filter(o=>o.h).length>allies(u).filter(m=>dist(u,m)<9).length;

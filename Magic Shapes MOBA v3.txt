@@ -59,7 +59,7 @@ Ragnar menghapus semua efek slow dan memperoleh 80 shield, 30% movement speed,
 [2] KAEL (Ranged) (Triangle) (200hp) [ADJ]
 
 Basic Skill:
-Kael menembakkan proyektil ke 1 target musuh dengan jangkauan 8m setiap 0.8 detik dan memberikan 15 damage
+Kael menembakkan proyektil ke 1 target musuh dengan jangkauan 8m setiap 0.8 detik dan memberikan physical 15 damage
 
 Skill 1 (Triplets) [Slow]:
 [Cooldown: 8 detik]
@@ -482,6 +482,8 @@ serta mendapatkan +20% Movement Speed yg berkurang bertahap selama 2 detik.
 [B] Jika tidak ada rekan yang mati / dipakai ke rekan yang masih hidup: Memberikan berkah bintang ke 1 rekan terdekat (jangkauan 7m) berupa 100 Shield 
 selama 3 detik dan langsung me-reset cooldown Skill 1 (Ray-Link)
 
+
+
 GAME LEVELS:
 Level maksimal yang dapat dimiliki hero adalah 6.
 Level 1 > 2 > 3 > 4 > 5 > 6
@@ -574,7 +576,7 @@ Peningkatan Attack Speed: 0/0.03/0.06/0.1/0.15/0.2
 Peningkatan HP R-Drone: 0/0.05/0.1/0.15/0.2/0.3, Kecepatan R-Drone: 0/0.02/0.05/0.08/0.1/0.15
 Peningkatan Shield dan Damage Tambahan Ultimate: 0/0/0/0.1/0.2/0.35
 
-[18] Aurelia [Beta]
+[18] Aurelia 
 Peningkatan Skill Heal & Shield (Basic, Ulti(B)): 0/0.05/0.1/0.2/0.3/0.4
 Peningkatan Cooldown Reduction: 0/0.03/0.06/0.10/0.15/0.20
 Peningkatan HP Tambahan Aurelia: 0/0.02/0.05/0.1/0.15/0.2

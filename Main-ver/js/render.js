@@ -52,7 +52,8 @@ function drawUnit(u){const c=u.ice>G.time?'#e8fdff':u.navy>G.time?'#4da6ff':u.co
 function drawFx(f){const k=Math.max(0,f.t/f.dur),p=ease(1-k);g.globalAlpha=Math.min(1,k*1.6);
  if(f.type=='hex'){const t=Math.max(0,Math.min(1,1-f.t/f.dur));g.setTransform(1,0,0,1,0,0);g.globalAlpha=1-t;path(g,Array.from({length:6},(_,i)=>P(f.x+Math.cos(i*TAU/6)*f.r*ease(t),f.y+Math.sin(i*TAU/6)*f.r*ease(t))));g.strokeStyle='#9dff9a';g.lineWidth=S*.3*(1-t);g.stroke();g.fillStyle='#2ee64d22';g.fill();g.globalAlpha=1;return}
  if(f.type=='lob'){const t=Math.max(0,Math.min(1,1-f.t/f.dur));g.setTransform(1,0,0,1,0,0);const[x,y]=P(f.x+((f.follow?.x??f.tx)-f.x)*t,f.y+((f.follow?.y??f.ty)-f.y)*t,.6+Math.sin(t*Math.PI)*f.h);g.globalAlpha=1;g.fillStyle=f.color;g.strokeStyle='#fff';g.lineWidth=S*.08;g.beginPath();g.arc(x,y,S*.45,0,TAU);g.fill();g.stroke();return}
- if(f.type=='rline'){const d=6*Math.min(1,(f.dur-f.t)/.28),c=Math.cos(f.ang),sn=Math.sin(f.ang),tip=Math.min(1,d),at=(x,w)=>P(f.x+c*x-sn*w,f.y+sn*x+c*w,0);
+ if(f.type=='astar'||f.type=='arise'||f.type=='amark')return auraFx(f);
+  if(f.type=='rline'){const d=6*Math.min(1,(f.dur-f.t)/.28),c=Math.cos(f.ang),sn=Math.sin(f.ang),tip=Math.min(1,d),at=(x,w)=>P(f.x+c*x-sn*w,f.y+sn*x+c*w,0);
    g.setTransform(1,0,0,1,0,0);g.globalAlpha=Math.min(1,f.t/.15);
    // garis laser berujung lancip, tebal tetap
    for(const[col,h]of[['#4d8dff66',.38],['#4d8dffee',.22],['#eaf7ff',.08]]){path(g,[at(0,h),at(d-tip,h),at(d,0),at(d-tip,-h),at(0,-h)]);g.fillStyle=col;g.fill()}return}
@@ -100,7 +101,7 @@ function render(){const me=G.me||{x:30,y:0};const far=G.aim&&G.aim.i<3&&SHAPE[me
   const t=enemies(m,12).find(o=>o.h);if(t){ground();for(let i=0;i<4;i++){g.beginPath();g.arc(t.x,t.y,1.5+Math.sin(G.time*5)*.12,G.time*2+i*1.57,G.time*2+i*1.57+.7);g.strokeStyle='#f5c542';g.lineWidth=.18;g.stroke()}}}
  drawAim();
  for(const z of G.zones){if(z.curse){drawCurse(z);continue}if(z.whirl){ground();ring(z.x,z.y,5,'#19e68caa',.12);for(let i=0;i<6;i++){const q=G.time*5*z.src.dir+i*TAU/6;g.beginPath();g.arc(z.x,z.y,1.5+i*.55,q,q+1.4);g.strokeStyle='#7dffc866';g.lineWidth=.14;g.stroke()}continue}if(z.mine||z.meteor){drawVine(z);continue}ground();g.fillStyle=z.color+'33';g.beginPath();g.arc(z.x,z.y,z.r,0,TAU);g.fill();ring(z.x,z.y,z.r,z.color,.15);if(!z.cage)for(let i=0;i<7;i++){const a=G.time*5+i*.9;ring(z.x+Math.cos(a)*z.r*i/8,z.y+Math.sin(a)*z.r*i/8,.18,'#cfe6ff')}}
- g.setTransform(1,0,0,1,0,0);G.fx.forEach(f=>f.type=='rline'&&drawFx(f));g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);for(const u of G.units.filter(u=>!u.dead&&seen(u)&&!(G.me&&hidden(u,G.me.team))).sort((a,b)=>P(a.x,a.y)[1]-P(b.x,b.y)[1]))drawUnit(u);
+ g.setTransform(1,0,0,1,0,0);G.fx.forEach(f=>f.type=='rline'&&drawFx(f));g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);for(const u of G.units.filter(u=>!u.dead&&!(me.blind>G.time&&u.team!=me.team&&dist(me,u)>5)&&seen(u)&&!(G.me&&hidden(u,G.me.team))).sort((a,b)=>P(a.x,a.y)[1]-P(b.x,b.y)[1]))drawUnit(u);
  for(const u of G.units)if(u.key=='ectis'&&!u.dead&&!(G.me&&hidden(u,G.me.team))){rope(u);if(u.tether?.t>G.time&&!u.tether.m.dead)chain(u,u.tether.m)}
  G.chains=G.chains.filter(c=>(c.t-=.016)>0);for(const c of G.chains)chain(c.a,c.b);
  for(const w of G.stones)drawWall(w);
@@ -109,7 +110,7 @@ function render(){const me=G.me||{x:30,y:0};const far=G.aim&&G.aim.i<3&&SHAPE[me
  g.setTransform(1,0,0,1,0,0);for(const u of G.units)if(!u.dead&&u.key=='mordax'&&seen(u))mordaxFx(u);
  for(const u of G.units)if(!u.dead&&(u.ice>G.time||u.chill>G.time)&&seen(u))iceMark(u);
  for(const s of G.shots){if(s.src.key=='shin'){ground();g.translate(s.x,s.y);g.rotate(s.ang||0);g.fillStyle=s.color;g.beginPath();g.moveTo(-1.1,0);g.quadraticCurveTo(0,-.5,.8,0);g.quadraticCurveTo(0,.5,-1.1,0);g.fill();g.setTransform(1,0,0,1,0,0);continue}g.shadowColor=s.color;g.shadowBlur=0;for(let i=1;i>=0;i--){g.globalAlpha=1-i*.25;prism(s.x-Math.cos(s.ang||0)*i*.35,s.y-Math.sin(s.ang||0)*i*.35,s.src.key=='kael'||s.src.key=='hirada'?3:s.src.key=='osmium'?6:0,s.r*(1.2-i*.2),s.ang||0,.1,s.color,.8)}g.globalAlpha=1;g.shadowBlur=0}
- G.fx.forEach(f=>f.type!='rline'&&drawFx(f));g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);
+ auraLinks();G.fx.forEach(f=>f.type!='rline'&&drawFx(f));auraFog(me);g.globalAlpha=1;g.globalAlpha=1;g.setTransform(1,0,0,1,0,0);
  if(!(frame++%6))minimap()}
 function prismWall(w){g.setTransform(1,0,0,1,0,0);const cx=w.x+w.w/2,cy=w.y+w.h/2,mx=cx<L/2?1:-1,my=cy<0?1:-1,o=[[-.5,-.2],[-.2,-.5],[.35,-.42],[.5,.08],[.18,.5],[-.4,.38]];
  for(let i=0;i<=2;i++){path(g,o.map(([a,b])=>P(cx+a*mx*w.w,cy+b*my*w.h,.4*i)));g.fillStyle='#4a5274';g.fill();if(i<2){g.fillStyle='#000a';g.fill()}}
@@ -122,9 +123,9 @@ function minimap(){const k=2.35,M=(x,y)=>[130+((x-L/2)*CO-y*SI)*k,170+((x-L/2)*S
 let frame=0;
 const seen=u=>{const[x,y]=P(u.x,u.y),m=S*9;return x>-m&&y>-m&&x<cv.width+m&&y<cv.height+m};
 // jangkauan tiap skill untuk indikator bidik (0 = efek ke diri sendiri)
-const AIM={razon:[6,12,5],ragnar:[5,4,0],kael:[8,10,0],nova:[8,6,30],balthor:[4,5,8],zed:[5,5,4],lumen:[6,6,6],vesper:[7,7,6],shin:[7,5.5,6],hirada:[12,3,12],osmium:[3.5,6.5,10],anahilta:[0,4,7],ectis:[6,5,5],avenn:[5,4.5,6],intania:[8,7,12],enka:[6.75,1.5,16],mordax:[2.5,3,7]};
+const AIM={aurelia:[7,7.5,7],razon:[6,12,5],ragnar:[5,4,0],kael:[8,10,0],nova:[8,6,30],balthor:[4,5,8],zed:[5,5,4],lumen:[6,6,6],vesper:[7,7,6],shin:[7,5.5,6],hirada:[12,3,12],osmium:[3.5,6.5,10],anahilta:[0,4,7],ectis:[6,5,5],avenn:[5,4.5,6],intania:[8,7,12],enka:[6.75,1.5,16],mordax:[2.5,3,7]};
 // indikator per skill, ukurannya sama dengan hitbox: C kerucut, L garis, F 3 garis, A lingkaran diri, G area jatuh, T target
-const PI=Math.PI,SHAPE={razon:[['L',6,.7],['T',12],['T',5]],ragnar:[['T',5],['C',4,PI/2],['A',1.5]],kael:[['F',8,.18,.45],['T',10],['A',10]],nova:[['G',8,2],['T',6],['T',14]],
+const PI=Math.PI,SHAPE={aurelia:[['L',7,.5],['G',7.5,3],['A',7]],razon:[['L',6,.7],['T',12],['T',5]],ragnar:[['T',5],['C',4,PI/2],['A',1.5]],kael:[['F',8,.18,.45],['T',10],['A',10]],nova:[['G',8,2],['T',6],['T',14]],
  balthor:[['A',4],['L',5,1],['A',8]],zed:[['L',5,1],['T',5],['T',4]],lumen:[['A',6],['T',6],['A',1.5]],vesper:[['L',7,.5],['G',7,2],['G',6,3]],
  shin:[['L',7,1],['F',5.5,.24,.4],['A',6]],hirada:[['L',12,.5],['B',3,2.5],['G',12,4]],osmium:[['A',3.5],['L',6.5,.55],['W',10]],
  anahilta:[['A',1.5],['T',4],['T',7]],ectis:[['T',6],['L',5,.8],['A',5]],mordax:[['C',2.5,Math.PI/3],['H',3],['H',7]],enka:[['T',6.75],['A',1.5],['L',16,2.5]],avenn:[['C',5,TAU/16],['L',4.5,1],['T',6]],intania:[['C',8,TAU/12,6],['G',7,1],['G',12,6]]};
@@ -179,3 +180,21 @@ function rope(u){const r=u.rope||=Array.from({length:9},()=>({x:u.x,y:u.y,px:u.x
  if(goal){tip.x+=(goal[0]-tip.x)*goal[2];tip.y+=(goal[1]-tip.y)*goal[2]}
  for(let n=0;n<4;n++)for(let i=1;i<9;i++){const a=r[i-1],b=r[i],d=Math.hypot(b.x-a.x,b.y-a.y);if(d>seg){b.x=a.x+(b.x-a.x)/d*seg;b.y=a.y+(b.y-a.y)/d*seg}}
  links(r.map((p,i)=>P(p.x,p.y,.7-i*.05)));const[x,y]=P(tip.x,tip.y,.3),k=S*(u.charged?.62:.5);g.strokeStyle=u.charged?'#fff':'#19e68c';g.lineWidth=S*.14;g.beginPath();g.moveTo(x,y-k);g.lineTo(x,y+k*.6);g.moveTo(x-k*.5,y-k*.5);g.lineTo(x+k*.5,y-k*.5);g.moveTo(x-k*.8,y);g.quadraticCurveTo(x,y+k*1.4,x+k*.8,y);g.stroke()}
+
+// ---- Aurelia ----
+function star(x,y,r,rot=0){g.beginPath();for(let i=0;i<10;i++){const q=rot+i*TAU/10,d=i%2?r*.45:r;g.lineTo(x+Math.cos(q)*d,y+Math.sin(q)*d)}g.closePath()}
+function auraFx(f){const k=Math.max(0,f.t/f.dur),p=1-k;g.globalAlpha=Math.min(1,k*2);
+ if(f.type=='amark'){ground();ring(f.x,f.y,f.r,'#fff3a0aa',.08);ring(f.x,f.y,f.r*p,'#fff3a066',.08);return}
+ // riak bintang di permukaan tanah, membesar lalu memudar
+ if(f.type=='astar'){ground();g.strokeStyle='#fff3a0';g.lineWidth=.12;for(const j of[0,.2]){const q=Math.min(1,p*1.6-j);if(q>0){star(f.x,f.y,3.3*ease(q),-Math.PI/2);g.stroke()}}}
+ g.setTransform(1,0,0,1,0,0);const[x,y]=P(f.x,f.y,0);g.fillStyle='#fff3a0';
+ for(let i=0;i<14;i++){const q=i*2.4;if(f.type=='astar'){const d=S*(1+p*3)*(.6+i%3*.25);star(x+Math.cos(q)*d,y+Math.sin(q)*d*.6,S*.22*k,q)}
+  else star(x+Math.cos(q)*S*.9,y+Math.sin(q)*S*.4-(p*2+i%5*.2)*S,S*.14,q+p*4);g.fill()}
+ if(f.type=='arise'){star(x,y-S*(1+p*1.6),S*.7,p*3);g.fill()}}
+function auraLinks(){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#fff3a0';
+ for(const d of G.units)if(d.h&&d.dead&&allies(d).some(a=>a.key=='aurelia')){star(...P(d.x,d.y,0),S*.55,G.time);g.fill()}
+ for(const t of G.units){if(t.dead||!(t.ray>G.time))continue;const u=t.rayBy,pts=[];for(let i=0;i<=16;i++){const k=i/16,[x,y]=P(u.x+(t.x-u.x)*k,u.y+(t.y-u.y)*k,.8);pts.push([x,y+Math.sin(k*9-G.time*9)*S*.14*Math.sin(k*Math.PI)])}
+  for(const[c,w]of[['#fff3a055',.3],['#fffdf0',.06]]){g.strokeStyle=c;g.lineWidth=S*w;path(g,pts);g.stroke()}
+  for(let i=1;i<4;i++){star(...pts[(i*4+(G.time*12|0))%17],S*.18,G.time*3);g.fill()}}}
+// kabut Silau: masuk dan keluar halus
+function auraFog(me){const a=Math.min(1,(G.time-me.blindAt)/.4,(me.blind-G.time)/.4);if(!(a>0))return;g.setTransform(1,0,0,1,0,0);g.globalAlpha=a;const[x,y]=P(me.x,me.y,0),r=g.createRadialGradient(x,y,S*4,x,y,S*7);r.addColorStop(0,'#fff3a000');r.addColorStop(1,'#fff3a066');g.fillStyle=r;g.fillRect(0,0,cv.width,cv.height)}

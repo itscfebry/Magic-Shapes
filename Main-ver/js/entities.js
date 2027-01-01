@@ -19,7 +19,7 @@ function makeWave(){const t=G.time,sup=t<240?0:t>=900?4:1+Math.floor((t-240)/220
 // bangunan hanya bisa diserang berurutan: turret luar, turret dalam, base
 const exposed=u=>!u.order||!G.units.some(o=>o.team==u.team&&o.order&&o.order<u.order&&!o.dead);
 const buff=(u,k)=>u.buffs.reduce((s,b)=>s+(b[k]||0),0);
-const enemies=(u,r,from=u,all)=>G.units.filter(o=>!o.dead&&o.team!=u.team&&exposed(o)&&(all||!hidden(o,u.team))&&dist(from,o)-o.r<=r).sort((a,b)=>dist(from,a)-dist(from,b));
+const enemies=(u,r,from=u,all)=>G.units.filter(o=>!o.dead&&o.team!=u.team&&exposed(o)&&(all||!hidden(o,u.team))&&dist(from,o)-o.r<=(from==u&&u.blind>G.time?Math.min(r,5):r)).sort((a,b)=>dist(from,a)-dist(from,b));
 const allies=u=>G.units.filter(o=>!o.dead&&o.team==u.team&&o.kind=='hero');
 const untouchable=(u,single)=>u.buffs.some(b=>b.ghost||(single&&b.dodge));
 const guarded=t=>G.units.some(m=>m.kind=='minion'&&!m.dead&&m.team!=t.team&&dist(m,t)<=TURRET_R);
@@ -31,6 +31,7 @@ function vsMinion(t,src){let k=empowered(t)?1:1+Math.min(MINION_LATE_MAX,G.time/
 // semua creature dianggap sama: hitungan beruntun, kill creature oleh lawan memulai hitungan lawan dari 1
 function claimCamp(team){if(G.time<EMPOWER_START)return false;G.camp={team,n:G.camp.team===team?G.camp.n+1:1};if(G.camp.n<EMPOWER_KILLS)return false;G.camp={};G.sup[team]=EMPOWER_WAVES;return true}
 function hurt(t,amt,type,src,ult){
+ if(G.basic&&src?.blind>G.time&&Math.random()<.5){fx('num',t.x,t.y,{text:'Meleset',color:'#fff3a0',dur:.7});return}
  if(t.dead||G.over||untouchable(t)||buff(t,'invul')||ult&&t.order)return;
  if(src?.h)amt*=1+LV_DMG[src.lvl-1];
  if(src?.h&&t.h){t.war=G.time;src.war=G.time}
@@ -45,9 +46,9 @@ function hurt(t,amt,type,src,ult){
 function slow(t,amt,dur,sine,key){if(t.hover>G.time)amt*=.75;if(t.ice>G.time||!t.h&&t.kind!='minion'||buff(t,'unslow')||buff(t,'unsoft'))return;if(key)t.slows=t.slows.filter(s=>s.key!=key);t.slows.push({amt,t:dur,dur,sine,key})}
 function stun(t,dur,type){if(t.order||untouchable(t)||buff(t,'unstun'))return;if(type=='soft'){if(buff(t,'unsoft'))return;dur*=1-buff(t,'resist')}else if(buff(t,'unhard'))return;t.stun=Math.max(t.stun,dur);if(type=='air')t.air=dur;if(type!='soft')t.hardAt=G.time}
 const cut=(u,v)=>u.cursed>G.time?v*.5:v;
-const shield=(u,v,t)=>u.shields.push({v:cut(u,v*up(u,'sh')),t});
+const shield=(u,v,t)=>u.shields.push({v:cut(u,v*up(u,'sh'))*(u.anti>G.time?.5:1),t});
 const addBuff=(u,o,t)=>u.buffs.push({...o,t,dur:t});
-const heal=(u,v)=>{u.hp=Math.min(u.max,u.hp+cut(u,v));fx('ring',u.x,u.y,{r:1.4,color:'#8dffb0'})};
+const heal=(u,v)=>{u.hp=Math.min(u.max,u.hp+cut(u,v)*(u.anti>G.time?.5:1));fx('ring',u.x,u.y,{r:1.4,color:'#8dffb0'})};
 function speed(u){const m=u.tether?.t>G.time?u.tether.m:u;const sl=u.slows.reduce((s,e)=>s+e.amt*(e.sine?Math.sin(Math.PI/2*e.t/e.dur):1),0);
  const up=m.buffs.reduce((s,b)=>s+(b.speed||0)*(b.sine?b.t/b.dur:1),0);return(u.kind=='minion'?3:5)*(m.h?(1+LV_SPD[m.lvl-1])*ROLE_SPD[m.h.role.split('/')[0]]:1)*(1-(u.slows.some(s=>s.key=='momentum')?.9:Math.min(.8,sl)))*(1+up)*(1-.005*Math.floor((u.energy||0)/20))}
 function move(u,dx,dy,d,ghost){const px=u.x,py=u.y;u.x=Math.max(XMIN+u.r,Math.min(L-XMIN-u.r,u.x+dx*d));const hw=Math.max(0,halfW(u.x)-u.r);u.y=Math.max(-hw,Math.min(hw,u.y+dy*d));
