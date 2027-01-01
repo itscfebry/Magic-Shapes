@@ -31,6 +31,7 @@ function vsMinion(t,src){let k=empowered(t)?1:1+Math.min(MINION_LATE_MAX,G.time/
 // semua creature dianggap sama: hitungan beruntun, kill creature oleh lawan memulai hitungan lawan dari 1
 function claimCamp(team){if(G.time<EMPOWER_START)return false;G.camp={team,n:G.camp.team===team?G.camp.n+1:1};if(G.camp.n<EMPOWER_KILLS)return false;G.camp={};G.sup[team]=EMPOWER_WAVES;return true}
 function hurt(t,amt,type,src,ult){
+ if(src?.key=='chevron'&&t.h&&!(src.dark>G.time))darkEnergy(src,G.basic?1:2);
  if(G.basic&&src?.blind>G.time&&Math.random()<.5){fx('num',t.x,t.y,{text:'Meleset',color:'#fff3a0',dur:.7});return}
  if(t.dead||G.over||untouchable(t)||buff(t,'invul')||ult&&t.order)return;
  if(src?.h)amt*=1+LV_DMG[src.lvl-1];
@@ -43,7 +44,7 @@ function hurt(t,amt,type,src,ult){
  for(const s of t.shields){const a=Math.min(s.v,amt);s.v-=a;amt-=a}
  t.hp-=amt;
  if(t.hp<=0){t.dead=true;if(t.kind=='hero'){G.kills[1-t.team]++;t.respawn=Math.min(30,6+G.time/15);sfx('boom',t)}else if(t.order){sfx('boom',t);if(t.kind=='base'){G.over=true;G.winner=1-t.team}}}}
-function slow(t,amt,dur,sine,key){if(t.hover>G.time)amt*=.75;if(t.ice>G.time||!t.h&&t.kind!='minion'||buff(t,'unslow')||buff(t,'unsoft'))return;if(key)t.slows=t.slows.filter(s=>s.key!=key);t.slows.push({amt,t:dur,dur,sine,key})}
+function slow(t,amt,dur,sine,key){if(t.hover>G.time)amt*=.75;if(t.ice>G.time||!t.h&&t.kind!='minion'||buff(t,'unslow')||buff(t,'unsoft'))return;if(t.cvr>G.time)amt*=1-.5*(t.cvr-G.time)/4;if(key)t.slows=t.slows.filter(s=>s.key!=key);t.slows.push({amt,t:dur,dur,sine,key})}
 function stun(t,dur,type){if(t.order||untouchable(t)||buff(t,'unstun'))return;if(type=='soft'){if(buff(t,'unsoft'))return;dur*=1-buff(t,'resist')}else if(buff(t,'unhard'))return;t.stun=Math.max(t.stun,dur);if(type=='air')t.air=dur;if(type!='soft')t.hardAt=G.time}
 const cut=(u,v)=>u.cursed>G.time?v*.5:v;
 const shield=(u,v,t)=>u.shields.push({v:cut(u,v*up(u,'sh'))*(u.anti>G.time?.5:1),t});

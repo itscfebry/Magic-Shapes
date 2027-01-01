@@ -13,12 +13,12 @@ function parry(m,pt){const s=m.shields.find(x=>x.tm)||(m.shields.push({v:0,t:2,t
 const inHex=(c,o,R)=>{const d=dist(c,o),a=Math.atan2(o.y-c.y,o.x-c.x);return d*Math.cos(((a%(TAU/6))+TAU/6)%(TAU/6)-TAU/12)<=R*.866+o.r};
 function burst(u,slam){const f=u.force;u.force=null;fx('hex',f.x,f.y,{r:8,dur:.7});G.shake=.7;sfx('boom',u);
  area(u,7,o=>{if(o.order||untouchable(o)||!inHex(f,o,7))return;hurt(o,slam?80:40,'phys',u);stun(o,slam?2.5:1,'hard');if(!slam){const d=dist(f,o),a=Math.atan2(o.y-f.y,o.x-f.x),n=6+2*Math.max(0,1-d/7);o.fly={t:.35,x:o.x+Math.cos(a)*n,y:o.y+Math.sin(a)*n}}},f.x,f.y)}
-function basic(u){if(locked(u)||u.chan>G.time)return;if(u.key=='mordax'){const big=u.combo%4==3,t=enemies(u,big?3.5:3).find(o=>!untouchable(o,true));if(!t)return;u.combo++;u.reveal=G.time+1;u.acd=1.2/(1+buff(u,'aspd'));u.face=Math.atan2(t.y-u.y,t.x-u.x);u.swing=.2;
+function basic(u){if(locked(u)||u.chan>G.time)return;if(u.spear>G.time&&cvSpear(u))return;if(u.key=='mordax'){const big=u.combo%4==3,t=enemies(u,big?3.5:3).find(o=>!untouchable(o,true));if(!t)return;u.combo++;u.reveal=G.time+1;u.acd=1.2/(1+buff(u,'aspd'));u.face=Math.atan2(t.y-u.y,t.x-u.x);u.swing=.2;
   if(big){u.dash={ang:u.face,left:Math.max(0,dist(u,t)-1.5),hit:new Set(),plain:true};u.air=.3;stun(t,.5,'hard')}G.basic=true;hurt(t,big?30:20,'phys',u);G.basic=false;fx(big?'quake':'slash',big?t.x:u.x,big?t.y:u.y,{ang:u.face,r:big?1.8:3,dur:.4,color:u.h.color});sfx('thump',u);return}if(u.key=='anahilta')return axe(u);const h=u.h,rage=buff(u,'rage'),range=rage?10:u.amp>G.time?8.5:h.range,fourth=u.key=='zed'&&u.combo%4==3&&enemies(u,4).find(o=>o==u.last&&!untouchable(o,true)),p=u.prey,t=fourth||p&&!p.dead&&dist(u,p)-p.r<=range&&p||enemies(u,range).find(o=>!untouchable(o,true));if(!t)return;
  u.reveal=G.time+1;u.acd=(rage?1.2:u.amp>G.time?.6:h.cd)/(buff(u,'aspd')+up(u,'as'));
  if(u.key=='enka'){const big=u.amp>G.time;shoot(u,{pt:big?1:.5,target:t,r:big?.3:.27,hit:o=>{G.basic=true;hurt(o,(big?16:h.dmg)*addDmg(u,'bas'),h.type,u);o.ambN=o.ambT>G.time?Math.min(30,o.ambN+1):1;o.ambT=G.time+3;slow(o,.05+.1*(o.ambN-1)/29,1,false,'enka')}});sfx('amber',u);u.ammo=(u.ammo??30)-(big?3:1);if(u.ammo<=0){u.ammo=30;u.acd=1.25}return}u.face=Math.atan2(t.y-u.y,t.x-u.x);u.swing=.2;
- let dmg=rage?40*ultDmg(u):h.dmg,quick=false;if(u.key=='osmium'){u.throws=(u.throws||0)%5+1;quick=u.throws==5;if(u.throws==4)u.acd=.5/(1+buff(u,'aspd'))}
- const land=o=>{if(u.key=='intania'){u.ic=u.icT==o?u.ic+1:1;u.icT=o;if(u.ic==4){slow(o,.1,2);u.ic=0}}G.basic=true;hurt(o,u.key=='hirada'?dmg*far(u,o,10):dmg,h.type,u);if(u.key=='razon')razonHit(u,o);if(u.key=='aurelia')auraBasic(u,o);if(u.key=='ragnar')heal(u,4*up(u,'ls'));if(u.key=='avenn')heal(u,4*up(u,'ls'));if(u.key=='ectis'&&u.charged)momentum(u,o);if(quick&&o.reso>G.time){hurt(o,20,'magic',u);slow(o,.2,1,false,'res');fx('ring',o.x,o.y,{r:1.6,color:'#9fa8ff'});sfx('crystal',o)}if(u.key=='balthor')slow(o,.1,1,false,'bb');if(u.key=='lumen')slow(o,.05,1,false,'lb');if(u.key=='shin'&&o.h)addStack(u,1);if(rage){slow(o,.2,1,false,'kr');heal(u,15*up(u,'heal'));shield(u,10,4)}G.basic=false};
+ let dmg=rage?40*ultDmg(u):u.dark>G.time?22:h.dmg,quick=false;if(u.key=='osmium'){u.throws=(u.throws||0)%5+1;quick=u.throws==5;if(u.throws==4)u.acd=.5/(1+buff(u,'aspd'))}
+ const land=o=>{if(u.key=='intania'){u.ic=u.icT==o?u.ic+1:1;u.icT=o;if(u.ic==4){slow(o,.1,2);u.ic=0}}G.basic=true;hurt(o,u.key=='hirada'?dmg*far(u,o,10):dmg,h.type,u);if(u.key=='razon')razonHit(u,o);if(u.key=='chevron')heal(u,4*up(u,'ls'));if(u.key=='aurelia')auraBasic(u,o);if(u.key=='ragnar')heal(u,4*up(u,'ls'));if(u.key=='avenn')heal(u,4*up(u,'ls'));if(u.key=='ectis'&&u.charged)momentum(u,o);if(quick&&o.reso>G.time){hurt(o,20,'magic',u);slow(o,.2,1,false,'res');fx('ring',o.x,o.y,{r:1.6,color:'#9fa8ff'});sfx('crystal',o)}if(u.key=='balthor')slow(o,.1,1,false,'bb');if(u.key=='lumen')slow(o,.05,1,false,'lb');if(u.key=='shin'&&o.h)addStack(u,1);if(rage){slow(o,.2,1,false,'kr');heal(u,15*up(u,'heal'));shield(u,10,4)}G.basic=false};
  if(u.key=='zed'){u.combo=u.last==t?u.combo+1:1;u.last=t;if(u.combo%4==0)dmg=42}
  if(h.range>=7||u.key=='osmium'){shoot(u,{target:t,hit:land});sfx(u.key=='kael'?'sharp':u.key=='osmium'?'thump':'soft',u)}
  else{land(t);fx(u.key=='zed'?'whip':'slash',u.x,u.y,{ang:u.face,r:h.range,color:h.color});sfx(u.key=='balthor'?'thump':'slash',u)}}
@@ -119,7 +119,7 @@ function addStack(u,n){u.stack=Math.min(7,stacks(u)+n);u.stackT=G.time+5}
 function dashStep(u,dt){const d=u.dash,step=Math.min(d.left,(d.spd||24)*dt);if(u.stun>0){u.dash=null;return}move(u,Math.cos(d.ang),Math.sin(d.ang),step,d.thru);d.left-=step;fx(d.trail?'trail':'dot',u.x,u.y,{ang:d.ang,r:u.r,color:u.h.color});
  if(!d.plain)for(const o of enemies(u,u.r+.4,u,true))if(!d.hit.has(o)){d.hit.add(o);if(d.on)d.on(o);else{hurt(o,45,'phys',u);if(o.h)addStack(u,1)}}if(d.left<=0){u.dash=null;move(u,0,0,0)}}
 // Soul Mark: skill dash/blink dan spell terkunci
-const DASH={zed:[0,1],balthor:[1],shin:[0],anahilta:[1,2],hirada:[1],avenn:[1],razon:[2]};
+const DASH={zed:[0,1],balthor:[1],shin:[0],anahilta:[1,2],hirada:[1],avenn:[1],razon:[2],chevron:[0]};
 // 0 untuk HP dasar terkecil, 1 untuk terbesar
 const bulk=o=>Math.max(0,Math.min(1,(o.h.hp-200)/350));
 SKILLS.avenn=[
@@ -162,13 +162,14 @@ SKILLS.mordax=[
  (u,a)=>{if(u!=G.me&&!enemies(u,7).some(o=>o.h))return false;const f=u.force={x:u.x,y:u.y,t:G.time+2.5};danger(u,f.x,f.y,7,2.5,2.5,80);sfx('raise',u);
   for(let j=1;j<25;j++)later(j*.1,()=>{if(u.force!==f)return;area(u,7,o=>{if(o.order||untouchable(o)||!inHex(f,o,7))return;const d=dist(f,o);if(d>.6)move(o,(f.x-o.x)/d,(f.y-o.y)/d,Math.min(.2,d-.5))},f.x,f.y)});
   later(2.5,()=>{if(u.force===f){if(u.dead)u.force=null;else burst(u,true)}})}];
-function cast(u,i,ang,d){if(i==2&&u.force&&!u.dead&&u.stun<=0)return burst(u);if(locked(u)||u.chan>G.time||u.nodash>G.time&&DASH[u.key]?.includes(i)||u.key=='enka'&&u.channel>G.time)return;if(buff(u,'omni')||u.mark>G.time&&DASH[u.key]?.includes(i))return;if(i==0&&u.tether?.t>G.time&&!u.dead&&u.stun<=0)return fling(u);if(i==2&&u.stone?.t>0&&!u.dead&&u.stun<=0)return pullWall(u);if(u.dead||u.stun>0||u.cd[i]>0||G.over||i==2&&u.lvl<ULT_LV)return;u.reveal=G.time+1;u.face=ang;const res=SKILLS[u.key][i](u,ang,d);if(res===false)return;u.cd[i]=res=='keep'?.3:typeof res=='number'?res:cdOf(u,i)}
+function cast(u,i,ang,d){if(i==1&&u.cvm&&G.time<u.cvm.end)return shadowBlink(u);if(i==2&&u.force&&!u.dead&&u.stun<=0)return burst(u);if(locked(u)||u.chan>G.time||u.nodash>G.time&&DASH[u.key]?.includes(i)||u.key=='enka'&&u.channel>G.time)return;if(buff(u,'omni')||u.mark>G.time&&DASH[u.key]?.includes(i))return;if(i==0&&u.tether?.t>G.time&&!u.dead&&u.stun<=0)return fling(u);if(i==2&&u.stone?.t>0&&!u.dead&&u.stun<=0)return pullWall(u);if(u.dead||u.stun>0||u.cd[i]>0||G.over||i==2&&u.lvl<ULT_LV)return;u.reveal=G.time+1;u.face=ang;const res=SKILLS[u.key][i](u,ang,d);if(res===false)return;u.cd[i]=res=='keep'?.3:typeof res=='number'?res:cdOf(u,i)}
 function useSpell(u){if(locked(u)||u.key=='enka'&&u.channel>G.time)return;if(u.dead||u.scd>0||u.stun>0||u.mark>G.time||buff(u,'omni'))return;u.scd=80;sfx('soft',u);const s=u.spell;
  if(s=='healing')heal(u,100);if(s=='inspire')addBuff(u,{aspd:.5},5);
  if(s=='petrify'){area(u,4,o=>stun(o,1,'hard'));fx('ring',u.x,u.y,{r:4,color:'#ccc'})}
  if(s=='teleport'){if(u!=G.me)u.face=u.team?0:Math.PI;fx('burst',u.x,u.y,{color:'#8ff',dur:.5});move(u,Math.cos(u.face),Math.sin(u.face),6,true);move(u,0,0,0);fx('spawn',u.x,u.y,{color:'#8ff',dur:.4})}}
 // bidikan manual memilih musuh yang paling searah
 function aimed(u,r,a,f){const l=enemies(u,r).filter(f);if(u!=G.me||!G.manual)return l[0];const off=o=>Math.abs(Math.atan2(Math.sin(Math.atan2(o.y-u.y,o.x-u.x)-a),Math.cos(Math.atan2(o.y-u.y,o.x-u.x)-a)));return l.sort((p,q)=>off(p)-off(q))[0]}
+
 // ===== Razon =====
 // R-Drone hancur atau despawn: ledakan 4m, 40 physical dan knockback kecil
 function droneBoom(d){const basic=G.basic;G.basic=false;fx('ring',d.x,d.y,{r:4,color:'#8fd0ff',dur:.45});fx('burst',d.x,d.y,{color:'#4d8dff',dur:.5});sfx('boom',d);
@@ -193,6 +194,7 @@ SKILLS.razon=[
    hurt(t,75*ultDmg(u),'phys',u);fx('cut',t.x,t.y,{ang:ang+.8,r:3,color:'#8fd0ff',dur:.35});sfx('sky',t);
    later(1,()=>{if(u.dead)return;if(!t.dead){hurt(t,50*ultDmg(u),'phys',u);for(const q of[-.8,1.6])fx('cut',t.x,t.y,{ang:ang+q,r:4,color:'#4d8dff',dur:.4});sfx('sky',t);G.shake=.4;miniLaser(u,t)}
     shield(u,50*up(u,'ult'),4);addBuff(u,{speed:.1,aspd:.1},4)})})}];
+
 // ===== Aurelia =====
 const auraBasic=(u,o)=>{if(!o.h&&o.kind!='minion')return;const m=allies(u).filter(a=>a!=u&&a.hp<a.max&&dist(u,a)<=6).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
  if(m)heal(m,(o.ray>G.time&&o.rayBy==u?8:4)*up(u,'hs'))};
@@ -214,3 +216,29 @@ SKILLS.aurelia=[
  u=>{const mates=G.units.filter(o=>o.h&&o!=u&&o.team==u.team&&dist(u,o)<=7),dead=nearest(u,mates.filter(o=>o.dead)),m=nearest(u,mates.filter(o=>!o.dead));
   if(dead){u.chan=G.time+1.5;shield(u,50,1.5);slow(u,.3,1.5);fx('amark',dead.x,dead.y,{r:1,dur:1.5});sfx('star',u);rebirth(u,dead,G.time)}
   else if(m){shield(m,100*up(u,'hs'),3);u.cd[0]=0;fx('arise',m.x,m.y,{dur:1});sfx('star',m)}else return false}];
+
+// ===== Chevron =====
+const cvBold=u=>u.dark>G.time?1.5:1;
+function darkEnergy(u,n){u.en=(u.en||0)+n;if(u.en<8)return;u.en=0;u.dark=G.time+8;addBuff(u,{aspd:.2},8);fx('ring',u.x,u.y,{r:2,color:'#9b30d9',dur:.5});sfx('dark',u)}
+const cvRing=o=>fx('ring',o.x,o.y,{r:1.2,color:'#b44cff',dur:.45});
+// tombak: melambat 0,7 dtk lalu dilempar; makin jauh makin sakit (50-125)
+function cvSpear(u){const l=enemies(u,12).filter(o=>!o.order&&!untouchable(o)),t=l.find(o=>o.h)||l.find(o=>o.kind=='creep')||l[0];
+ // tanpa target: pemain yang menekan Serang melempar ke arah hadap
+ if(!t&&!(u==G.me&&(atkHeld||atkKey)))return false;
+ u.spear=0;u.acd=1.1;if(t)u.face=Math.atan2(t.y-u.y,t.x-u.x);slow(u,.5,.7);sfx('soft',u);
+ later(.7,()=>{if(u.dead||u.stun>0)return;const from={x:u.x,y:u.y},a=!t||t.dead?u.face:Math.atan2(t.y-u.y,t.x-u.x);u.face=a;sfx('dark',u);
+  cvThrow(u,a,'spear',12,12,o=>{hurt(o,50+75*Math.min(1,dist(from,o)/12),'phys',u);slow(o,.9,2,true);cvRing(o);u.cvr=G.time+4;for(let i=1;i<=4;i++)addBuff(u,{speed:.0625},i)})});return true}
+// proyektil lurus: berhenti di unit pertama yang dilewati
+function cvThrow(u,a,kind,spd,range,hit){const f={type:'cvfly',kind,x:u.x,y:u.y,ang:a,t:9,dur:9,k:cvBold(u)};G.fx.push(f);let left=range;
+ const step=()=>{const d=Math.min(left,spd*.05);f.x+=Math.cos(a)*d;f.y+=Math.sin(a)*d;left-=d;
+  const o=enemies(u,.6,f).find(o=>!o.order&&!untouchable(o));if(o||left<=0){f.t=0;if(o)hit(o)}else later(.05,step)};later(.05,step)}
+function shadowBlink(u){const m=u.cvm,t=m.t;if(locked(u)||u.nodash>G.time||u.mark>G.time||t.dead||untouchable(t))return;u.cvm=null;u.cd[1]=m.cd;
+ fx('burst',u.x,u.y,{color:'#c052e8',dur:.3});u.x=t.x-Math.cos(t.face||0)*1.3;u.y=t.y-Math.sin(t.face||0)*1.3;u.dash=null;u.face=Math.atan2(t.y-u.y,t.x-u.x);
+ shield(u,50,3);addBuff(u,{speed:.1},3);fx('burst',u.x,u.y,{color:'#c052e8',dur:.4});if(cvBold(u)>1)fx('ring',u.x,u.y,{r:1.8,color:'#9b30d9',dur:.45});sfx('dark',u)}
+SKILLS.chevron=[
+ // dash; basic berikutnya (dalam 5 dtk) jadi tombak
+ (u,a)=>{u.dash={ang:a,left:4,spd:24,plain:true,hit:new Set()};u.spear=G.time+5;u.acd=.2;sfx('soft',u)},
+ (u,a)=>{sfx('soft',u);cvThrow(u,a,'star',18,7,o=>{hurt(o,40,'phys',u);if(!o.h||u.dead)return;const m=u.cvm={t:o,end:G.time+2.5,cd:u.cd[1]};u.cd[1]=0;
+   later(2.5,()=>{if(u.cvm===m){u.cvm=null;u.cd[1]=Math.max(0,m.cd-2.5)}})})},
+ (u,a)=>{const t=aimed(u,7,a,o=>o.h)||aimed(u,7,a,o=>!o.order);if(!t)return false;sfx('dark',u);
+  shoot(u,{target:t,spd:18,r:.5,big:cvBold(u),hit:o=>{fx('ring',o.x,o.y,{r:2,color:'#c052e8',dur:.4});if(cvBold(u)>1)fx('burst',o.x,o.y,{color:'#9b30d9',dur:.55});cvRing(o);area(u,2,q=>{if(q!=o&&!q.order)stun(q,1.2,'hard')},o.x,o.y);stun(o,1.2,'hard');hurt(o,75,'phys',u)}})}];

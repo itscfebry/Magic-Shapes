@@ -9,17 +9,18 @@ Setiap serangan (Basic Attack atau Skill) yang mengenai hero musuh memberikan 1-
 Ketika sudah terkumpul, maka akan mengaktifkan dark energy effect yang aktif selama 8 detik yang dapat memperkuat
 basic attack (jangkauan 7m setiap 0.75 detik, memberikan 22 physical damage dan memperoleh 4hp)
 
-Skill 1 (C-Spear) [Dash/Damage]:
+Skill 1 (Dash-Surge) [Dash/Damage]:
 [Cooldown: 12 detik]
-Chevron dash sejauh 4m ke arah yg ditentukan, lalu menembakkan tombak lurus cepat dalam jangkauan 10m (10m/s). 
-ketika terkena target, memberikan 100 physical damage secara instan dan 90% slow sine ke target selama 2 detik, memperoleh 25%
+Chevron dash sejauh 4m ke arah yg ditentukan, lalu basic attack setelahnya akan menembakkan tombak lurus cepat dalam 
+jangkauan 12m (12m/s). 
+ketika terkena target, memberikan 50-125 physical damage secara instan dan 90% slow sine ke target selama 2 detik, memperoleh 25%
 movement speed dan 50% kekebalan slow yang berkurang bertahap selama 4 detik.
 
 Skill 2 (Shadow-Blink) [Mobility/Trick]:
 [Cooldown: 12 detik]
 Chevron melemparkan shuriken penanda sejauh 7m (memberikan 40 physical damage). Jika mengenai hero musuh, Chevron dapat mengaktifkan 
-ulang skill ini dalam 2.5 detik untuk langsung berpindah tempat (blink) tepat ke belakang target tersebut dan memperoleh 50 shield
-selama 3 detik.
+ulang skill ini dalam 2.5 detik untuk langsung berpindah tempat (blink) tepat ke belakang target tersebut dan memperoleh 50 shield dan 
+10% movement speed selama 3 detik.
 
 Skill 3 (C-Shuriken) [Burst/Damage]:
 [Cooldown 35 detik]
@@ -27,11 +28,54 @@ Chevron melemparkan shuriken diperkuat ke 1 musuh target dengan jangkauan 7m. Sh
 75 physical damage dan stun 1.2 detik dalam area kecil radius 2m. 
 
 
+[20] Sphinx (Mage) (Circle, Dusty Yellow) (275hp)
+
+Basic Attack:
+Sphinx melemparkan sihir angin ke 1 target musuh dengan jangkauan 7m setiap 1 detik, memberikan 15 magic damage
+
+Passive:
+[A] Gather Gale
+Setiap assist atau kill yang didapatkan memberikan 1 Wind Energy (maksimal 4 energy). Setiap energy yang terkumpul akan memperoleh 
+tambahan 2% movement speed (dapat ditumpuk maks 8%).
+Ketika sudah terkumpul maksimal, maka akan mengaktifkan efek Gather Gale selama 16 detik yang dapat memperkuat 
+seluruh skill-nya (hanya digunakan 1x), serta cooldown ultimate langsung terpangkas 25%.
+
+Skill 1 (Sweeping Gust) [CC/Poke]:
+[Cooldown: 12 detik]
+Sphinx melepaskan embusan angin ke depan yang menyapu seluruh entitas sejauh 6m, memberikan 50 magic damage serta 
+efek immobilize selama sapuan berlangsung. 
+Perkuat: Jarak sapuan meningkat menjadi 8m.
+
+Skill 2 (Tempest Rift) [Area/CC]:
+[Cooldown: 12 detik]
+Sphinx membentuk area kotak 2x7m yang dapat diarahkan dengan jangkauan 10m. Selama ditempatkan, musuh di area akan terkena 25% slow sine, lalu 
+setelah 1 detik ditempatkan, akan menghasilkan ledakan angin yang memberikan 65 magic damage dan membuat musuh terangkat ke atas/immobilize 
+selama 1 detik. Perkuat: Ledakan angin lebih kuat dan memberikan 100 magic damage, meningkatkan durasi musuh terangkat ke atas menjadi 1.25 detik.
+
+Skill 3 (Eye of the Storm) [Area/CC]:
+[Cooldown: 42 detik]
+Sphinx mengeluarkan entitas pusaran angin beradius 3m yang dapat diarahkan dengan jangkauan 10m. Setelah ditempatkan, 
+pusaran angin akan mengikuti entitas terdekatnya (memprioritaskan hero) dengan kecepatan sangat lambat selama 5.6 detik. 
+Musuh yang terkena akan terangkat ke atas/immobilize selama 0.8 detik setiap 1.6 detik dan menerima 5 magic damage setiap 0.2 detik.
+(total: 140 magic damage). Sphinx memperoleh 50 shield selama 3 detik setelah mengaktifkan ultimatenya. 
+Perkuat: Radius pusaran angin melebar menjadi 3.5m, menjadi 7 magic damage setiap 0.2 detik, dan kecepatan geraknya meningkat sedikit.
+
+[21] Zvrinzu
+
 GAME LEVELS SCALING:
 
-[19] Chevron (Game Levels Scaling)
+[19] Chevron 
 Peningkatan Attack Speed: 0/0.02/0.05/0.08/0.12/0.15
 Peningkatan Heal/Lifesteal (Basic Attack): 0/0.02/0.04/0.08/0.12/0.15
-Pengurangan Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.15/0.2
+Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.15/0.2
+
+[20] Sphinx
+Peningkatan Cooldown Reduction: 0/0.04/0.08/0.12/0.14/0.15
+Peningkatan Shield dan Durasinya (Ultimate): 0/0/0/0.2/0.4/0.6
+Peningkatan Damage Tambahan (Semua Skill): 0/0.05/0.07/0.09/0.15/0.2
+
+Information:
+
+
 
 

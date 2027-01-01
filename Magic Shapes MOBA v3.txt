@@ -18,7 +18,6 @@ Istilah:
 sine: efek yg berkurang perlahan dengan durasi yg ditentukan
 Slow sine: efek slow yang berkurang bertahap dengan durasi yg ditentukan
 Basic Attack: no coldown, menyerang biasa, kemampuan basic nya
-Stun terpental keatas: stun yg tidak bisa dilawan rekan tim saat berlangsung
 seluruh = semua yg ada di game saat ini tanpa terkecuali
 
 Damage: jenis damage biasa atau true damage
@@ -31,6 +30,16 @@ Semua Cooldown: 80 detik
 2. Healing
 3. Inspire
 4. Petrify
+
+Jenis-jenis CC:
+1. STUN (tidak dapat bergerak/menyerang)
+2. FROST (tidak dapat bergerak/menyarang, tidak bisa diserang)
+3. IMMOBILIZE (tidak dapat bergerak/menggunakan skill kabur, namun masih dapat menyerang)
+4. KNOCK UP (mirip stun)
+4. ZONE LOCK (mirip seperti vesper dan osmium)
+5. SLOW (pengurangan kecepatan)
+6. PULL (ditarik ke arah sumber)
+7. KNOCKBACK (didorong menjauh)
 
 [PENYESUAIAN SEMUA HERO] (diberikan tanda Adj)
 [1] RAGNAR (Fighter) (Square) (300hp) [ADJ]
@@ -482,6 +491,35 @@ serta mendapatkan +20% Movement Speed yg berkurang bertahap selama 2 detik.
 [B] Jika tidak ada rekan yang mati / dipakai ke rekan yang masih hidup: Memberikan berkah bintang ke 1 rekan terdekat (jangkauan 7m) berupa 100 Shield 
 selama 3 detik dan langsung me-reset cooldown Skill 1 (Ray-Link)
 
+[19] Chevron (Ranged/Assasin) (Triangle/Warm Purple) (225hp)
+
+Basic Skill:
+Chevron melemparkan mini shuriken ke 1 target musuh dengan jangkauan 7m setiap 0.9 detik, memberikan 
+20 physical damage dan memperoleh 4hp
+
+Passive (Dark Energy):
+Setiap serangan (Basic Attack atau Skill) yang mengenai hero musuh memberikan 1-2 Energy (maksimal 8 energy). 
+Ketika sudah terkumpul, maka akan mengaktifkan dark energy effect yang aktif selama 8 detik yang dapat memperkuat
+basic attack (jangkauan 7m setiap 0.75 detik, memberikan 22 physical damage dan memperoleh 4hp)
+
+Skill 1 (C-Spear) [Dash/Damage]:
+[Cooldown: 12 detik]
+Chevron dash sejauh 4m ke arah yg ditentukan, lalu basic attack setelahnya akan menembakkan tombak lurus cepat dalam 
+jangkauan 10m (10m/s). 
+ketika terkena target, memberikan 100 physical damage secara instan dan 90% slow sine ke target selama 2 detik, memperoleh 25%
+movement speed dan 50% kekebalan slow yang berkurang bertahap selama 4 detik.
+
+Skill 2 (Shadow-Blink) [Mobility/Trick]:
+[Cooldown: 12 detik]
+Chevron melemparkan shuriken penanda sejauh 7m (memberikan 40 physical damage). Jika mengenai hero musuh, Chevron dapat mengaktifkan 
+ulang skill ini dalam 2.5 detik untuk langsung berpindah tempat (blink) tepat ke belakang target tersebut dan memperoleh 50 shield dan 
+10% movement speed selama 3 detik.
+
+Skill 3 (C-Shuriken) [Burst/Damage]:
+[Cooldown 35 detik]
+Chevron melemparkan shuriken diperkuat ke 1 musuh target dengan jangkauan 7m. Shuriken yang mengenai target memberikan
+75 physical damage dan stun 1.2 detik dalam area kecil radius 2m.
+
 
 
 GAME LEVELS:
@@ -581,6 +619,10 @@ Peningkatan Skill Heal & Shield (Basic, Ulti(B)): 0/0.05/0.1/0.2/0.3/0.4
 Peningkatan Cooldown Reduction: 0/0.03/0.06/0.10/0.15/0.20
 Peningkatan HP Tambahan Aurelia: 0/0.02/0.05/0.1/0.15/0.2
 
+[19] Chevron 
+Peningkatan Attack Speed: 0/0.02/0.05/0.08/0.12/0.15
+Peningkatan Heal/Lifesteal (Basic Attack): 0/0.02/0.04/0.08/0.12/0.15
+Pengurangan Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.15/0.2
 
 Desain dari Hero:
 Ragnar: 
