@@ -60,7 +60,9 @@ Musuh yang terkena akan terangkat ke atas/immobilize selama 0.8 detik setiap 1.6
 (total: 140 magic damage). Sphinx memperoleh 50 shield selama 3 detik setelah mengaktifkan ultimatenya. 
 Perkuat: Radius pusaran angin melebar menjadi 3.5m, menjadi 7 magic damage setiap 0.2 detik, dan kecepatan geraknya meningkat sedikit.
 
-[21] Zvrinzu
+[21] Frenzo
+
+[22] Zvrunzi
 
 GAME LEVELS SCALING:
 
@@ -70,9 +72,9 @@ Peningkatan Heal/Lifesteal (Basic Attack): 0/0.02/0.04/0.08/0.12/0.15
 Peningkatan Cooldown Reduction: 0/0.05/0.1/0.15/0.15/0.2
 
 [20] Sphinx
-Peningkatan Cooldown Reduction: 0/0.04/0.08/0.12/0.14/0.15
-Peningkatan Shield dan Durasinya (Ultimate): 0/0/0/0.2/0.4/0.6
-Peningkatan Damage Tambahan (Semua Skill): 0/0.05/0.07/0.09/0.15/0.2
+Peningkatan Cooldown Reduction: 0/0.04/0.08/0.12/0.14/0.16/0.18/0.2
+Peningkatan Shield dan Durasinya (Ultimate): 0/0/0/0.2/0.4/0.5/0.6/0.7
+Peningkatan Damage Tambahan (Semua Skill): 0/0.05/0.07/0.09/0.15/0.2/0.22/0.25
 
 Information:
 

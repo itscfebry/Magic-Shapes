@@ -3,7 +3,7 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const baseX=t=>t?L-6:6,spawnX=t=>t?L+5:-5;
 const inBush=o=>BUSH.find(b=>o.x>b.x&&o.x<b.x+b.w&&o.y>b.y&&o.y<b.y+b.h);
 function hidden(o,team){const b=o.h&&o.team!=team&&inBush(o);return!!b&&!(o.reveal>G.time)&&!G.units.some(a=>!a.dead&&a.team==team&&(dist(a,o)<2.5||inBush(a)==b))}
-function setLevel(u,lv){u.lvl=lv;const max=Math.round(u.h.hp*(LV_HP[lv-1]+up(u,'hp')));u.hp+=max-u.max;u.max=max}
+function setLevel(u,lv){u.lvl=lv;const max=Math.round(u.h.hp*((u.h.role.includes('Tank')?LV_HP_TANK:LV_HP)[lv-1]+up(u,'hp')));u.hp+=max-u.max;u.max=max}
 function gainXP(u,v){if(u.lvl>=MAX_LV)return;u.xp+=v;while(u.lvl<MAX_LV&&u.xp>=XP_NEED[u.lvl-1]){u.xp-=XP_NEED[u.lvl-1];setLevel(u,u.lvl+1);fx('spawn',u.x,u.y,{color:'#f5c542',dur:.9});sfx('soft',u)}}
 // XP kill hero + bonus multi kill, mengembalikan nama multi kill (kosong bila kill biasa)
 function killReward(u,t){const base=Math.max(XP_KILL_MIN,XP_KILL+(t.lvl-u.lvl)*XP_KILL_STEP),n=u.mk&&G.time-u.mk.t<=MULTI_TIME?u.mk.n+1:1;
@@ -12,7 +12,7 @@ function makeCamps(){for(const[x,y,buffType]of[[L/2-9,-15,'red'],[L/2-9,15,'blue
 const later=(t,fn)=>G.timers.push({t,fn});
 const fx=(type,x,y,o={})=>G.fx.push({type,x,y,t:o.dur||.3,dur:.3,...o});
 function unit(o){const u={slows:[],shields:[],buffs:[],stun:0,air:0,acd:0,cd:[0,0,0],scd:0,face:o.team?Math.PI:0,dead:false,combo:0,think:0,swing:0,...o};u.max=u.hp;G.units.push(u);return u}
-function makeHero(key,team,spell){const h=HEROES[key];return unit({kind:'hero',key,h,team,spell,hp:h.hp,r:.8,x:spawnX(team),y:(Math.random()-.5)*6,lvl:1,xp:0,k:0,a:0,d:0,hitBy:new Map()})}
+function makeHero(key,team,spell){const h=HEROES[key];const u=unit({kind:'hero',key,h,team,spell,hp:h.hp,r:.8,x:spawnX(team),y:(Math.random()-.5)*6,lvl:1,xp:0,k:0,a:0,d:0,hitBy:new Map()});setLevel(u,1);return u}
 function makeBuildings(){for(const team of[0,1])[[44,'turret',700,1],[25,'turret',700,2],[6,'base',1000,3]].forEach(([x,kind,hp,order])=>unit({kind,team,order,hp,r:kind=='base'?2.4:1.6,x:team?L-x:x,y:0}))}
 function makeWave(){const t=G.time,sup=t<240?0:t>=900?4:1+Math.floor((t-240)/220),n=t<240?3:4;
  for(const team of[0,1]){const dir=team?-1:1,emp=G.sup[team]>0;if(emp)G.sup[team]--;for(let i=0;i<n;i++){const big=i<sup;unit({kind:'minion',team,big,emp,hp:(110+t/5)*(big?2:1)*(emp?1+EMPOWER_HP_LATE*lateFrac():1),power:(1+t/400)*(big?1.2:1),might:(1+t/600)*(big?1.2:1),r:big?.55:.4,x:baseX(team)+dir*(3-i*1.4),y:0})}}}
@@ -31,6 +31,7 @@ function vsMinion(t,src){let k=empowered(t)?1:1+Math.min(MINION_LATE_MAX,G.time/
 // semua creature dianggap sama: hitungan beruntun, kill creature oleh lawan memulai hitungan lawan dari 1
 function claimCamp(team){if(G.time<EMPOWER_START)return false;G.camp={team,n:G.camp.team===team?G.camp.n+1:1};if(G.camp.n<EMPOWER_KILLS)return false;G.camp={};G.sup[team]=EMPOWER_WAVES;return true}
 function hurt(t,amt,type,src,ult){
+ if(t.upT>G.time&&!G.pj&&src!=t.upBy)return;
  if(src?.key=='chevron'&&t.h&&!(src.dark>G.time))darkEnergy(src,G.basic?1:2);
  if(G.basic&&src?.blind>G.time&&Math.random()<.5){fx('num',t.x,t.y,{text:'Meleset',color:'#fff3a0',dur:.7});return}
  if(t.dead||G.over||untouchable(t)||buff(t,'invul')||ult&&t.order)return;
@@ -45,13 +46,14 @@ function hurt(t,amt,type,src,ult){
  t.hp-=amt;
  if(t.hp<=0){t.dead=true;if(t.kind=='hero'){G.kills[1-t.team]++;t.respawn=Math.min(30,6+G.time/15);sfx('boom',t)}else if(t.order){sfx('boom',t);if(t.kind=='base'){G.over=true;G.winner=1-t.team}}}}
 function slow(t,amt,dur,sine,key){if(t.hover>G.time)amt*=.75;if(t.ice>G.time||!t.h&&t.kind!='minion'||buff(t,'unslow')||buff(t,'unsoft'))return;if(t.cvr>G.time)amt*=1-.5*(t.cvr-G.time)/4;if(key)t.slows=t.slows.filter(s=>s.key!=key);t.slows.push({amt,t:dur,dur,sine,key})}
-function stun(t,dur,type){if(t.order||untouchable(t)||buff(t,'unstun'))return;if(type=='soft'){if(buff(t,'unsoft'))return;dur*=1-buff(t,'resist')}else if(buff(t,'unhard'))return;t.stun=Math.max(t.stun,dur);if(type=='air')t.air=dur;if(type!='soft')t.hardAt=G.time}
+function stun(t,dur,type){if(t.order||untouchable(t)||buff(t,'unstun'))return;if(type=='soft'){if(buff(t,'unsoft'))return;dur*=1-buff(t,'resist')}else if(buff(t,'unhard'))return;t.stun=Math.max(t.stun,dur);if(type=='air'){t.air=dur;t.upT=G.time+dur;t.upBy=null}if(type!='soft')t.hardAt=G.time}
 const cut=(u,v)=>u.cursed>G.time?v*.5:v;
 const shield=(u,v,t)=>u.shields.push({v:cut(u,v*up(u,'sh'))*(u.anti>G.time?.5:1),t});
 const addBuff=(u,o,t)=>u.buffs.push({...o,t,dur:t});
 const heal=(u,v)=>{u.hp=Math.min(u.max,u.hp+cut(u,v)*(u.anti>G.time?.5:1));fx('ring',u.x,u.y,{r:1.4,color:'#8dffb0'})};
-function speed(u){const m=u.tether?.t>G.time?u.tether.m:u;const sl=u.slows.reduce((s,e)=>s+e.amt*(e.sine?Math.sin(Math.PI/2*e.t/e.dur):1),0);
- const up=m.buffs.reduce((s,b)=>s+(b.speed||0)*(b.sine?b.t/b.dur:1),0);return(u.kind=='minion'?3:5)*(m.h?(1+LV_SPD[m.lvl-1])*ROLE_SPD[m.h.role.split('/')[0]]:1)*(1-(u.slows.some(s=>s.key=='momentum')?.9:Math.min(.8,sl)))*(1+up)*(1-.005*Math.floor((u.energy||0)/20))}
+function root(t,dur){if(t.order||untouchable(t)||buff(t,'unstun')||buff(t,'unhard'))return;if(!t.h)return stun(t,dur,'hard');t.root=Math.max(t.root||0,G.time+dur);t.dash=null}
+function speed(u){if(u.root>G.time)return 0;const m=u.tether?.t>G.time?u.tether.m:u;const sl=u.slows.reduce((s,e)=>s+e.amt*(e.sine?Math.sin(Math.PI/2*e.t/e.dur):1),0);
+ const up=m.buffs.reduce((s,b)=>s+(b.speed||0)*(b.sine?b.t/b.dur:1),0);return(1+.02*(u.we||0))*(u.kind=='minion'?3:5)*(m.h?(1+LV_SPD[m.lvl-1])*ROLE_SPD[m.h.role.split('/')[0]]:1)*(1-(u.slows.some(s=>s.key=='momentum')?.9:Math.min(.8,sl)))*(1+up)*(1-.005*Math.floor((u.energy||0)/20))}
 function move(u,dx,dy,d,ghost){const px=u.x,py=u.y;u.x=Math.max(XMIN+u.r,Math.min(L-XMIN-u.r,u.x+dx*d));const hw=Math.max(0,halfW(u.x)-u.r);u.y=Math.max(-hw,Math.min(hw,u.y+dy*d));
  if(!ghost)for(const w of WALLS){const l=u.x-(w.x-u.r),r=w.x+w.w+u.r-u.x,t=u.y-(w.y-u.r),b=w.y+w.h+u.r-u.y,m=Math.min(l,r,t,b);if(m<=0)continue;
   if(m==l)u.x-=l;else if(m==r)u.x+=r;else if(m==t)u.y-=t;else u.y+=b}
@@ -71,5 +73,5 @@ function stepShots(dt){G.shots=G.shots.filter(s=>{const t=s.target;
  if(blocked(s.x,s.y,s.team,s.ult)){fx('ring',s.x,s.y,{r:.8,color:'#9fa8ff'});return false}
  if(s.wall&&(Math.abs(s.y)>halfW(s.x)||WALLS.some(w=>s.x>w.x&&s.x<w.x+w.w&&s.y>w.y&&s.y<w.y+w.h)))return false;
  const hit=t?(dist(s,t)<t.r+s.r?t:null):G.units.find(o=>!o.dead&&o.team!=s.team&&(!s.heroOnly||o.h)&&exposed(o)&&!untouchable(o)&&dist(s,o)<o.r+s.r);
- if(hit){G.proj=!s.ult;G.pt=s.pt;s.hit(hit);G.proj=false;G.pt=undefined;fx('ring',s.x,s.y,{r:s.r*3,color:s.color});return false}
+ if(hit){G.proj=!s.ult;G.pj=true;G.pt=s.pt;s.hit(hit);G.pj=false;G.proj=false;G.pt=undefined;fx('ring',s.x,s.y,{r:s.r*3,color:s.color});return false}
  return s.range>0})}

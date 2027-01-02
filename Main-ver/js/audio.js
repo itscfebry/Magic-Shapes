@@ -3,6 +3,7 @@ function initAudio(){AC=AC||new (window.AudioContext||window.webkitAudioContext)
 function tone(f,end,dur,type,vol){const o=AC.createOscillator(),v=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+dur);v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+dur)}
 function noise(dur,freq,vol){const n=AC.sampleRate*dur|0,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),v=AC.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;v.gain.value=vol;s.connect(f).connect(v).connect(AC.destination);s.start()}
 const SFX={
+ gust:v=>{noise(.7,420,v*1.3);noise(.45,900,v*.6)},
  dark:v=>{tone(700,180,.22,'sawtooth',v*.35);noise(.15,2400,v)},
  star:v=>{tone(1568,1568,.5,'sine',v*.5);tone(2093,2100,.7,'sine',v*.35);tone(2637,2660,.9,'triangle',v*.2)},
  zap:v=>{tone(2400,300,.16,'sawtooth',v*.5);noise(.12,3800,v*1.6)},hum:v=>{tone(110,130,.6,'square',v*.3);tone(220,260,.6,'sawtooth',v*.2)},

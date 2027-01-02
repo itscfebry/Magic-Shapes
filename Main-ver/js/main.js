@@ -54,4 +54,4 @@ function update(dt){G.time+=dt;G.wave-=dt;if(G.wave<=0){G.wave=15;makeWave()}
 
 // pembunuh: hero pemukul terakhir (atau yang terakhir melukai bila mati oleh turret/minion); assist: 10 detik terakhir
 function score(t,src){const recent=[...t.hitBy].filter(([h,at])=>G.time-at<10).sort((a,b)=>b[1]-a[1]).map(e=>e[0]),killer=src?.h?src:recent[0];
- t.d++;if(killer)killer.k++;for(const h of recent)if(h!=killer)h.a++;t.hitBy.clear()}
+ t.d++;if(killer)killer.k++;for(const h of new Set([killer,...recent]))if(h?.key=='sphinx')gale(h);for(const h of recent)if(h!=killer)h.a++;t.hitBy.clear()}

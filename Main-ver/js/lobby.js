@@ -1,6 +1,7 @@
 const $=id=>document.getElementById(id);
 let pick='ragnar',spell='healing',size=4;
-const INFO={chevron:['Dash 4m, basic berikutnya jadi tombak: 50-125 damage, slow 90%. Pasif: kumpulkan 8 Energy untuk Dark Energy','Shuriken penanda 40 damage; kena hero, tekan lagi untuk blink ke belakangnya + 50 shield','Shuriken besar: 75 damage ke target, stun 1,2 dtk radius 2m'],
+const INFO={sphinx:['Sapuan kerucut 6m: 50 damage, dorong dan immobilize. Pasif: 4 assist/kill mengaktifkan Gather Gale','Tembok angin 2x7m: slow, lalu ledakan 65 damage dan knock up','Pusaran angin yang mengejar: 140 damage, knock up berkala, shield 50'],
+ chevron:['Dash 4m, basic berikutnya jadi tombak: 50-125 damage, slow 90%. Pasif: kumpulkan 8 Energy untuk Dark Energy','Shuriken penanda 40 damage; kena hero, tekan lagi untuk blink ke belakangnya + 50 shield','Shuriken besar: 75 damage ke target, stun 1,2 dtk radius 2m'],
  aurelia:['Ikat 5 detik: 45 damage, slow 25%, anti-heal 50%, kunci skill kabur. Pasif: basic memulihkan 4 HP rekan paling sekarat (8 bila target terikat)','Ledakan bintang 3m: 70 damage, slow, Silau 2 detik','Hidupkan rekan di tanda bintang, atau beri 100 shield dan reset Ray-Link'],
  razon:['Garis laser 6m, 80 damage, slow 30%. Pasif: 4 basic beruntun memanggil Mini Laser (40 damage, stun 0,8 dtk)','Drone 6 detik memburu hero ber-HP terendah, 10 damage per 0,7 dtk','Angkat hero 1 detik, 75 + 50 damage, Mini Laser, shield dan speed'],
  ragnar:['Tusuk 5m, 80 damage, slow, shield','Tebas area 4m, slow sine 50%','Imun slow, shield, lebih cepat 6 detik'],
